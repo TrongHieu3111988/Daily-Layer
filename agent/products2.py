@@ -1038,3 +1038,115 @@ def gift_box(step=0.4):
 CATALOG2["screw-gift-box"] = (gift_box, dict(title="Screw-Lid Gift Box", title_vi="Hộp Quà Nắp Vặn", price=1.99,
     blurb="A round 72 mm present box with a real screw-on lid, ribbon bands and a slot-in bow. Prints without supports; reusable gift wrap for small presents.",
     tags=["christmas", "gift-box", "gift", "box", "screw-lid", "threaded", "storage", "functional", "holiday"]))
+
+# ---------- Kitty Pencil Cup (functional, 2026-11-29) ----------
+# A round pencil cup for a child's desk: two cat ears rise from the rim, a raised face (eyes, nose, cheeks, whiskers,
+# smile) on the front and a curled tail on the back. Prints upright, open top, no supports: the walls are vertical and
+# every relief is 1.0 mm proud with a 45-degree chamfered underside. The colour details are cut out of the cup exactly
+# (no overlap), so the 3MF parts tile the body and a single-colour print is just the cup.
+PC_R, PC_W, PC_FLOOR, PC_H = 38.0, 2.4, 3.0, 96.0   # outer radius, wall, floor, rim height
+PC_REL = 1.0                                          # relief height
+PC_EAR = [(-25.0,), (25.0,)]                          # ear centres along the arc (mm from the front line)
+
+def _pc_cyl(P):
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    r = np.hypot(x, y); u = PC_R * np.arctan2(x, -y)      # arc length from the front (-y) line
+    return r, u, z
+
+def _pc_uz(u, z): return np.stack([u, z, np.zeros_like(z)], -1)
+
+def _pc_ear2(q, inner=False):
+    d = np.inf
+    for (uc,) in PC_EAR:
+        s = 1 if uc > 0 else -1
+        if inner: pts = np.array([(uc - s * 9, 99), (uc + s * 6.5, 99), (uc + s * 2, 112)], float); dd = poly2(q, pts) - 0.6
+        else: pts = np.array([(uc - s * 15, PC_H - 6), (uc + s * 12, PC_H - 6), (uc + s * 3, 117)], float); dd = poly2(q, pts) - 2.0
+        d = np.minimum(d, dd)
+    return d
+
+def _pc_face(q):
+    """returns (dark 2D sdf, pink 2D sdf) in (u, z)"""
+    zc = 60.0
+    eyes = np.minimum(ell2(q, (-13, zc + 9), 4.6, 6.4), ell2(q, (13, zc + 9), 4.6, 6.4))
+    shine = np.minimum(circ2(q, (-11.4, zc + 11.4), 1.6), circ2(q, (14.6, zc + 11.4), 1.6))
+    eyes = np.maximum(eyes, -shine)
+    def bar(a, b, w):
+        a, b = np.asarray(a, float), np.asarray(b, float); e = b - a
+        w2 = q[..., :2] - a; t = np.clip((w2 @ e) / (e @ e), 0, 1)
+        return np.linalg.norm(w2 - t[..., None] * e, axis=-1) - w
+    whisk = np.inf
+    for s in (1, -1):
+        for dz, dz2 in ((1.5, 4.0), (-1.5, -2.5)):
+            whisk = np.minimum(whisk, bar((s * 27.5, zc + dz - 3), (s * 40, zc + dz2 - 3), 0.8))
+    smile = np.inf
+    for s in (1, -1):   # two little arcs under the nose (a "w" mouth)
+        ring = np.abs(circ2(q, (s * 3.6, zc - 4.0), 3.6)) - 0.8
+        smile = np.minimum(smile, np.maximum(ring, q[..., 1] - (zc - 4.0)))
+    dark = np.minimum.reduce([eyes, whisk, smile])
+    nose = poly2(q, np.array([(-4.0, zc + 1.6), (4.0, zc + 1.6), (0, zc - 2.4)], float)) - 0.8
+    cheeks = np.minimum(ell2(q, (-20, zc - 4), 4.8, 3.3), ell2(q, (20, zc - 4), 4.8, 3.3))
+    paws = np.inf
+    for s in (1, -1):   # two little paw prints near the foot
+        pc = (s * 15.0, 16.0)
+        paws = np.minimum(paws, ell2(q, pc, 5.2, 4.2))
+        for du, dzz in ((-5.2, 5.8), (0, 7.6), (5.2, 5.8)): paws = np.minimum(paws, circ2(q, (pc[0] + du, pc[1] + dzz), 2.1))
+    pink = np.minimum.reduce([nose, cheeks, paws, _pc_ear2(q, inner=True)])
+    return dark, pink
+
+def _pc_tail2(q):
+    """a curled tail on the back (u around +-PC_R*pi): a thick arc from the floor up, ending in a curl"""
+    uu = np.where(q[..., 0] < 0, q[..., 0] + 2 * np.pi * PC_R, q[..., 0]) - np.pi * PC_R   # 0 at the back line
+    t = np.stack([uu, q[..., 1], np.zeros_like(uu)], -1)
+    stem = np.abs(ell2(t, (14, 20), 14, 34)) - 2.6
+    stem = np.maximum(stem, -(t[..., 0] - 14))          # left half of the ellipse only
+    stem = np.maximum(stem, t[..., 1] - 46)
+    curl = np.maximum(np.abs(circ2(t, (5.0, 46), 9.0)) - 2.6, -np.maximum(t[..., 1] - 46, -(t[..., 0] - 5.0)))
+    return np.minimum(stem, curl)
+
+def _pc_relief(r, d2, z, zlo=-1e9):
+    """raised relief from 0.6 mm inside the wall to PC_REL proud, underside chamfered 45 degrees"""
+    out = r - (PC_R + PC_REL)
+    inn = (PC_R - 0.6) - r
+    cham = d2 + np.maximum(r - PC_R, 0)   # flanks lean 45 degrees above the wall, straight inside it
+    return np.maximum.reduce([cham, out, inn])
+
+def _pc_cup(P):
+    r, u, z = _pc_cyl(P)
+    q2 = np.stack([r - (PC_R - 3.0), z - 3.0, np.zeros_like(z)], -1)
+    base = np.where((q2[..., 0] > 0) & (q2[..., 1] < 0), np.hypot(np.maximum(q2[..., 0], 0), np.minimum(q2[..., 1], 0)) - 3.0,
+                    np.maximum(r - PC_R, -z))           # rounded 3 mm bottom edge
+    outer = np.maximum(base, z - PC_H)
+    cup = np.maximum(outer, -(np.maximum(r - (PC_R - PC_W), PC_FLOOR - z)))
+    q = _pc_uz(u, z)
+    ear = np.maximum.reduce([_pc_ear2(q), r - PC_R, (PC_R - PC_W) - r, (PC_H - 8) - z])
+    cup = np.minimum(cup, ear)
+    tail = _pc_relief(r, _pc_tail2(q), z)
+    tail = np.maximum(tail, 4.0 - z)
+    return np.minimum(cup, tail), r, q, z
+
+def _pc_parts(P):
+    cup, r, q, z = _pc_cup(P)
+    dark2, pink2 = _pc_face(q)
+    front = np.abs(q[..., 0]) < 0.5 * np.pi * PC_R           # face only on the front half
+    dark = np.where(front, _pc_relief(r, dark2, z), 1.0)
+    pink = np.where(front, _pc_relief(r, pink2, z), 1.0)
+    pink = np.maximum(pink, -dark)
+    feat = np.minimum(dark, pink)
+    body = np.maximum(cup, -feat)
+    return body, dark, pink
+
+def kitty_pencil_cup(step=0.55):
+    lo, hi = (-PC_R - 2, -PC_R - 2, 0), (PC_R + 2, PC_R + 2, 118)
+    parts = []
+    for i, (nm, c) in enumerate((("cup", "#F2A65A"), ("face_dark", "#2B2E3A"), ("face_pink", "#F49AB5"))):
+        if i == 0: v, f = mesh(lambda P: _pc_parts(P)[0], lo, hi, step)
+        else:
+            flo, fhi = (-PC_R - 2, -PC_R - 2, 8), (PC_R + 2, 0, 116)
+            v, f = mesh(lambda P, i=i: _pc_parts(P)[i], flo, fhi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, colour_3mf=parts, meta=dict(view=(16, -15), line="functional",
+        print_hint="Prints upright, open top, no supports, no brim: the walls are vertical and the face and tail stand 1 mm proud with 45-degree flanks. 0.2 mm layers, 3 walls, 15% infill. In one colour print only the cup; with an AMS load the 3MF (cup orange, face dark grey, nose, cheeks, paws and inner ears pink). Holds about 30 pencils or crayons (inside 67 mm wide, 93 mm deep)."))
+
+CATALOG2["kitty-pencil-cup"] = (kitty_pencil_cup, dict(title="Kitty Pencil Cup", title_vi="Cốc Đựng Bút Mèo Con", price=1.49,
+    blurb="A round pencil cup with cat ears on the rim, a smiling raised face and a curled tail for a child's desk. Prints upright with no supports; optional 3-colour 3MF.",
+    tags=["pencil-holder", "pen-cup", "desk", "kids", "cat", "school", "organizer", "gift", "stocking-stuffer"]))

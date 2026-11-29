@@ -3,6 +3,93 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "kitty-pencil-cup",
+   "title": "Kitty Pencil Cup",
+   "title_vi": "C\u1ed1c \u0110\u1ef1ng B\u00fat M\u00e8o Con",
+   "price": 1.49,
+   "blurb": "A round pencil cup with cat ears on the rim, a smiling raised face and a curled tail for a child's desk. Prints upright with no supports; optional 3-colour 3MF.",
+   "tags": [
+    "pencil-holder",
+    "pen-cup",
+    "desk",
+    "kids",
+    "cat",
+    "school",
+    "organizer",
+    "gift",
+    "stocking-stuffer"
+   ],
+   "line": "functional",
+   "print_hint": "Prints upright, open top, no supports, no brim: the walls are vertical and the face and tail stand 1 mm proud with 45-degree flanks. 0.2 mm layers, 3 walls, 15% infill. In one colour print only the cup; with an AMS load the 3MF (cup orange, face dark grey, nose, cheeks, paws and inner ears pink). Holds about 30 pencils or crayons (inside 67 mm wide, 93 mm deep).",
+   "parts": [
+    {
+     "name": "cup",
+     "triangles": 1532960,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 66.07,
+     "size_mm": [
+      76.0,
+      77.0,
+      118.9
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "face_dark",
+     "triangles": 21916,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 7,
+     "volume_cm3": 0.32,
+     "size_mm": [
+      67.1,
+      20.8,
+      23.8
+     ],
+     "min_z": 51.6
+    },
+    {
+     "name": "face_pink",
+     "triangles": 42388,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 13,
+     "volume_cm3": 0.8,
+     "size_mm": [
+      56.8,
+      14.1,
+      100.8
+     ],
+     "min_z": 11.8
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/kitty-pencil-cup/web_cup.bin",
+     "color": "#F2A65A",
+     "name": "cup"
+    },
+    {
+     "file": "products/kitty-pencil-cup/web_face_dark.bin",
+     "color": "#2B2E3A",
+     "name": "face_dark"
+    },
+    {
+     "file": "products/kitty-pencil-cup/web_face_pink.bin",
+     "color": "#F49AB5",
+     "name": "face_pink"
+    }
+   ],
+   "download": "",
+   "cover": "products/kitty-pencil-cup/cover.jpg",
+   "build_seconds": 89.3,
+   "download_bytes": 28117661,
+   "dropped": "2026-11-29"
+  },
+  {
    "slug": "sculpt-santa",
    "title": "Chibi Santa",
    "price": 2.49,
@@ -3290,6 +3377,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-11-28 08:49",
- "featured": "sculpt-santa"
+ "updated": "2026-11-29 08:56",
+ "featured": "kitty-pencil-cup"
 }

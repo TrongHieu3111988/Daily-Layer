@@ -1,0 +1,16 @@
+{
+ "id": "sled",
+ "title": "Toy Sled Race",
+ "hook": "Sledding with\ntoy friends!",
+ "captions": {
+  "ready": ["Ready on the hill..."],
+  "push": ["Push!", "Wheee!", "Go go go!", "One more!"],
+  "bump": ["Bump! Boing!", "Over the hump!"],
+  "land": ["Plop! Into the snow!", "Soft landing!", "Snow pile party!"],
+  "last": ["Soft snow landing!"]
+ },
+ "yt_title": "Sledding with toy friends! Free winter game for kids #Shorts",
+ "yt_desc": "A toy friend waits on a sled at the top of a snowy hill. Tap the sled to push it: bump, bump, plop into the snow pile! Easy enough for a 4-year-old, in English and Vietnamese, with no ads and no signing up, and every toy is a real model you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #Christmas #Sledding #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

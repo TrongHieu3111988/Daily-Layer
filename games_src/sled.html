@@ -1,0 +1,284 @@
+<title>Toy Sled Race</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Sled Race: tap the sled to push a toy friend down a snowy hill; it bumps over two humps and lands in a snow pile. */
+.stage{background:linear-gradient(#9FD3FF,#D9EEFF 55%,#F4FAFF);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#17254F,#2A3D72 60%,#3B4E86)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#17254F,#2A3D72 60%,#3B4E86)}}
+.goal{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:8px 16px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);position:relative;z-index:4;min-height:56px}
+.goal b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:var(--outline)}
+.rides{display:flex;gap:4px;flex:none}
+.rides i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--outline);background:rgba(127,140,180,.25)}
+.rides i.on{background:#5DB8FF}
+.field{position:relative;flex:1;min-height:0;width:100%;touch-action:manipulation}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.push{position:absolute;z-index:3;border:0;padding:0;background:none;border-radius:24px;touch-action:manipulation;cursor:pointer}
+.push:focus-visible{outline:4px solid #FFC93C}
+.hand{position:absolute;z-index:7;width:54px;height:54px;pointer-events:none;animation:tapme 1s ease-in-out infinite}
+@keyframes tapme{50%{transform:translateY(12px) scale(.9)}}
+.toast{z-index:8}
+@media (prefers-reduced-motion:reduce){.hand{animation:none}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Sled Race</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6L12 16.6 6.5 19.6l1.2-6L3.2 9.4l6.1-.8z" fill="#FFC93C" stroke="#1B2547" stroke-width="2" stroke-linejoin="round"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="goal"><div class="rides" id="rides" aria-hidden="true"></div><b id="say" aria-live="polite"></b></div>
+    <div class="field" id="field">
+      <canvas id="cv"></canvas>
+      <button class="push" id="push" type="button"></button>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas class="hero" id="introArt" width="400" height="280" style="position:static;animation:none;transform:none;pointer-events:auto"></canvas>
+    <h2 data-t="introH">Sled time!</h2>
+    <p data-t="introP">A toy friend waits on a sled at the top of a snowy hill. Tap the sled to give it a push. Wheee!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's slide!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">What a ride!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Sled Race", back: "Back", sound: "Sound on or off", introH: "Sled time!", introP: "A toy friend waits on a sled at the top of a snowy hill. Tap the sled to give it a push. Wheee!", start: "Let's slide!", again: "Play again", home: "More games",
+  ready: n => "Tap the sled to push " + n + "!", go: n => "Wheee! " + n + " is sliding!", bump: "Bump!", land: n => "Plop! " + n + " landed in the snow!", next: "Here comes the next friend!",
+  push: n => "Push the sled with " + n, overH: "What a ride!", overP: n => "You pushed " + n + " friends down the snowy hill. They all landed softly in the snow!" };
+K.words.vi = { title: "Đua Xe Trượt Tuyết", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Trượt tuyết nào!", introP: "Một bạn đồ chơi ngồi trên xe trượt ở đỉnh đồi tuyết. Chạm vào xe trượt để đẩy bạn ấy. Víu!", start: "Trượt thôi!", again: "Chơi lại", home: "Trò khác",
+  ready: n => "Chạm vào xe trượt để đẩy " + n + "!", go: n => "Víu! " + n + " đang trượt!", bump: "Xóc!", land: n => "Phịch! " + n + " rơi vào đống tuyết!", next: "Bạn tiếp theo tới rồi!",
+  push: n => "Đẩy xe trượt của " + n, overH: "Trượt vui quá!", overP: n => "Bé đã đẩy " + n + " bạn trượt xuống đồi tuyết. Bạn nào cũng rơi êm vào tuyết!" };
+
+const RIDES = 6;
+let toys = [], queue = [], rides = 0, running = false, W = 0, H = 0, DPR = 1, raf = 0, idleT = null;
+let sled = null, landed = [], puffs = [], flakes = [], lastSay = null;
+const $ = id => document.getElementById(id), cv = $("cv"), g = cv.getContext("2d");
+function sayK(k, ...a) { lastSay = [k, ...a]; $("say").textContent = K.t(k, ...a.map(x => typeof x === "object" ? K.toyName(x) : x)); }
+
+// ---- the hill: a slope from top-left to bottom-right with two soft humps, and a snow pile at the foot ----
+const X0 = () => W * 0.2, X1 = () => W * 0.6, PILE = () => ({ x: W * 0.74, y: H * 0.8 });
+function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+function hillY(x) {
+  const t = (x - W * 0.08) / (W * 0.66), top = H * 0.32, bot = H * 0.8;
+  let y = top + (bot - top) * smooth(t);
+  if (x > W * 0.74) y = bot;
+  const hump = (c, w, h) => h * Math.exp(-Math.pow((x - c) / w, 2));
+  return y - hump(W * 0.36, W * 0.05, H * 0.04) - hump(W * 0.52, W * 0.045, H * 0.035);
+}
+function slope(x) { return (hillY(x + 2) - hillY(x - 2)) / 4; }
+const HUMPS = () => [W * 0.36, W * 0.52];
+
+function resize() {
+  const r = $("field").getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (sled && sled.state === "wait") sled.x = X0();
+  placeButton(); draw();
+}
+const size = () => Math.max(60, Math.min(W * 0.27, H * 0.17, 140));
+
+function newSled() {
+  if (!queue.length) queue = toys.slice().sort(() => Math.random() - .5);
+  const toy = queue.pop();
+  sled = { toy, x: X0() - W * 0.25, v: 0, hop: 0, hv: 0, state: "enter", passed: 0, fly: null, wob: 0 };
+  sayK("next");
+  $("push").setAttribute("aria-label", K.t("push", K.toyName(toy)));
+}
+function placeButton() {
+  const b = $("push"), s = size();
+  if (!sled) { b.style.display = "none"; return; }
+  b.style.display = "block";
+  const x = sled.state === "wait" || sled.state === "enter" ? X0() : sled.x, y = hillY(x);
+  b.style.left = (x - s * 0.85) + "px"; b.style.top = (y - s * 1.35) + "px"; b.style.width = s * 1.7 + "px"; b.style.height = s * 1.6 + "px";
+}
+
+// ---- drawing ----
+function drawHill() {
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  g.fillStyle = "#fff"; g.strokeStyle = K.INK; g.lineWidth = 3;
+  // far hills
+  g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.moveTo(0, H * 0.42);
+  g.quadraticCurveTo(W * 0.3, H * 0.2, W * 0.6, H * 0.4); g.quadraticCurveTo(W * 0.85, H * 0.28, W, H * 0.38); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  // pine trees on the far hill
+  [[0.78, 0.36], [0.9, 0.33], [0.66, 0.38]].forEach(([fx, fy]) => {
+    const x = W * fx, y = H * fy, s = Math.min(W, H) * 0.07;
+    g.fillStyle = "#3FA06A"; g.beginPath(); g.moveTo(x, y - s * 1.6); g.lineTo(x + s * 0.7, y); g.lineTo(x - s * 0.7, y); g.closePath(); g.fill(); g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x, y - s * 1.6); g.lineTo(x + s * 0.28, y - s * 1.0); g.lineTo(x - s * 0.28, y - s * 1.0); g.closePath(); g.fill();
+  });
+  // the sledding hill
+  g.fillStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.moveTo(-5, H + 5); g.lineTo(-5, hillY(0));
+  for (let x = 0; x <= W + 5; x += 4) g.lineTo(x, hillY(x));
+  g.lineTo(W + 5, H + 5); g.closePath(); g.fill(); g.stroke();
+  // soft snow shadows and a little fence on the lower slope
+  g.strokeStyle = "rgba(93,140,220,.18)"; g.lineWidth = 10; g.lineCap = "round";
+  [[0.12, 0.62, 0.3, 0.7], [0.3, 0.86, 0.55, 0.92], [0.06, 0.8, 0.18, 0.84]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(W * a, H * b); g.quadraticCurveTo(W * (a + c) / 2, H * (b + d) / 2 - 10, W * c, H * d); g.stroke(); });
+  g.strokeStyle = K.INK; g.fillStyle = "#C98A55"; g.lineWidth = 2.5; g.lineCap = "butt";
+  for (let i = 0; i < 4; i++) { const x = W * (0.06 + i * 0.07), y = H * 0.74 + i * 4; g.beginPath(); g.rect(x, y - 30, 10, 34); g.fill(); g.stroke(); }
+  g.beginPath(); g.rect(W * 0.04, H * 0.74 - 22, W * 0.25, 7); g.fill(); g.stroke();
+  [[0.16, 0.95, 0.06], [0.42, 0.98, 0.05]].forEach(([fx, fy, fs]) => {
+    const x = W * fx, y = H * fy, s = W * fs * 1.3;
+    g.fillStyle = "#3FA06A"; g.beginPath(); g.moveTo(x, y - s * 2); g.lineTo(x + s * 0.8, y); g.lineTo(x - s * 0.8, y); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x, y - s * 2); g.lineTo(x + s * 0.3, y - s * 1.25); g.lineTo(x - s * 0.3, y - s * 1.25); g.closePath(); g.fill();
+  });
+  // sled tracks
+  g.strokeStyle = "rgba(93,184,255,.35)"; g.lineWidth = 2; g.setLineDash([10, 8]); g.beginPath();
+  for (let x = X0(); x <= X1(); x += 6) { const y = hillY(x) + 7; x === X0() ? g.moveTo(x, y) : g.lineTo(x, y); }
+  g.stroke(); g.setLineDash([]);
+}
+function drawPileBack() {
+  const p = PILE(), s = size();
+  g.fillStyle = "#F2F9FF"; g.strokeStyle = K.INK; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(p.x, p.y + s * 0.2, s * 1.05, s * 0.6, 0, Math.PI, 0); g.fill(); g.stroke();
+}
+function drawPileFront() {
+  const p = PILE(), s = size();
+  g.fillStyle = "#fff"; g.strokeStyle = K.INK; g.lineWidth = 3;
+  [[-0.6, 0.2, 0.48], [0.6, 0.22, 0.5], [0, 0.3, 0.62]].forEach(([dx, dy, r]) => {
+    g.beginPath(); g.ellipse(p.x + dx * s, p.y + dy * s + 4, s * r, s * r * 0.55, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+  });
+}
+function drawToy(t, x, y, s, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot || 0);
+  if (t.img) g.drawImage(t.img, -s / 2, -s, s, s);
+  else { g.fillStyle = t.colour || "#FFC93C"; g.beginPath(); g.arc(0, -s / 2, s * 0.4, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = K.INK; g.stroke(); }
+  g.restore();
+}
+function drawSled(x, y, ang, s, toy, hop) {
+  g.save(); g.translate(x, y - hop); g.rotate(ang);
+  if (toy) drawToy(toy, 0, -s * 0.16, s * 0.95, 0);
+  // the sled: red wooden deck and a curled runner
+  g.lineWidth = 3; g.strokeStyle = K.INK; g.lineJoin = "round"; g.lineCap = "round";
+  g.fillStyle = "#E8473B"; g.beginPath(); g.roundRect ? g.roundRect(-s * 0.6, -s * 0.2, s * 1.15, s * 0.2, s * 0.06) : g.rect(-s * 0.6, -s * 0.2, s * 1.15, s * 0.2); g.fill(); g.stroke();
+  g.strokeStyle = K.INK; g.lineWidth = 4; g.beginPath(); g.moveTo(-s * 0.62, s * 0.06); g.lineTo(s * 0.48, s * 0.06);
+  g.quadraticCurveTo(s * 0.72, s * 0.06, s * 0.7, -s * 0.12); g.quadraticCurveTo(s * 0.68, -s * 0.24, s * 0.56, -s * 0.2); g.stroke();
+  g.lineWidth = 3; [-0.4, 0.3].forEach(f => { g.beginPath(); g.moveTo(s * f, 0); g.lineTo(s * f, s * 0.06); g.stroke(); });
+  g.restore();
+}
+function draw() {
+  if (!W) return;
+  g.clearRect(0, 0, W, H);
+  drawHill(); drawPileBack();
+  const p = PILE(), s = size();
+  landed.slice(-3).forEach((t, i, a) => drawToy(t, p.x + (i - (a.length - 1) / 2) * s * 0.42, p.y + s * 0.02 - (i === a.length - 1 ? s * 0.06 : 0), s * 0.78, (i - (a.length - 1) / 2) * 0.18));
+  if (sled) {
+    if (sled.fly) { const f = sled.fly; drawToy(sled.toy, f.x, f.y, s * 0.95, f.rot); }
+    const x = sled.state === "wait" ? X0() : sled.x, ang = Math.atan(slope(Math.max(0, x)));
+    drawSled(x, hillY(Math.max(0, x)), ang + (sled.state === "wait" ? Math.sin(sled.wob) * 0.04 : 0), s, sled.fly ? null : sled.toy, sled.hop);
+  }
+  drawPileFront();
+  puffs.forEach(q => { g.fillStyle = `rgba(255,255,255,${q.a})`; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); });
+  flakes.forEach(f => { g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(f.x * W, f.y * H, f.r, 0, 7); g.fill(); });
+}
+
+// ---- the ride ----
+let last = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+  step(dt); draw(); raf = requestAnimationFrame(loop);
+}
+function step(dt) {
+  if (!K.CALM) flakes.forEach(f => { f.y += f.v * dt; f.x += Math.sin(f.y * 6 + f.r) * 0.0015; if (f.y > 1.05) { f.y = -0.05; f.x = Math.random(); } });
+  puffs.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 300 * dt; q.a -= dt * 1.4; }); puffs = puffs.filter(q => q.a > 0);
+  if (!sled) return;
+  const S = sled;
+  if (S.state === "enter") { S.x += W * 0.6 * dt; if (S.x >= X0() || K.CALM) { S.x = X0(); S.state = "wait"; sayK("ready", S.toy); idle(); placeButton(); } }
+  else if (S.state === "wait") S.wob += dt * 3;
+  else if (S.state === "ride") {
+    S.v += (220 + 900 * Math.max(0, slope(S.x))) * dt; S.v = Math.min(S.v, W * 0.9); S.x += S.v * dt;
+    const hs = HUMPS();
+    if (S.passed < hs.length && S.x >= hs[S.passed] + W * 0.02) { S.passed++; S.hv = 260; K.sfx.boing(); sayK("bump"); }
+    if (S.hv || S.hop > 0) { S.hop += S.hv * dt; S.hv -= 1100 * dt; if (S.hop <= 0) { S.hop = 0; S.hv = 0; K.sfx.thud(); } }
+    if (S.passed >= 2 && S.hop === 0 && lastSay && lastSay[0] === "bump") sayK("go", S.toy);
+    if (S.x >= X1()) { S.state = "fly"; const p = PILE(); S.fly = { x: S.x, y: hillY(S.x) - size() * 0.16, x0: S.x, y0: hillY(S.x) - size() * 0.16, tx: p.x, ty: p.y + size() * 0.02, t: 0, rot: 0 }; K.sfx.pop(); }
+    placeButton();
+  } else if (S.state === "fly") {
+    const f = S.fly; f.t = Math.min(1, f.t + dt / 0.75);
+    f.x = f.x0 + (f.tx - f.x0) * f.t; f.y = f.y0 + (f.ty - f.y0) * f.t - Math.sin(Math.PI * f.t) * size() * 1.3; f.rot = f.t * Math.PI * 2;
+    S.x = Math.min(S.x + S.v * dt * 0.25, W * 0.76); S.v *= 0.9;
+    if (f.t >= 1) land();
+  }
+}
+function land() {
+  const S = sled, p = PILE();
+  K.sfx.thud(); setTimeout(K.sfx.chime, 120);
+  for (let i = 0; i < (K.CALM ? 0 : 16); i++) puffs.push({ x: p.x + (Math.random() - .5) * size(), y: p.y, r: 5 + Math.random() * 9, vx: (Math.random() - .5) * 260, vy: -150 - Math.random() * 220, a: 1 });
+  landed.push(S.toy); rides++; $("count").textContent = rides;
+  const dot = $("rides").children[rides - 1]; if (dot) dot.classList.add("on");
+  sayK("land", S.toy);
+  const r = cv.getBoundingClientRect(); if (!K.CALM) K.confetti(r.left + p.x, r.top + p.y - size() * 0.4, 18);
+  sled = null; placeButton();
+  setTimeout(() => { if (!running) return; if (rides >= RIDES) finish(); else { newSled(); placeButton(); } }, 1500);
+}
+function push() {
+  if (!running || !sled || sled.state !== "wait") return;
+  clearIdle(); K.sfx.pop(); sled.state = "ride"; sled.v = W * 0.12; sayK("go", sled.toy);
+  if (K.CALM) { sled.x = X1() - 1; }
+}
+function clearIdle() { clearTimeout(idleT); const h = document.querySelector(".hand"); if (h) h.remove(); }
+function idle() {
+  clearIdle();
+  idleT = setTimeout(() => {
+    if (!running || !sled || sled.state !== "wait") return;
+    const h = document.createElement("div"); h.className = "hand"; h.innerHTML = '<svg viewBox="0 0 54 54"><path d="M20 50c-6-6-12-14-10-18s7 0 9 3V10a4 4 0 018 0v14a4 4 0 018 0v3a4 4 0 018 1v14c0 5-4 9-9 9z" fill="#FFE0C2" stroke="#1B2547" stroke-width="3" stroke-linejoin="round"/></svg>';
+    h.style.left = (X0() - 6) + "px"; h.style.top = (hillY(X0()) - size() * 0.2) + "px"; $("field").appendChild(h);
+  }, 6000);
+}
+function finish() {
+  running = false; clearIdle();
+  $("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");
+  $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", rides);
+  $("over").hidden = false; K.sfx.tada(); K.confetti(); $("againBtn").focus();
+}
+function start(list) {
+  toys = list.length ? list : [{ title: "Friend", title_vi: "Bạn", colour: "#FFC93C" }];
+  rides = 0; landed = []; puffs = []; queue = []; running = true; $("count").textContent = "0";
+  $("intro").hidden = true; $("over").hidden = true;
+  $("rides").innerHTML = Array.from({ length: RIDES }, () => "<i></i>").join("");
+  flakes = Array.from({ length: K.CALM ? 0 : 22 }, () => ({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3, v: 0.03 + Math.random() * 0.05 }));
+  resize(); newSled(); placeButton();
+  cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);
+}
+
+$("push").onclick = push;
+window.addEventListener("resize", resize);
+K.initBar(); K.onLang = () => { if (lastSay) sayK(...lastSay); if (sled) $("push").setAttribute("aria-label", K.t("push", K.toyName(sled.toy))); }; K.applyWords();
+function introArt(list) {
+  const c = $("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#D9EEFF"; x.fillRect(0, 0, 400, 280);
+  x.fillStyle = "#fff"; x.strokeStyle = K.INK; x.lineWidth = 4;
+  x.beginPath(); x.moveTo(0, 280); x.lineTo(0, 90); x.bezierCurveTo(120, 90, 200, 230, 400, 240); x.lineTo(400, 280); x.closePath(); x.fill(); x.stroke();
+  x.beginPath(); x.ellipse(340, 246, 60, 34, 0, Math.PI, 0); x.fill(); x.stroke();
+  const t = (list || []).find(t => t.img);
+  x.save(); x.translate(150, 150); x.rotate(0.55);
+  if (t) x.drawImage(t.img, -42, -92, 84, 84);
+  x.fillStyle = "#E8473B"; x.beginPath(); x.rect(-50, -14, 96, 16); x.fill(); x.stroke();
+  x.lineWidth = 5; x.beginPath(); x.moveTo(-52, 6); x.lineTo(40, 6); x.quadraticCurveTo(60, 6, 58, -10); x.stroke();
+  x.restore();
+  x.lineWidth = 3; x.strokeStyle = "#5DB8FF"; [[60, 90], [80, 104], [70, 120]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 30, b + 14); x.stroke(); });
+}
+introArt();
+$("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+$("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+$("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

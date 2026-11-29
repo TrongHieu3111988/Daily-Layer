@@ -144,6 +144,22 @@ const DIRECTORS = {
     }
     await hold(10);
   },
+  // Toy Sled Race: a toy friend waits on a sled at the top of the hill; tap the sled, it bumps over two humps and plops into the snow pile (5 rides)
+  async sled(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await hold(24); await s.tap("#startBtn");
+    for (let r = 0; r < 5; r++) {
+      await until(`!!sled && sled.state === "wait"`);
+      if (r === 0) s.mark("ready");
+      await hold(r === 0 ? 26 : 12);
+      await s.tap("#push"); s.mark("push");
+      await until(`!sled || sled.passed >= 1`); if (r < 2) s.mark("bump");
+      await until(`rides > ${r}`);
+      s.mark(r === 4 ? "last" : "land"); await hold(r === 4 ? 44 : 22);
+    }
+  },
   // Toy Snowball Toss: toy friends peek out of snow forts; tap each one a moment after it peeks (one throw at an empty fort in round 2), snowball flies, friend giggles
   async snow(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

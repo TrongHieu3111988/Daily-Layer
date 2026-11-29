@@ -115,6 +115,11 @@
    "id": "snow",
    "artifact": "https://claude.ai/artifact/9bWQ7RzQGqQi44id5P8Y22",
    "library": "2d"
+  },
+  {
+   "id": "sled",
+   "artifact": "https://claude.ai/artifact/4AbeCNeYSGjkcnFRiXjtag",
+   "library": "2d"
   }
  ]
 }
