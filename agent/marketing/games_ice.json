@@ -1,0 +1,16 @@
+{
+ "id": "ice",
+ "title": "Toy Ice Skating",
+ "hook": "Draw a line,\nwatch them skate!",
+ "captions": {
+  "ready": ["A frozen pond..."],
+  "draw": ["Draw a line!"],
+  "catch": ["Got one!", "Snowflake!", "Swoosh!", "Catch it!"],
+  "done": ["All caught!", "Next skater!"],
+  "last": ["What a skater!"]
+ },
+ "yt_title": "Draw a line, watch toys ice skate! Free winter game for kids #Shorts",
+ "yt_desc": "Draw a line on a frozen pond with your finger and a toy friend skates along it, catching snowflakes. Easy enough for a 4-year-old, in English and Vietnamese, with no ads and no signing up, and every toy is a real model you can 3D print at home, like our new Chibi Lucky Goat for the Year of the Goat.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #IceSkating #Winter #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

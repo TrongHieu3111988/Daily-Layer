@@ -3,6 +3,210 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "sculpt-goat",
+   "title": "Chibi Lucky Goat",
+   "price": 2.49,
+   "blurb": "Chibi lucky goat for the Year of the Goat (Lunar New Year / Tet 2027): curled horns, floppy pink-lined ears, a cream muzzle and chin tuft, and a red festive scarf with a gold bell. One solid piece, colour-split for AMS.",
+   "tags": [
+    "figure",
+    "cute",
+    "animal",
+    "kids",
+    "multicolor",
+    "year-of-the-goat",
+    "lunar-new-year",
+    "tet",
+    "2027",
+    "zodiac",
+    "goat",
+    "gift"
+   ],
+   "line": "figure",
+   "print_hint": "Sculpted in Sculpt Studio. Painted OBJ/3MF (Bambu Studio maps the colours to your filaments on import), colour-split 3MF and single-colour STL; 0.12-0.16 mm layers.",
+   "parts": [
+    {
+     "name": "body",
+     "triangles": 176088,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 74.65,
+     "size_mm": [
+      59.0,
+      55.4,
+      70.1
+     ],
+     "min_z": 0.0
+    }
+   ],
+   "colour_parts": [
+    {
+     "name": "white",
+     "triangles": 188052,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 61.35,
+     "size_mm": [
+      59.0,
+      51.0,
+      65.7
+     ],
+     "min_z": -0.05
+    },
+    {
+     "name": "red",
+     "triangles": 53752,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 7.25,
+     "size_mm": [
+      44.9,
+      44.6,
+      11.4
+     ],
+     "min_z": 20.52
+    },
+    {
+     "name": "ginger",
+     "triangles": 21360,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 2.07,
+     "size_mm": [
+      31.6,
+      19.2,
+      14.5
+     ],
+     "min_z": 55.53
+    },
+    {
+     "name": "pink",
+     "triangles": 5972,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 0.22,
+     "size_mm": [
+      52.9,
+      24.4,
+      9.1
+     ],
+     "min_z": 39.53
+    },
+    {
+     "name": "cream",
+     "triangles": 18228,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 2.81,
+     "size_mm": [
+      15.3,
+      20.3,
+      22.0
+     ],
+     "min_z": 27.06
+    },
+    {
+     "name": "ink",
+     "triangles": 4896,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 0.29,
+     "size_mm": [
+      22.4,
+      14.2,
+      18.5
+     ],
+     "min_z": 35.25
+    },
+    {
+     "name": "gold",
+     "triangles": 3952,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 0.34,
+     "size_mm": [
+      9.4,
+      8.7,
+      9.3
+     ],
+     "min_z": 17.36
+    },
+    {
+     "name": "slate",
+     "triangles": 3952,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 0.19,
+     "size_mm": [
+      27.5,
+      4.4,
+      6.1
+     ],
+     "min_z": -0.07
+    }
+   ],
+   "watertight": true,
+   "smooth": true,
+   "web": [
+    {
+     "file": null,
+     "color": "#FBFBF8",
+     "name": "white"
+    },
+    {
+     "file": null,
+     "color": "#D9443F",
+     "name": "red"
+    },
+    {
+     "file": null,
+     "color": "#C27C43",
+     "name": "ginger"
+    },
+    {
+     "file": null,
+     "color": "#F7A1B5",
+     "name": "pink"
+    },
+    {
+     "file": null,
+     "color": "#F4E9D4",
+     "name": "cream"
+    },
+    {
+     "file": null,
+     "color": "#24283A",
+     "name": "ink"
+    },
+    {
+     "file": null,
+     "color": "#E8B93C",
+     "name": "gold"
+    },
+    {
+     "file": null,
+     "color": "#7C8396",
+     "name": "slate"
+    }
+   ],
+   "preview": "products/sculpt-goat/preview_fc.bin",
+   "preview_face": true,
+   "download": "",
+   "cover": "products/sculpt-goat/cover.jpg",
+   "build_seconds": 0,
+   "title_vi": "D\u00ea Con May M\u1eafn",
+   "download_bytes": 11191453,
+   "dropped": "2026-11-30"
+  },
+  {
    "slug": "kitty-pencil-cup",
    "title": "Kitty Pencil Cup",
    "title_vi": "C\u1ed1c \u0110\u1ef1ng B\u00fat M\u00e8o Con",
@@ -3377,6 +3581,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-11-29 08:56",
- "featured": "kitty-pencil-cup"
+ "updated": "2026-11-30 08:49",
+ "featured": "sculpt-goat"
 }

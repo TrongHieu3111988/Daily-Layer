@@ -1,7 +1,21 @@
 {
- "updated": "2026-11-28 08:49",
- "featured": "sculpt-santa",
+ "updated": "2026-11-30 08:49",
+ "featured": "sculpt-goat",
  "toys": [
+  {
+   "slug": "sculpt-goat",
+   "title": "Chibi Lucky Goat",
+   "title_vi": "D\u00ea Con May M\u1eafn",
+   "price": 2.49,
+   "dropped": "2026-11-30",
+   "height_mm": 70.2,
+   "game": "products/sculpt-goat/game.bin",
+   "cover": "products/sculpt-goat/cover.jpg",
+   "icon": "products/sculpt-goat/icon.png",
+   "colour": "#FBFBF8",
+   "look": null,
+   "featured": true
+  },
   {
    "slug": "sculpt-santa",
    "title": "Chibi Santa",
@@ -14,7 +28,7 @@
    "icon": "products/sculpt-santa/icon.png",
    "colour": "#D9443F",
    "look": null,
-   "featured": true
+   "featured": false
   },
   {
    "slug": "sculpt-snowman",

@@ -41,6 +41,7 @@ BLURB = {
     "reindeer": "Chibi reindeer with branching antlers, a red berry nose, a cream muzzle and a green knitted scarf. One solid piece, colour-split for AMS.",
     "snowman": "Chibi snowman with a red knitted beanie and pompom, a carrot nose, coal buttons, a red scarf and mitten arms. One solid piece, colour-split for AMS.",
     "santa": "Chibi Santa with a fluffy white beard, a red hat with a white cuff and pompom, a black belt with a gold buckle, mittens and boots. One solid piece, colour-split for AMS.",
+    "goat": "Chibi lucky goat for the Year of the Goat (Lunar New Year / Tet 2027): curled horns, floppy pink-lined ears, a cream muzzle and chin tuft, and a red festive scarf with a gold bell. One solid piece, colour-split for AMS.",
     "kitten": "Tabby kitten with pink ears, a white muzzle and its tail wrapped round its paws. Colour-split for AMS.",
 }
 

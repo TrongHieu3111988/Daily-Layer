@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
               green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,37 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  goat(s, k) {
+    // chibi lucky goat for the Year of the Goat (our own design): round white body, cream muzzle, short curled horns,
+    // floppy ears with pink insides, a little chin tuft, a red festive scarf with a gold bell, slate hooves
+    k.blob([0, -0.34, 0], 0.37, "white");                                                        // body
+    k.blob([0, 0.07, 0.04], 0.33, "white");                                                      // head
+    // floppy ears sticking out sideways and drooping a little
+    k.mirror(sx => k.line([0.25 * sx, 0.14, 0.02], [0.45 * sx, 0.07, 0.06], 0.08, 0.05, "white", 12));
+    k.mirror(sx => { for (let t = 0; t <= 1; t += 0.25) k.paint([0.3 * sx + 0.13 * sx * t, 0.12 - 0.05 * t, 0.11], 0.04, "pink"); });
+    // short horns curling back and down, thick enough to print (about 4-5 mm)
+    k.mirror(sx => {
+      k.line([0.1 * sx, 0.33, 0.02], [0.15 * sx, 0.45, -0.06], 0.06, 0.05, "ginger", 10);
+      k.line([0.15 * sx, 0.45, -0.06], [0.2 * sx, 0.43, -0.18], 0.05, 0.043, "ginger", 10);
+      k.line([0.2 * sx, 0.43, -0.18], [0.22 * sx, 0.33, -0.2], 0.043, 0.04, "ginger", 8);
+    });
+    // fluffy forelock between the horns
+    for (const [x, y, z, r] of [[0, 0.36, 0.06, 0.07], [0.05, 0.34, 0.1, 0.055], [-0.05, 0.34, 0.1, 0.055]]) k.blob([x, y, z], r, "white");
+    k.line([0, 0.02, 0.28], [0, -0.01, 0.39], 0.12, 0.095, "cream", 10);                       // muzzle
+    const muzzle = []; for (let x = -0.11; x <= 0.1101; x += 0.025) for (let y = -0.09; y <= 0.07; y += 0.025) muzzle.push([x, y]);
+    k.stroke("paint", muzzle, 0.045, 1, { color: "cream" });
+    k.blob([0, 0.03, 0.46], 0.035, "pink");                                                      // little nose
+    k.mirror(sx => k.eye(0.13 * sx, 0.17, 0.3, 0.047));
+    k.mirror(sx => k.paint([0.22 * sx, 0.03, 0.26], 0.05, "pink"));                              // rosy cheeks
+    k.smile(k.arc(0, -0.04, 0.05, 0.028, Math.PI * 1.15, Math.PI * 1.85, 10), 0.026);
+    k.line([0, -0.12, 0.33], [0, -0.2, 0.35], 0.055, 0.04, "cream", 8);                        // chin tuft
+    // red festive scarf round the neck, with a gold bell at the front
+    for (let a = 0; a < 26; a++) { const t = a / 26 * Math.PI * 2; k.blob([0.31 * Math.sin(t), -0.24 + 0.015 * Math.cos(2 * t), 0.3 * Math.cos(t)], 0.07, "red"); }
+    { const h = k.hit(0, -0.31); if (h) k.blob([h.p[0], h.p[1], h.p[2] - 0.005], 0.065, "gold"); }
+    { const h = k.hit(0, -0.31); if (h) k.paint(h.p, 0.02, "red"); }
+    k.mirror(sx => { k.line([0.15 * sx, -0.63, 0.16], [0.17 * sx, -0.66, 0.3], 0.085, 0.075, "white", 6); k.paint([0.17 * sx, -0.64, 0.36], 0.08, "slate"); });   // hooves
+    k.blob([0, -0.32, -0.37], 0.07, "white");                                                    // little tail
+  },
   santa(s, k) {
     // chibi Santa (our own design): round red suit, peach face with a fluffy white beard and moustache, red hat with a white cuff
     // bending back to a pompom, black belt with a gold buckle, white fur trim down the front, mittens and black boots

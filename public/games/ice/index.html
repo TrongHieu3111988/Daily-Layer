@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toy Ice Skating – free kids&#x27; game | Daily Layer</title>
+<!--seo-->
+<meta name="description" content="Draw a line on a frozen pond with your finger and a toy friend skates along it, catching snowflakes. A free winter drawing game for small kids, from our 3D-printable toy shop.">
+<link rel="canonical" href="https://dailylayer.funny3dprint.workers.dev/games/ice/">
+<meta property="og:site_name" content="Daily Layer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toy Ice Skating – free kids&#x27; game | Daily Layer">
+<meta property="og:description" content="Draw a line on a frozen pond with your finger and a toy friend skates along it, catching snowflakes. A free winter drawing game for small kids, from our 3D-printable toy shop.">
+<meta property="og:url" content="https://dailylayer.funny3dprint.workers.dev/games/ice/">
+<meta property="og:image" content="https://dailylayer.funny3dprint.workers.dev/products/sculpt-goat/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Toy Ice Skating", "description": "Draw a line on a frozen pond with your finger and a toy friend skates along it, catching snowflakes. A free winter drawing game for small kids, from our 3D-printable toy shop.", "url": "https://dailylayer.funny3dprint.workers.dev/games/ice/", "genre": "Educational", "gamePlatform": "Web browser", "applicationCategory": "Game", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<!--/seo-->
+<meta name="theme-color" content="#FFC93C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<style>
+/* Daily Layer game kit: the same chunky toy-block look as the shop. One-screen apps: bar on top, stage fills the rest. */
+:root{
+  --sky:#DCF0FF; --sky2:#C9E8FF; --paper:#FFFFFF; --ink:#1B2547; --muted:#55608A; --outline:#1B2547;
+  --sun:#FFC93C; --coral:#FF6B57; --grass:#3FBF7F; --grape:#8C6BF2; --bubble:#5DB8FF; --pink:#FF8FB8; --wood:#E9B97A; --wood2:#C98E4F;
+  --good:#1C9A5E; --bad:#E04A3A; --pop:0 5px 0 var(--outline); --pop-sm:0 3px 0 var(--outline);
+  --f-display:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif;
+  --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sky:#101A3A; --sky2:#14204A; --paper:#1A2550; --ink:#EEF2FF; --muted:#AAB4DA; --outline:#070B1F;
+  --sun:#FFCF4D; --coral:#FF7A66; --grass:#4FD08F; --grape:#A487FF; --bubble:#6CC2FF; --pink:#FF9DC3; --wood:#B98A55; --wood2:#8E6234;
+  --good:#4FD08F; --bad:#FF7A66; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky:#101A3A; --sky2:#14204A; --paper:#1A2550; --ink:#EEF2FF; --muted:#AAB4DA; --outline:#070B1F;
+  --sun:#FFCF4D; --coral:#FF7A66; --grass:#4FD08F; --grape:#A487FF; --bubble:#6CC2FF; --pink:#FF9DC3; --wood:#B98A55; --wood2:#8E6234;
+  --good:#4FD08F; --bad:#FF7A66; color-scheme:dark}
+body{margin:0}[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--sky);color:var(--ink);font-family:var(--f-body);font-size:16px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+.app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar h1{font-family:var(--f-display);font-weight:800;font-size:22px;margin:0 auto 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ibtn{width:44px;height:44px;flex:none;border-radius:14px;border:2.5px solid var(--outline);background:var(--paper);display:grid;place-items:center;box-shadow:var(--pop-sm);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:14px}
+.ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--outline)}
+.ibtn svg{width:22px;height:22px}
+.score{flex:none;display:flex;align-items:center;gap:6px;background:var(--sun);color:#3A2A00;border:2.5px solid var(--outline);border-radius:14px;padding:4px 12px;font-family:var(--f-display);font-weight:800;font-size:18px;box-shadow:var(--pop-sm);font-variant-numeric:tabular-nums}
+.score svg{width:20px;height:20px}
+.stage{position:relative;flex:1;min-height:0;margin:0 max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border:3px solid var(--outline);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--outline);background:var(--paper)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2.5px solid var(--outline);border-radius:18px;padding:12px 22px;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1;background:var(--paper);color:var(--ink);box-shadow:var(--pop);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--outline)}
+.btn.coral{background:var(--coral);color:#fff}.btn.grass{background:var(--grass);color:#06301B}.btn.sun{background:var(--sun);color:#3A2A00}
+.btn svg{width:24px;height:24px}
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(9,14,34,.45);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:var(--paper);border:3px solid var(--outline);border-radius:28px;box-shadow:0 8px 0 var(--outline);padding:22px 22px 24px;max-width:420px;width:100%;display:grid;gap:14px;text-align:center;justify-items:center;animation:popin .35s cubic-bezier(.34,1.56,.64,1)}
+.card h2{font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1.05;margin:0}
+.card p{margin:0;color:var(--muted);font-weight:700;line-height:1.45}
+.card canvas.hero{width:200px;height:140px}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stars{display:flex;gap:6px}
+.stars svg{width:44px;height:44px}
+@keyframes popin{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;background:var(--paper);border:2.5px solid var(--outline);border-radius:16px;padding:6px 14px;font-family:var(--f-display);font-weight:800;font-size:18px;box-shadow:var(--pop-sm);white-space:nowrap;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast[hidden]{display:block!important;opacity:0;transform:translate(-50%,-10px)}
+canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (max-width:420px){.bar h1{font-size:18px}.ibtn{width:40px;height:40px}.score{font-size:16px;padding:3px 10px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.btn,.ibtn{transition:none}}
+
+/* Toy Ice Skating: draw a path on a frozen pond with a finger; a toy friend skates along it and collects the snowflakes. */
+.stage{background:linear-gradient(#A9DBFF,#DDF0FF 60%,#F4FAFF);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#17254F,#2A3D72 60%,#3B4E86)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#17254F,#2A3D72 60%,#3B4E86)}}
+.goal{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:8px 16px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);position:relative;z-index:4;min-height:56px}
+.goal b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:var(--outline)}
+.rides{display:flex;gap:4px;flex:none}
+.rides i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--outline);background:rgba(127,140,180,.25)}
+.rides i.on{background:#5DB8FF}
+.field{position:relative;flex:1;min-height:0;width:100%;touch-action:none;cursor:crosshair}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hand{position:absolute;z-index:7;width:54px;height:54px;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+.toast{z-index:8}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Ice Skating</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6L12 16.6 6.5 19.6l1.2-6L3.2 9.4l6.1-.8z" fill="#FFC93C" stroke="#1B2547" stroke-width="2" stroke-linejoin="round"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="goal"><div class="rides" id="rides" aria-hidden="true"></div><b id="say" aria-live="polite"></b></div>
+    <div class="field" id="field" role="application" data-t-label="pond" aria-label="Frozen pond">
+      <canvas id="cv"></canvas>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas class="hero" id="introArt" width="400" height="280" style="position:static;animation:none;transform:none;pointer-events:auto"></canvas>
+    <h2 data-t="introH">Let's go skating!</h2>
+    <p data-t="introP">Draw a line on the ice with your finger. A toy friend skates along it. Catch all the snowflakes!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's skate!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">Super skating!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>
+/* Daily Layer game kit: words, sound, confetti and the "toy friends" every game draws. */
+(function () {
+  "use strict";
+  const K = {};
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  K.store = store;
+  K.CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- words ---------- */
+  // English first; Vietnamese on Vietnamese devices, or whatever was last picked in the shop or any game (one shared setting)
+  K.lang = (() => { let v = ""; try { v = (localStorage.getItem("dl-lang") || "").replace(/"/g, ""); } catch (e) {} return v === "vi" || v === "en" ? v : /^vi/i.test(navigator.language || "") ? "vi" : "en"; })();
+  K.words = { en: {}, vi: {} };
+  K.t = (k, ...a) => { const v = K.words[K.lang][k] ?? K.words.en[k] ?? k; return typeof v === "function" ? v(...a) : v; };
+  K.applyWords = () => {
+    document.documentElement.lang = K.lang;
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = K.t(el.dataset.t); });
+    document.querySelectorAll("[data-t-label]").forEach(el => { el.setAttribute("aria-label", K.t(el.dataset.tLabel)); });
+    const b = document.getElementById("langBtn"); if (b) b.textContent = K.lang === "vi" ? "EN" : "VI";
+    K.onLang && K.onLang();
+  };
+  K.toggleLang = () => { K.lang = K.lang === "vi" ? "en" : "vi"; store.set("dl-lang", K.lang); K.applyWords(); };
+
+  /* ---------- sound: tiny synth blips, only after the child has touched the screen ---------- */
+  let ac = null; K.muted = store.get("dl-muted", false);
+  function ctx() { if (K.muted) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; }
+  function tone(f0, f1, dur, type = "sine", vol = 0.18, delay = 0) {
+    const a = ctx(); if (!a) return;
+    const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  K.sfx = {
+    pop: () => tone(520, 880, 0.12, "triangle", 0.16),
+    thud: () => tone(180, 90, 0.14, "sine", 0.22),
+    boing: () => { tone(300, 120, 0.25, "square", 0.06); tone(150, 260, 0.2, "sine", 0.12, 0.05); },
+    chime: () => { [660, 880, 1320].forEach((f, i) => tone(f, f * 1.01, 0.22, "triangle", 0.12, i * 0.07)); },
+    tada: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.3, "triangle", 0.14, i * 0.09)); },
+    tick: () => tone(1200, 900, 0.04, "square", 0.04),
+    note: f => { tone(f, f, 0.42, "triangle", 0.16); tone(f * 2, f * 2, 0.25, "sine", 0.04); }
+  };
+  K.setMuted = m => { K.muted = m; store.set("dl-muted", m); const b = document.getElementById("soundBtn"); if (b) b.innerHTML = m ? K.ICON.mute : K.ICON.sound; };
+
+  /* ---------- confetti ---------- */
+  let cc = null, cg = null, bits = [], craf = 0;
+  const CONF = ["#FF6B57", "#FFC93C", "#3FBF7F", "#5DB8FF", "#8C6BF2", "#FF8FB8"];
+  K.confetti = (x, y, n = 60) => {
+    if (K.CALM) return;
+    if (!cc) { cc = document.createElement("canvas"); cc.id = "confetti"; document.body.appendChild(cc); cg = cc.getContext("2d"); }
+    const d = Math.min(devicePixelRatio || 1, 2); cc.width = innerWidth * d; cc.height = innerHeight * d;
+    x = x ?? innerWidth / 2; y = y ?? innerHeight / 3;
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 7;
+      bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: CONF[i % CONF.length], life: 0 }); }
+    if (!craf) craf = requestAnimationFrame(step);
+    function step() {
+      const d = cc.width / innerWidth; cg.clearRect(0, 0, cc.width, cc.height);
+      for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life++; b.vy += 0.25; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        if (b.y > innerHeight + 20 || b.life > 240) { bits.splice(i, 1); continue; }
+        cg.save(); cg.translate(b.x * d, b.y * d); cg.rotate(b.r); cg.fillStyle = b.c; cg.fillRect(-b.w * d / 2, -b.h * d / 2, b.w * d, b.h * d); cg.restore(); }
+      craf = bits.length ? requestAnimationFrame(step) : 0;
+    }
+  };
+
+  /* ---------- toy friends: our own little characters, drawn with canvas ---------- */
+  K.COLS = { coral: "#FF6B57", sun: "#FFC93C", grass: "#3FBF7F", sky: "#5DB8FF", grape: "#8C6BF2", pink: "#FF8FB8", orange: "#FF9B3D", mint: "#7FE0C2" };
+  K.INK = "#1B2547";
+  function shapePath(g, shape, w, h) {
+    g.beginPath();
+    const r = Math.min(w, h) * 0.22;
+    if (shape === "ball") { g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); }
+    else if (shape === "tri") { g.moveTo(0, -h / 2); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.closePath(); }
+    else if (shape === "dome") { g.moveTo(-w / 2, h / 2); g.lineTo(-w / 2, 0); g.ellipse(0, 0, w / 2, h / 2, 0, Math.PI, 0); g.lineTo(w / 2, h / 2); g.closePath(); }
+    else if (shape === "star") { for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.42 : 1; g.lineTo(Math.cos(a) * w / 2 * rr, Math.sin(a) * h / 2 * rr * 1.05 + h * 0.04); } g.closePath(); }
+    else if (shape === "heart") { const s = w / 2; g.moveTo(0, h * 0.42); g.bezierCurveTo(-s * 1.4, -h * 0.05, -s * 0.55, -h * 0.62, 0, -h * 0.2); g.bezierCurveTo(s * 0.55, -h * 0.62, s * 1.4, -h * 0.05, 0, h * 0.42); }
+    else { g.roundRect ? g.roundRect(-w / 2, -h / 2, w, h, r) : g.rect(-w / 2, -h / 2, w, h); }
+  }
+  K.shapePath = shapePath;
+  /* Each block colour belongs to one of the shop's animals, so a colour still means the same friend in every puzzle.
+     The block keeps its shape (the physics and the puzzles use it); the animal is painted on: ears, patches, nose, beak. */
+  K.ANIMALS = {
+    fox: { ears: "point", tip: "#1B2547", inner: "#FFE3D6", muzzle: "#FFFFFF", nose: true },
+    chick: { tuft: true, belly: "#FFE58A", beak: "#FF9B3D" },
+    frog: { bumps: true, belly: "#BFF0C9", wide: true },
+    whale: { spout: true, belly: "#D6EEFF", lines: true },
+    penguin: { mask: "#FFFFFF", beak: "#FFB13D" },
+    axolotl: { gills: "#E0457B", spots: "#FF6FA0" },
+    kitten: { ears: "point", inner: "#FFC4D6", stripes: "rgba(27,37,71,.32)", nose: "#FF8FB8", whiskers: true },
+    bear: { ears: "round", inner: "#E8C9A0", muzzle: "#E8C9A0", nose: true },
+    bunny: { ears: "long", inner: "#FFC4D6", nose: "#FF8FB8", whiskers: true }
+  };
+  K.ANIMAL_OF = { "#ff6b57": "fox", "#ffc93c": "chick", "#3fbf7f": "frog", "#5db8ff": "whale", "#8c6bf2": "penguin", "#ff8fb8": "axolotl",
+    "#ff9b3d": "kitten", "#b8834f": "bear", "#f4effa": "bunny", "#7fe0c2": "frog" };
+  // y of the top edge of a shape at x (for ears and bumps); null where there is no flat-ish top
+  function topAt(shape, w, h, x) {
+    const u = Math.min(1, Math.abs(x) / (w / 2));
+    if (shape === "ball" || shape === "dome") return -(h / 2) * Math.sqrt(1 - u * u);
+    if (shape === "tri") return -h / 2 + h * u;
+    if (shape === "star" || shape === "heart") return null;
+    return -h / 2;
+  }
+  function blob(g, x, y, rx, ry, rot, fill, lw) { g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); if (lw) { g.lineWidth = lw; g.strokeStyle = K.INK; g.stroke(); } }
+  // behind the body: ears, gills, bumps, tuft, spout
+  function animalBack(g, a, o, w, h, s, lw, colour) {
+    const sh = o.shape, tri = sh === "tri", ex = tri ? w * 0.15 : Math.min(w * 0.3, w / 2 - s * 0.14), ear = s * (tri ? 0.18 : 0.22);
+    const T = x => topAt(sh, w, h, x);
+    if (a.ears && T(ex) !== null) for (const sx of [-1, 1]) {
+      const x = sx * ex, y = T(x) + ear * 0.25;
+      g.save(); g.translate(x, y); g.rotate(sx * (tri ? 0.75 : a.ears === "long" ? 0.12 : 0.28));
+      if (a.ears === "point") {
+        g.beginPath(); g.moveTo(-ear * 0.62, ear * 0.3); g.lineTo(0, -ear * 1.05); g.lineTo(ear * 0.62, ear * 0.3); g.closePath(); g.fillStyle = colour; g.fill(); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+        g.beginPath(); g.moveTo(-ear * 0.3, ear * 0.15); g.lineTo(0, -ear * 0.6); g.lineTo(ear * 0.3, ear * 0.15); g.closePath(); g.fillStyle = a.inner; g.fill();
+        if (a.tip) { g.save(); g.beginPath(); g.moveTo(-ear * 0.62, ear * 0.3); g.lineTo(0, -ear * 1.05); g.lineTo(ear * 0.62, ear * 0.3); g.closePath(); g.clip(); g.fillStyle = a.tip; g.fillRect(-ear, -ear * 1.2, ear * 2, ear * 0.55); g.restore(); }
+      } else if (a.ears === "round") { blob(g, 0, -ear * 0.2, ear * 0.55, ear * 0.55, 0, colour, lw); blob(g, 0, -ear * 0.2, ear * 0.28, ear * 0.28, 0, a.inner); }
+      else { blob(g, 0, -ear * 1.0, ear * 0.42, ear * 1.25, 0, colour, lw); blob(g, 0, -ear * 0.95, ear * 0.2, ear * 0.85, 0, a.inner); }
+      g.restore();
+    }
+    if (a.gills) for (const sx of [-1, 1]) {
+      const bx = sx * (sh === "tri" ? w * 0.3 : w / 2), by = sh === "tri" ? h * 0.12 : -h * 0.12;
+      for (let k = -1; k <= 1; k++) { g.save(); g.translate(bx, by + k * s * 0.13); g.rotate(sx * (Math.PI / 2 + k * 0.5) - Math.PI / 2 * sx + sx * 0.0); blob(g, sx * s * 0.11, 0, s * 0.13, s * 0.055, k * 0.45 * sx, a.gills, lw * 0.8); g.restore(); }
+    }
+    if (a.tuft && T(0) !== null) { g.lineWidth = lw; g.strokeStyle = K.INK; g.lineCap = "round"; const y = T(0);
+      for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * s * 0.05, y + 1); g.quadraticCurveTo(k * s * 0.12, y - s * 0.12, k * s * 0.09 + s * 0.04, y - s * 0.17); g.stroke(); } }
+    if (a.spout && T(0) !== null) { const y = T(0) - s * 0.05; g.lineWidth = lw * 0.9; g.strokeStyle = K.INK; g.fillStyle = "#BDE6FF";
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(sx * s * 0.05, y - s * 0.2, sx * s * 0.17, y - s * 0.17); g.stroke(); }
+      for (const sx of [-1, 0, 1]) blob(g, sx * s * 0.19, y - s * (sx ? 0.15 : 0.26), s * 0.045, s * 0.055, 0, "#BDE6FF", lw * 0.6); }
+  }
+  // inside the body (clipped): patches, belly, stripes
+  function animalPatches(g, a, o, w, h, s, fy, ey, ex) {
+    if (a.belly) blob(g, 0, h / 2, w * (a.wide ? 0.42 : 0.34), h * 0.4, 0, a.belly);
+    if (a.lines) { g.strokeStyle = "rgba(27,37,71,.18)"; g.lineWidth = Math.max(1, s * 0.025); for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * w * 0.12, h * 0.2); g.lineTo(k * w * 0.12, h / 2); g.stroke(); } }
+    if (a.mask) { blob(g, -ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, 0, ey + s * 0.16, s * 0.24, s * 0.16, 0, a.mask); blob(g, 0, h / 2, w * 0.32, h * 0.36, 0, a.mask); }
+    if (a.muzzle) blob(g, 0, ey + s * 0.13, s * 0.21, s * 0.13, 0, a.muzzle);
+    if (a.stripes) { g.strokeStyle = a.stripes; g.lineWidth = Math.max(1.5, s * 0.05); g.lineCap = "round"; const y = ey - s * 0.2;
+      for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * s * 0.1, y - s * 0.06 + Math.abs(k) * s * 0.03); g.lineTo(k * s * 0.1, y + s * 0.04); g.stroke(); }
+      for (const sx of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.moveTo(sx * w / 2, ey + k * s * 0.12); g.lineTo(sx * (w / 2 - s * 0.12), ey + k * s * 0.12 + s * 0.02); g.stroke(); } }
+    if (a.spots) for (const [x, y, r] of [[-0.3, -0.25, 0.05], [0.32, -0.18, 0.04], [0.25, 0.3, 0.05], [-0.28, 0.28, 0.035]]) blob(g, x * w, y * h + fy, s * r, s * r, 0, a.spots);
+  }
+  /* ---------- the toy library: every model the shop has made (toys.json), so games grow with the shop ----------
+     Each toy brings its body colour, a front-view sticker (icon.png), its Vietnamese name and, for known animals, a 2D look.
+     After K.library() resolves, K.TOYS[slug] is set and a slug can be passed anywhere a colour goes. */
+  K.TOYS = {};
+  K.library = (timeout = 5000) => K._lib || (K._lib = new Promise(res => {
+    const base = window.ASSETS || "/", done = list => res(list), timer = setTimeout(() => done([]), timeout);
+    fetch(base + "toys.json").then(r => r.ok ? r.json() : { toys: [] }).then(async j => {
+      const list = await Promise.all((j.toys || []).map(t => new Promise(r2 => {
+        const toy = { ...t, img: null }; K.TOYS[t.slug] = toy;
+        if (!t.icon) return r2(toy);
+        const im = new Image(); im.onload = () => { toy.img = im; r2(toy); }; im.onerror = () => r2(toy); im.src = base + t.icon;
+      })));
+      clearTimeout(timer); done(list);
+    }).catch(() => { clearTimeout(timer); done([]); });
+  }));
+  K.toyName = t => (K.lang === "vi" && t.title_vi ? t.title_vi : (t.title || "").replace(/\s*\(.*\)\s*/, ""));
+  // draw a friend centred at (0,0); opts: shape, colour (or a toy slug from the library), w, h, mood ("happy" | "wow" | "sleepy" | "sad"), lw, animal (defaults from the colour)
+  K.friend = (g, o) => {
+    const toy = o.toy || K.TOYS[o.colour];
+    const { shape = "square", w = 60, h = 60, mood = "happy" } = o, colour = toy ? toy.colour : (o.colour || "#FFC93C"), lw = o.lw ?? Math.max(2, Math.min(w, h) * 0.07);
+    const name = toy ? toy.look : o.animal === undefined ? K.ANIMAL_OF[String(colour).toLowerCase()] : o.animal, a = name ? K.ANIMALS[name] : null;
+    if (toy && !a && toy.img) return stickerFriend(g, toy, shape, colour, w, h, lw);
+    const s = Math.min(w, h), fy = shape === "tri" ? h * 0.18 : shape === "dome" ? h * 0.08 : 0, ex = s * 0.17, ey = fy - s * 0.04, er = Math.max(1.6, s * 0.065);
+    g.save();
+    if (a) animalBack(g, a, o, w, h, s, lw, colour);
+    shapePath(g, shape, w, h); g.fillStyle = colour; g.fill();
+    // soft highlight, animal patches and a little shade, all inside the shape
+    g.save(); shapePath(g, shape, w, h); g.clip();
+    if (a) animalPatches(g, a, o, w, h, s, fy, ey, ex);
+    g.fillStyle = "rgba(255,255,255,.28)"; g.beginPath(); g.ellipse(-w * 0.22, -h * 0.28, w * 0.28, h * 0.16, -0.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(-w, h * 0.22, w * 2, h); g.restore();
+    shapePath(g, shape, w, h); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+    // frog eyes sit on bumps on top of the head
+    let eY = ey; const T0 = topAt(shape, w, h, ex);
+    if (a && a.bumps && T0 !== null && shape !== "tri") { eY = T0 + s * 0.02; for (const sx of [-1, 1]) blob(g, sx * ex, eY, s * 0.15, s * 0.14, 0, colour, lw);
+      g.save(); g.beginPath(); g.rect(-w, T0 + lw / 2, w * 2, h); g.clip(); for (const sx of [-1, 1]) blob(g, sx * ex, eY, s * 0.15 - lw / 2, s * 0.14 - lw / 2, 0, colour); g.restore();
+      for (const sx of [-1, 1]) blob(g, sx * ex, eY - s * 0.01, s * 0.1, s * 0.1, 0, "#FFFFFF"); }
+    // face
+    g.fillStyle = K.INK; g.strokeStyle = K.INK; g.lineCap = "round"; g.lineWidth = Math.max(1.5, s * 0.05);
+    if (mood === "sleepy") { for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * ex, eY, er, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke(); } }
+    else for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * ex, eY, er, er * (mood === "wow" ? 1.35 : 1.15), 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(sx * ex - er * 0.3, eY - er * 0.35, er * 0.38, 0, Math.PI * 2); g.fill(); g.fillStyle = K.INK; }
+    g.fillStyle = "rgba(255,120,150,.55)";
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * ex * 1.75, ey + s * 0.1, s * 0.07, s * 0.045, 0, 0, Math.PI * 2); g.fill(); }
+    let my = ey + s * 0.07;
+    if (a && a.beak) { my = ey + s * 0.16; g.beginPath(); g.moveTo(-s * 0.075, ey + s * 0.05); g.lineTo(s * 0.075, ey + s * 0.05); g.lineTo(0, ey + s * 0.14); g.closePath(); g.fillStyle = a.beak; g.fill(); g.lineWidth = Math.max(1.2, s * 0.03); g.stroke(); g.lineWidth = Math.max(1.5, s * 0.05); }
+    if (a && a.nose) { my = ey + s * 0.1; blob(g, 0, ey + s * 0.065, s * 0.045, s * 0.032, 0, a.nose === true ? K.INK : a.nose); }
+    if (a && a.whiskers) { g.lineWidth = Math.max(1, s * 0.022); for (const sx of [-1, 1]) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(sx * s * 0.13, ey + s * 0.11); g.lineTo(sx * s * 0.3, ey + s * 0.11 + k * s * 0.04); g.stroke(); } g.lineWidth = Math.max(1.5, s * 0.05); }
+    g.fillStyle = K.INK; g.beginPath();
+    const mr = a && a.wide ? s * 0.15 : s * 0.09;
+    if (mood === "wow") { g.ellipse(0, my + s * 0.08, s * 0.05, s * 0.065, 0, 0, Math.PI * 2); g.fill(); }
+    else if (mood === "sad") { g.arc(0, my + s * 0.15, s * 0.08, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); }
+    else { g.arc(0, my - (a && a.wide ? s * 0.06 : 0), mr, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+    g.restore();
+  };
+  // a toy without a painted 2D look (a new model) wears its own picture on the block
+  function stickerFriend(g, toy, shape, colour, w, h, lw) {
+    g.save();
+    shapePath(g, shape, w, h); g.fillStyle = colour; g.fill();
+    g.save(); shapePath(g, shape, w, h); g.clip();
+    g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(0, shape === "tri" ? h * 0.18 : 0, Math.min(w, h) * 0.44, Math.min(w, h) * 0.44, 0, 0, Math.PI * 2); g.fill();
+    const s = Math.min(w, h) * (shape === "tri" ? 0.62 : 0.86), cy = shape === "tri" ? h * 0.16 : shape === "dome" ? h * 0.06 : 0;
+    g.drawImage(toy.img, -s / 2, cy - s / 2, s, s);
+    g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(-w, h * 0.3, w * 2, h); g.restore();
+    shapePath(g, shape, w, h); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+    g.restore();
+  }
+  K.star = (g, x, y, r, fill = "#FFC93C") => {
+    g.save(); g.beginPath();
+    for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    g.closePath(); g.fillStyle = fill; g.fill(); g.lineWidth = Math.max(2, r * 0.18); g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke(); g.restore();
+  };
+  K.starSVG = on => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 10.3 11.3 1.5-8.3 7.8 2.1 11.2L20 28.3 9.9 33.8 12 22.6 3.7 14.8 15 13.3z" fill="${on ? "#FFC93C" : "rgba(127,140,180,.25)"}" stroke="#1B2547" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+  /* ---------- canvas helper: crisp at any pixel density ---------- */
+  K.fit = (canvas, onSize) => {
+    const ro = new ResizeObserver(() => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2.5);
+      if (!r.width) return; canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); onSize && onSize(r.width, r.height, d); });
+    ro.observe(canvas);
+  };
+
+  K.ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".2"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".2"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#fff" stroke="#1B2547" stroke-width="2" stroke-linejoin="round"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H8"/><path d="M8 1L5 4l3 3"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'
+  };
+  // shared bar wiring: back link, sound, language
+  K.initBar = () => {
+    const back = document.getElementById("back"); if (back) { back.innerHTML = K.ICON.back; back.href = window.SHOP_URL || "/"; }
+    const s = document.getElementById("soundBtn"); if (s) { s.innerHTML = K.muted ? K.ICON.mute : K.ICON.sound; s.onclick = () => { K.setMuted(!K.muted); if (!K.muted) K.sfx.pop(); }; }
+    const l = document.getElementById("langBtn"); if (l) l.onclick = K.toggleLang;
+  };
+  window.K = K;
+})();
+
+</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Ice Skating", back: "Back", sound: "Sound on or off", pond: "Frozen pond: draw a line to skate", introH: "Let's go skating!", introP: "Draw a line on the ice with your finger. A toy friend skates along it. Catch all the snowflakes!", start: "Let's skate!", again: "Play again", home: "More games",
+  ready: (n, k) => "Draw a line for " + n + " to catch " + k + " snowflakes!", got: k => k > 1 ? "Yay! " + k + " more!" : k === 1 ? "Yay! One more!" : "Yay!", done: n => n + " caught them all!", next: "Here comes the next skater!",
+  overH: "Super skating!", overP: n => "You caught " + n + " snowflakes on the ice. What a skater!" };
+K.words.vi = { title: "Trượt Băng Cùng Bạn", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", pond: "Hồ băng: vẽ một đường để trượt", introH: "Đi trượt băng nào!", introP: "Lấy ngón tay vẽ một đường trên băng. Bạn đồ chơi sẽ trượt theo. Nhặt hết bông tuyết nhé!", start: "Trượt thôi!", again: "Chơi lại", home: "Trò khác",
+  ready: (n, k) => "Vẽ đường cho " + n + " nhặt " + k + " bông tuyết!", got: k => k > 0 ? "Giỏi quá! Còn " + k + " bông!" : "Giỏi quá!", done: n => n + " nhặt hết rồi!", next: "Bạn trượt băng tiếp theo tới rồi!",
+  overH: "Trượt băng giỏi quá!", overP: n => "Bé đã nhặt " + n + " bông tuyết trên băng. Giỏi quá!" };
+
+const ROUNDS = [3, 4, 5, 5];
+let toys = [], queue = [], round = 0, caught = 0, running = false, W = 0, H = 0, DPR = 1, raf = 0, idleT = null, lastSay = null;
+let sk = null, flakes = [], path = [], trail = [], drawing = false, sparks = [], snow = [], lastPt = null, scrapeT = 0;
+const $ = id => document.getElementById(id), cv = $("cv"), g = cv.getContext("2d");
+function sayK(k, ...a) { lastSay = [k, ...a]; $("say").textContent = K.t(k, ...a.map(x => typeof x === "object" ? K.toyName(x) : x)); }
+
+// ---- the pond: a big rounded ice oval filling the field ----
+const pond = () => ({ cx: W / 2, cy: H * 0.53, rx: W * 0.46, ry: H * 0.43 });
+function inPond(x, y, m = 0) { const p = pond(); return Math.pow((x - p.cx) / (p.rx - m), 2) + Math.pow((y - p.cy) / (p.ry - m), 2) <= 1; }
+function clampPond(x, y, m) { const p = pond(); const dx = (x - p.cx) / (p.rx - m), dy = (y - p.cy) / (p.ry - m), d = Math.hypot(dx, dy); return d <= 1 ? [x, y] : [p.cx + dx / d * (p.rx - m), p.cy + dy / d * (p.ry - m)]; }
+const size = () => Math.max(56, Math.min(W * 0.2, H * 0.16, 120));
+
+function resize() {
+  const r = $("field").getBoundingClientRect(), ow = W || r.width, oh = H || r.height; DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const sx = W / ow, sy = H / oh;
+  if (sk) { sk.x *= sx; sk.y *= sy; }
+  flakes.forEach(f => { f.x *= sx; f.y *= sy; }); path = []; trail = [];
+  draw();
+}
+
+function newRound() {
+  if (!queue.length) queue = toys.slice().sort(() => Math.random() - .5);
+  const toy = queue.pop(), p = pond(), s = size();
+  sk = { toy, x: p.cx, y: p.cy + p.ry * 0.35, tilt: 0, face: 1, bob: 0, hop: 0, hv: 0 };
+  flakes = []; path = []; trail = [];
+  const n = ROUNDS[round];
+  let tries = 0;
+  while (flakes.length < n && tries++ < 500) {
+    const a = Math.random() * Math.PI * 2, d = 0.25 + Math.random() * 0.62, x = p.cx + Math.cos(a) * (p.rx - s * 0.55) * d, y = p.cy + Math.sin(a) * (p.ry - s * 0.55) * d;
+    if (Math.hypot(x - sk.x, y - sk.y) < s * 1.2) continue;
+    if (flakes.some(f => Math.hypot(f.x - x, f.y - y) < s * 1.15)) continue;
+    flakes.push({ x, y, spin: Math.random() * 6, got: false, pop: 0 });
+  }
+  sayK("ready", toy, flakes.length); idle();
+}
+
+// ---- drawing ----
+function drawPond() {
+  const p = pond();
+  // snowy bank
+  g.fillStyle = "#fff"; g.strokeStyle = K.INK; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(p.cx, p.cy + 6, p.rx + 14, p.ry + 14, 0, 0, 7); g.fill(); g.stroke();
+  // ice
+  const ice = g.createLinearGradient(0, p.cy - p.ry, 0, p.cy + p.ry);
+  ice.addColorStop(0, "#BFE6FF"); ice.addColorStop(1, "#8FCBF5");
+  g.fillStyle = ice; g.beginPath(); g.ellipse(p.cx, p.cy, p.rx, p.ry, 0, 0, 7); g.fill(); g.stroke();
+  // shine streaks
+  g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 6; g.lineCap = "round";
+  [[-0.55, -0.45, -0.25, -0.62], [-0.4, -0.25, -0.2, -0.36], [0.35, 0.4, 0.6, 0.22]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(p.cx + a * p.rx, p.cy + b * p.ry); g.lineTo(p.cx + c * p.rx, p.cy + d * p.ry); g.stroke(); });
+  // little pine trees on the bank
+  [[0.06, 0.09], [0.94, 0.12], [0.9, 0.94], [0.08, 0.92]].forEach(([fx, fy]) => {
+    const x = W * fx, y = H * fy, s = Math.min(W, H) * 0.06;
+    g.fillStyle = "#3FA06A"; g.strokeStyle = K.INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y - s * 1.6); g.lineTo(x + s * 0.7, y); g.lineTo(x - s * 0.7, y); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x, y - s * 1.6); g.lineTo(x + s * 0.28, y - s * 1.0); g.lineTo(x - s * 0.28, y - s * 1.0); g.closePath(); g.fill();
+  });
+}
+function drawFlake(x, y, r, rot, a) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha = a;
+  g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(0, 0, r * 1.25, 0, 7); g.fill();
+  g.strokeStyle = "#2E7BD6"; g.lineWidth = Math.max(3, r * 0.16); g.lineCap = "round";
+  for (let i = 0; i < 6; i++) {
+    g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -r);
+    g.moveTo(0, -r * 0.55); g.lineTo(r * 0.28, -r * 0.8); g.moveTo(0, -r * 0.55); g.lineTo(-r * 0.28, -r * 0.8); g.stroke();
+  }
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, r * 0.18, 0, 7); g.fill(); g.stroke();
+  g.restore();
+}
+function drawToy(t, x, y, s, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot || 0);
+  if (t.img) g.drawImage(t.img, -s / 2, -s, s, s);
+  else { g.fillStyle = t.colour || "#FFC93C"; g.beginPath(); g.arc(0, -s / 2, s * 0.4, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = K.INK; g.stroke(); }
+  g.restore();
+}
+function drawSkater() {
+  const s = size(), x = sk.x, y = sk.y - sk.hop;
+  // shadow
+  g.fillStyle = "rgba(27,37,71,.18)"; g.beginPath(); g.ellipse(sk.x, sk.y + 3, s * 0.36, s * 0.08, 0, 0, 7); g.fill();
+  // skates: two silver blades under the toy
+  g.strokeStyle = K.INK; g.lineWidth = 3; g.lineCap = "round";
+  [-0.16, 0.16].forEach(d => {
+    g.fillStyle = "#F7A1B5"; g.beginPath(); g.roundRect ? g.roundRect(x + d * s - s * 0.1, y - s * 0.1, s * 0.2, s * 0.1, 4) : g.rect(x + d * s - s * 0.1, y - s * 0.1, s * 0.2, s * 0.1); g.fill(); g.stroke();
+    g.strokeStyle = "#7C8396"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x + d * s - s * 0.13, y + 2); g.lineTo(x + d * s + s * 0.12, y + 2); g.quadraticCurveTo(x + d * s + s * 0.17, y + 1, x + d * s + s * 0.15, y - 4); g.stroke(); g.strokeStyle = K.INK; g.lineWidth = 3;
+  });
+  drawToy(sk.toy, x, y - s * 0.08, s, sk.tilt);
+}
+function draw() {
+  if (!W) return;
+  g.clearRect(0, 0, W, H);
+  drawPond();
+  // skate marks left on the ice
+  if (trail.length > 1) { g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 3; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); trail.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); }
+  // the line the child drew, still to skate
+  if (path.length > 1) { g.strokeStyle = "rgba(232,71,59,.75)"; g.lineWidth = 7; g.setLineDash([2, 12]); g.lineCap = "round"; g.beginPath(); g.moveTo(sk.x, sk.y); path.forEach(q => g.lineTo(q[0], q[1])); g.stroke(); g.setLineDash([]); }
+  const s = size();
+  flakes.forEach(f => { if (!f.got) drawFlake(f.x, f.y, s * 0.28, f.spin, 1); else if (f.pop < 1) drawFlake(f.x, f.y - f.pop * s * 0.6, s * 0.28 * (1 + f.pop), f.spin, 1 - f.pop); });
+  if (sk) drawSkater();
+  sparks.forEach(q => { g.fillStyle = `rgba(255,201,60,${q.a})`; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); });
+  snow.forEach(f => { g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(f.x * W, f.y * H, f.r, 0, 7); g.fill(); });
+}
+
+// ---- skating ----
+let last = 0;
+function loop(now) { const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; step(dt); draw(); raf = requestAnimationFrame(loop); }
+function step(dt) {
+  if (!K.CALM) snow.forEach(f => { f.y += f.v * dt; f.x += Math.sin(f.y * 6 + f.r) * 0.0015; if (f.y > 1.05) { f.y = -0.05; f.x = Math.random(); } });
+  sparks.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 200 * dt; q.a -= dt * 1.5; }); sparks = sparks.filter(q => q.a > 0);
+  flakes.forEach(f => { f.spin += dt * 0.8; if (f.got && f.pop < 1) f.pop = Math.min(1, f.pop + dt * 2); });
+  if (!sk) return;
+  if (sk.hv || sk.hop > 0) { sk.hop += sk.hv * dt; sk.hv -= 900 * dt; if (sk.hop <= 0) { sk.hop = 0; sk.hv = 0; } }
+  let move = (K.CALM ? 340 : 260) * dt * Math.max(1, W / 420);
+  const moving = path.length > 0;
+  while (move > 0 && path.length) {
+    const [tx, ty] = path[0], dx = tx - sk.x, dy = ty - sk.y, d = Math.hypot(dx, dy);
+    if (d <= move) { sk.x = tx; sk.y = ty; path.shift(); move -= d; }
+    else { sk.x += dx / d * move; sk.y += dy / d * move; if (Math.abs(dx) > 0.5) sk.face = Math.sign(dx); move = 0; }
+    trail.push([sk.x, sk.y]); if (trail.length > 160) trail.shift();
+    collect();
+  }
+  sk.tilt += ((moving ? sk.face * 0.18 : 0) - sk.tilt) * Math.min(1, dt * 8);
+  if (moving) { scrapeT -= dt; if (scrapeT <= 0) { scrapeT = 0.32; K.sfx.tick(); } }
+}
+function collect() {
+  const s = size();
+  flakes.forEach(f => {
+    // generous reach: anywhere on the toy's body, from its skates to its head, catches the snowflake
+    const cy = Math.max(sk.y - s * 0.85, Math.min(sk.y, f.y));
+    if (f.got || Math.hypot(f.x - sk.x, f.y - cy) > s * 0.45) return;
+    f.got = true; caught++; $("count").textContent = caught; K.sfx.chime(); sk.hv = 160;
+    for (let i = 0; i < (K.CALM ? 0 : 10); i++) sparks.push({ x: f.x, y: f.y, r: 3 + Math.random() * 4, vx: (Math.random() - .5) * 220, vy: -80 - Math.random() * 160, a: 1 });
+    const left = flakes.filter(q => !q.got).length;
+    if (left) sayK("got", left); else roundDone();
+  });
+}
+function roundDone() {
+  clearIdle(); path = [];
+  const dot = $("rides").children[round]; if (dot) dot.classList.add("on");
+  sayK("done", sk.toy); K.sfx.tada(); sk.hv = 320;
+  const r = cv.getBoundingClientRect(); if (!K.CALM) K.confetti(r.left + sk.x, r.top + sk.y - size() * 0.6, 20);
+  round++; const was = running;
+  setTimeout(() => { if (!running || !was) return; if (round >= ROUNDS.length) finish(); else { sayK("next"); setTimeout(() => { if (running) newRound(); }, 700); } }, 1700);
+}
+
+// ---- the finger draws the path; a single tap makes the toy skate straight there ----
+function pt(e) { const r = cv.getBoundingClientRect(); return clampPond(e.clientX - r.left, e.clientY - r.top, size() * 0.3); }
+function addPt(q) {
+  const p = path.length ? path[path.length - 1] : [sk.x, sk.y], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  if (d < 4) return;
+  const n = Math.ceil(d / 10); for (let i = 1; i <= n; i++) path.push([p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n]);
+  if (path.length > 600) path.splice(0, path.length - 600);
+}
+const field = $("field");
+field.addEventListener("pointerdown", e => {
+  if (!running || !sk || !flakes.some(f => !f.got)) return;
+  e.preventDefault(); clearIdle(); drawing = true; try { field.setPointerCapture(e.pointerId); } catch (_) {}
+  path = []; addPt(pt(e)); K.sfx.pop();
+});
+field.addEventListener("pointermove", e => { if (drawing && running) addPt(pt(e)); });
+const endDraw = () => { if (drawing) { drawing = false; idle(); } };
+field.addEventListener("pointerup", endDraw); field.addEventListener("pointercancel", endDraw);
+
+function clearIdle() { clearTimeout(idleT); const h = document.querySelector(".hand"); if (h) h.remove(); }
+function idle() {
+  clearIdle();
+  idleT = setTimeout(() => {
+    if (!running || !sk || path.length || drawing) return;
+    const f = flakes.filter(q => !q.got).sort((a, b) => Math.hypot(a.x - sk.x, a.y - sk.y) - Math.hypot(b.x - sk.x, b.y - sk.y))[0]; if (!f) return;
+    const h = document.createElement("div"); h.className = "hand"; h.innerHTML = '<svg viewBox="0 0 54 54"><path d="M20 50c-6-6-12-14-10-18s7 0 9 3V10a4 4 0 018 0v14a4 4 0 018 0v3a4 4 0 018 1v14c0 5-4 9-9 9z" fill="#FFE0C2" stroke="#1B2547" stroke-width="3" stroke-linejoin="round"/></svg>';
+    h.style.left = (sk.x - 14) + "px"; h.style.top = (sk.y - 6) + "px"; field.appendChild(h);
+    // the hand slides from the toy to the nearest snowflake, again and again, showing a line to draw
+    let there = false; const go = () => { if (!h.isConnected) return; there = !there; h.style.left = ((there ? f.x : sk.x) - 14) + "px"; h.style.top = ((there ? f.y : sk.y) - 6) + "px"; setTimeout(go, 1400); };
+    setTimeout(go, 60);
+  }, 6000);
+}
+function finish() {
+  running = false; clearIdle();
+  $("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");
+  $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", caught);
+  $("over").hidden = false; K.sfx.tada(); K.confetti(); $("againBtn").focus();
+}
+function start(list) {
+  toys = list.length ? list : [{ title: "Friend", title_vi: "Bạn", colour: "#FFC93C" }];
+  round = 0; caught = 0; queue = []; sparks = []; running = true; $("count").textContent = "0";
+  $("intro").hidden = true; $("over").hidden = true;
+  $("rides").innerHTML = ROUNDS.map(() => "<i></i>").join("");
+  snow = Array.from({ length: K.CALM ? 0 : 18 }, () => ({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3, v: 0.03 + Math.random() * 0.05 }));
+  W = 0; H = 0; resize(); newRound();
+  cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);
+}
+
+window.addEventListener("resize", resize);
+K.initBar(); K.onLang = () => { if (lastSay) sayK(...lastSay); }; K.applyWords();
+function introArt(list) {
+  const c = $("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#DDF0FF"; x.fillRect(0, 0, 400, 280);
+  x.fillStyle = "#fff"; x.strokeStyle = K.INK; x.lineWidth = 4; x.beginPath(); x.ellipse(200, 160, 186, 110, 0, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = "#A9DBFF"; x.beginPath(); x.ellipse(200, 156, 170, 96, 0, 0, 7); x.fill(); x.stroke();
+  x.strokeStyle = "rgba(232,71,59,.8)"; x.lineWidth = 7; x.setLineDash([2, 12]); x.lineCap = "round";
+  x.beginPath(); x.moveTo(110, 200); x.bezierCurveTo(170, 230, 230, 90, 320, 130); x.stroke(); x.setLineDash([]);
+  [[230, 130], [320, 130], [170, 110]].forEach(([a, b]) => { x.save(); x.translate(a, b); x.strokeStyle = "#2E7BD6"; x.lineWidth = 4; for (let i = 0; i < 6; i++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -18); x.stroke(); } x.restore(); });
+  const t = (list || []).find(t => t.img);
+  if (t) x.drawImage(t.img, 64, 116, 92, 92); else { x.fillStyle = "#FFC93C"; x.beginPath(); x.arc(110, 170, 34, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = K.INK; x.stroke(); }
+}
+introArt();
+$("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+$("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+$("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+</body>
+</html>

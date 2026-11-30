@@ -144,6 +144,34 @@ const DIRECTORS = {
     }
     await hold(10);
   },
+  // Toy Ice Skating: draw one swooping line through the snowflakes; the toy skates along it and catches them (3 friends)
+  async ice(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    await hold(24); await s.tap("#startBtn"); await hold(20);
+    const bb = await (await s.page.$("#field")).boundingBox();
+    for (let r = 0; r < 3; r++) {
+      for (let i = 0; i < 200 && !(await s.page.evaluate(n => running && round === n && !!sk && flakes.some(f => !f.got), r)); i++) await fr();
+      if (r === 0) s.mark("ready");
+      await hold(r === 0 ? 20 : 10);
+      for (let stroke = 0; stroke < 4; stroke++) {
+        const st = await s.page.evaluate(() => ({ fl: flakes.filter(f => !f.got).map(f => [f.x, f.y]), sk: [sk.x, sk.y], round }));
+        if (st.round > r || !st.fl.length) break;
+        // visit the snowflakes nearest-first, aiming the toy's middle at each one
+        let cur = st.sk; const pts = [cur], left = st.fl.slice();
+        while (left.length) { left.sort((a, b) => Math.hypot(a[0] - cur[0], a[1] - cur[1]) - Math.hypot(b[0] - cur[0], b[1] - cur[1])); const f = left.shift(); cur = [f[0], f[1] + 22]; pts.push(cur); }
+        const dense = []; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 24));
+          for (let k = 1; k <= n; k++) { const t = k / n, bend = Math.sin(Math.PI * t) * 18 * (i % 2 ? 1 : -1); dense.push([a[0] + (b[0] - a[0]) * t - bend * (b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1] || 1), a[1] + (b[1] - a[1]) * t + bend * (b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1] || 1)]); } }
+        await s.page.mouse.move(bb.x + st.sk[0], bb.y + st.sk[1]); await s.page.mouse.down(); if (r === 0 && stroke === 0) s.mark("draw");
+        for (const [x, y] of dense) { await s.page.mouse.move(bb.x + x, bb.y + y); await fr(); }
+        await s.page.mouse.up();
+        let got = await s.page.evaluate(() => caught);
+        for (let i = 0; i < 300; i++) { const c = await s.page.evaluate(() => ({ caught, busy: path.length > 0, round })); if (c.caught > got) { got = c.caught; if (c.round === r) s.mark("catch"); } if (!c.busy || c.round > r) break; await fr(); }
+        await hold(6);
+      }
+      await hold(4); s.mark(r === 2 ? "last" : "done"); await hold(r === 2 ? 50 : 40);
+    }
+  },
   // Toy Sled Race: a toy friend waits on a sled at the top of the hill; tap the sled, it bumps over two humps and plops into the snow pile (5 rides)
   async sled(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
