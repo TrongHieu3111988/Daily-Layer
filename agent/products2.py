@@ -1150,3 +1150,59 @@ def kitty_pencil_cup(step=0.55):
 CATALOG2["kitty-pencil-cup"] = (kitty_pencil_cup, dict(title="Kitty Pencil Cup", title_vi="Cốc Đựng Bút Mèo Con", price=1.49,
     blurb="A round pencil cup with cat ears on the rim, a smiling raised face and a curled tail for a child's desk. Prints upright with no supports; optional 3-colour 3MF.",
     tags=["pencil-holder", "pen-cup", "desk", "kids", "cat", "school", "organizer", "gift", "stocking-stuffer"]))
+
+# ---------- Lucky Goat Keychain (Year of the Goat / Tet 2027, decor, 2026-12-01) ----------
+# A flat 4 mm goat-head charm with a reinforced key-ring loop between the horns and raised 1.2 mm colour details
+# (gold horns and bell, red collar, pink ears and cheeks, dark eyes and smile) that sit 0.6 mm into the plaque.
+GK_T, GK_D0, GK_D1 = 4.0, 3.4, 4.6
+
+def _gk_horn(p, s):
+    pts = [(s * 4.0, 10.5), (s * 6.8, 16.5), (s * 11.0, 20.0), (s * 15.5, 19.6), (s * 18.2, 16.4), (s * 17.4, 12.8)]
+    rad = [3.6, 3.3, 3.0, 2.7, 2.3, 2.0]
+    d = np.full(p.shape[:-1], np.inf)
+    for i in range(len(pts) - 1):
+        d = np.minimum(d, cap2(p, pts[i], pts[i + 1], rad[i]))
+    return d
+
+def _gk_outline(p):
+    d = _smin(ell2(p, (0, 1), 12.5, 14.5), ell2(p, (0, -9), 9.5, 7.5), 4)
+    for s in (1, -1):
+        d = _smin(d, ell2(p, (s * 15.5, 3), 8.0, 4.2, ang=s * 0.35), 2.5)
+        d = _smin(d, _gk_horn(p, s), 1.5)
+    d = _smin(d, rrect2(p, (0, -16.5), (10.5, 2.8), 2.5), 2)
+    d = _smin(d, circ2(p, (0, -21), 3.6), 1.2)
+    d = _smin(d, circ2(p, (0, 21), 5.6), 2.5)     # key-ring loop
+    return np.maximum(d, -circ2(p, (0, 21.5), 2.5))
+
+def _gk_gold(p):
+    return np.minimum.reduce([_gk_horn(p, 1), _gk_horn(p, -1), circ2(p, (0, -21.2), 2.6)])
+
+def _gk_red(p): return np.maximum(rrect2(p, (0, -16.5), (9.0, 1.7), 1.6), -(circ2(p, (0, -21.2), 3.4)))
+
+def _gk_pink(p):
+    return np.minimum.reduce([ell2(p, (15.5, 3), 5.2, 2.2, ang=0.35), ell2(p, (-15.5, 3), 5.2, 2.2, ang=-0.35),
+                              circ2(p, (8.2, -5.5), 2.2), circ2(p, (-8.2, -5.5), 2.2)])
+
+def _gk_dark(p):
+    smile = np.maximum(np.abs(np.linalg.norm(p[..., :2] - np.array([0.0, -9.6]), axis=-1) - 2.8) - 0.6, p[..., 1] + 10.4)
+    eyes = np.minimum(ell2(p, (5.5, 1.5), 2.1, 2.7), ell2(p, (-5.5, 1.5), 2.1, 2.7))
+    eyes = np.maximum(eyes, -np.minimum(circ2(p, (6.2, 2.6), 0.75), circ2(p, (-4.8, 2.6), 0.75)))   # white catch-lights
+    return np.minimum.reduce([eyes, ell2(p, (1.9, -6.2), 0.8, 0.6), ell2(p, (-1.9, -6.2), 0.8, 0.6), smile])
+
+def goat_keychain(step=0.26):
+    def plaque(p): return extrude(_gk_outline(p), p, 0, GK_T)
+    def feat(fn, inset=0.9):
+        def f(p): return extrude(np.maximum(fn(p), _gk_outline(p) + inset), p, GK_D0, GK_D1)
+        return f
+    lo, hi = (-27, -27, 0), (27, 29, GK_D1 + 0.4)
+    parts = []
+    for nm, fn, c in (("goat", plaque, "#FBFBF8"), ("gold", feat(_gk_gold), "#E2B24A"), ("red", feat(_gk_red), "#D9443F"),
+                      ("pink", feat(_gk_pink), "#F4A6B8"), ("dark", feat(_gk_dark), "#2B2E3A")):
+        v, f = mesh(fn, lo, hi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, meta=dict(view=(64, -12), line="decor",
+        print_hint="Print flat as shown, no supports, no brim. 0.2 mm layers, 3-4 walls, 25% infill. A 4 mm goat-head charm (about 45 x 52 mm) with raised colour details: swap filament at layer 18 (3.4 mm), use AMS with the 3MF, or print it in one colour. The 5 mm hole takes a split key ring or a phone-charm cord. A key-ring charm and gift-bag tag, not a toy for children under 3."))
+
+CATALOG2["goat-keychain"] = (goat_keychain, dict(title="Lucky Goat Keychain", title_vi="Móc Khóa Dê Con May Mắn", price=0.0,
+    blurb="A flat goat-head charm for the Year of the Goat (Lunar New Year / Tet 2027): gold curled horns and bell, red collar, pink ears, a reinforced key-ring hole. No supports. Free for the new year.",
+    tags=["keychain", "lunar-new-year", "tet", "year-of-the-goat", "goat", "charm", "gift", "free"]))

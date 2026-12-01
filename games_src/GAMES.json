@@ -125,6 +125,11 @@
    "id": "ice",
    "artifact": "https://claude.ai/artifact/CSvxdtb874bc6obRVCVqBg",
    "library": "2d"
+  },
+  {
+   "id": "lantern",
+   "artifact": "https://claude.ai/artifact/CAzFqmYamxfwDHBtmfcVDM",
+   "library": "2d"
   }
  ]
 }

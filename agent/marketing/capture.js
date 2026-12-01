@@ -172,6 +172,25 @@ const DIRECTORS = {
       await hold(4); s.mark(r === 2 ? "last" : "done"); await hold(r === 2 ? 50 : 40);
     }
   },
+  // Toy Lantern Parade: tap each toy friend to light its lantern (3, 4, then 5 friends); when all glow they march across the night sky
+  async lantern(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    await hold(24); await s.tap("#startBtn"); await hold(6);
+    for (let r = 0; r < 3; r++) {
+      for (let i = 0; i < 300 && !(await s.page.evaluate(n => running && round === n && phase === "light", r)); i++) await fr();
+      if (r === 0) s.mark("ready");
+      await hold(r === 0 ? 16 : 6);
+      const n = await s.page.evaluate(() => line.length);
+      for (let i = 0; i < n; i++) {
+        const p = await s.page.evaluate(i => { const sz = size(), b = cv.getBoundingClientRect(); return [b.left + line[i].x, b.top + baseY(i) - sz * 0.5]; }, i);
+        await s.page.mouse.click(...p); if (r === 0 || i === 0) s.mark("light"); await hold(r === 0 ? 20 : 12);
+      }
+      s.mark(r === 2 ? "last" : "parade");
+      for (let i = 0; i < 400 && (await s.page.evaluate(n => running && round === n, r)); i++) await fr();
+    }
+    await hold(50);
+  },
   // Toy Sled Race: a toy friend waits on a sled at the top of the hill; tap the sled, it bumps over two humps and plops into the snow pile (5 rides)
   async sled(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

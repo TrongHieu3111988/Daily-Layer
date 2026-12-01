@@ -1,0 +1,27 @@
+{
+ "id": "lantern",
+ "title": "Toy Lantern Parade",
+ "hook": "Tap a toy,\nlight a lantern!",
+ "captions": {
+  "ready": [
+   "Night falls on New Year..."
+  ],
+  "light": [
+   "Glow!",
+   "It's lit!",
+   "So bright!",
+   "Light it up!"
+  ],
+  "parade": [
+   "Parade time!",
+   "Here they go!"
+  ],
+  "last": [
+   "Happy Lunar New Year!"
+  ]
+ },
+ "yt_title": "Tap to light the lanterns! Free Lunar New Year game for kids #Shorts",
+ "yt_desc": "Tap each toy friend to light its red lantern, and when every lantern glows they march across the night sky in a Lunar New Year parade. Easy enough for a 4-year-old, in English and Vietnamese, with no ads and no signing up, and every toy is a real model you can 3D print at home. New today: a free Lucky Goat Keychain for the Year of the Goat.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #LunarNewYear #YearOfTheGoat #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

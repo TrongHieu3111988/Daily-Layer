@@ -3,6 +3,130 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "goat-keychain",
+   "title": "Lucky Goat Keychain",
+   "title_vi": "M\u00f3c Kh\u00f3a D\u00ea Con May M\u1eafn",
+   "price": 0.0,
+   "blurb": "A flat goat-head charm for the Year of the Goat (Lunar New Year / Tet 2027): gold curled horns and bell, red collar, pink ears, a reinforced key-ring hole. No supports. Free for the new year.",
+   "tags": [
+    "keychain",
+    "lunar-new-year",
+    "tet",
+    "year-of-the-goat",
+    "goat",
+    "charm",
+    "gift",
+    "free"
+   ],
+   "line": "decor",
+   "print_hint": "Print flat as shown, no supports, no brim. 0.2 mm layers, 3-4 walls, 25% infill. A 4 mm goat-head charm (about 45 x 52 mm) with raised colour details: swap filament at layer 18 (3.4 mm), use AMS with the 3MF, or print it in one colour. The 5 mm hole takes a split key ring or a phone-charm cord. A key-ring charm and gift-bag tag, not a toy for children under 3.",
+   "parts": [
+    {
+     "name": "goat",
+     "triangles": 426468,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 5.06,
+     "size_mm": [
+      46.3,
+      51.2,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "gold",
+     "triangles": 88900,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 0.36,
+     "size_mm": [
+      40.0,
+      46.1,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "red",
+     "triangles": 18016,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 0.07,
+     "size_mm": [
+      18.0,
+      3.4,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "pink",
+     "triangles": 33028,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 4,
+     "volume_cm3": 0.12,
+     "size_mm": [
+      40.9,
+      13.4,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "dark",
+     "triangles": 17848,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 0.05,
+     "size_mm": [
+      15.2,
+      17.2,
+      1.2
+     ],
+     "min_z": 3.4
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/goat-keychain/web_goat.bin",
+     "color": "#FBFBF8",
+     "name": "goat"
+    },
+    {
+     "file": "products/goat-keychain/web_gold.bin",
+     "color": "#E2B24A",
+     "name": "gold"
+    },
+    {
+     "file": "products/goat-keychain/web_red.bin",
+     "color": "#D9443F",
+     "name": "red"
+    },
+    {
+     "file": "products/goat-keychain/web_pink.bin",
+     "color": "#F4A6B8",
+     "name": "pink"
+    },
+    {
+     "file": "products/goat-keychain/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    }
+   ],
+   "download": "products/goat-keychain/goat-keychain_files.zip",
+   "cover": "products/goat-keychain/cover.jpg",
+   "build_seconds": 30.9,
+   "download_bytes": 7629965,
+   "dropped": "2026-12-01"
+  },
+  {
    "slug": "sculpt-goat",
    "title": "Chibi Lucky Goat",
    "price": 2.49,
@@ -3581,6 +3705,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-11-30 08:49",
- "featured": "sculpt-goat"
+ "updated": "2026-12-01 08:50",
+ "featured": "goat-keychain"
 }
