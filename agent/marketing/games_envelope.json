@@ -1,0 +1,28 @@
+{
+ "id": "envelope",
+ "title": "Lucky Envelope Match",
+ "hook": "Which friend gets\nthis lucky envelope?",
+ "captions": {
+  "give": [
+   "Same colour, same friend!",
+   "Lucky coins!",
+   "Into the paws!",
+   "Gold coins pop out!",
+   "Lucky coins!",
+   "One more!",
+   "So lucky!"
+  ],
+  "oops": [
+   "Oops, other colour!"
+  ],
+  "party": [
+   "Happy New Year!",
+   "Everyone is lucky!",
+   "Lucky friends!"
+  ]
+ },
+ "yt_title": "Which toy gets this red envelope? Lunar New Year colour game for kids #Shorts",
+ "yt_desc": "Every red envelope has a seal in one toy friend's colour. Drag each envelope to the friend with the same colour and gold coins burst out. A Lunar New Year (Tet) matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #LunarNewYear #Colors #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

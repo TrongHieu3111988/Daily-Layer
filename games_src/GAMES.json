@@ -130,6 +130,11 @@
    "id": "lantern",
    "artifact": "https://claude.ai/artifact/CAzFqmYamxfwDHBtmfcVDM",
    "library": "2d"
+  },
+  {
+   "id": "envelope",
+   "artifact": "https://claude.ai/artifact/4W7kP2x4jCU6nurVr5oLcK",
+   "library": "2d"
   }
  ]
 }

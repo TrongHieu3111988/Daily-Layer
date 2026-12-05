@@ -3,6 +3,74 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "lucky-envelope-sleeve",
+   "title": "Lucky Red Envelope Card Sleeve",
+   "title_vi": "Bao L\u00ec X\u00ec In 3D",
+   "price": 1.49,
+   "blurb": "A reusable red envelope for Lunar New Year / Tet 2027: a stand-up pocket for a gift card or folded banknote, with a raised gold flap, lucky coin and apricot blossoms. Prints upright, no supports.",
+   "tags": [
+    "red-envelope",
+    "lunar-new-year",
+    "tet",
+    "li-xi",
+    "hong-bao",
+    "gift-card-holder",
+    "money-holder",
+    "year-of-the-goat",
+    "gift"
+   ],
+   "line": "functional",
+   "print_hint": "Print standing up as shown (the open slot at the top), no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. The slot is 90 x 63 x 2.3 mm: a gift card (85.6 x 54 mm) or a banknote folded to 9 cm wide slides in, and the thumb notches help pull it out. Gold relief is 1 mm proud with 45-degree sides: print both parts with the 3MF on AMS, or in red only and paint the gold. Do not print the slot thinner; it needs 2.3 mm for a card.",
+   "parts": [
+    {
+     "name": "envelope",
+     "triangles": 1420476,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 24.2,
+     "size_mm": [
+      96.0,
+      6.0,
+      66.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "gold",
+     "triangles": 110972,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 0.77,
+     "size_mm": [
+      88.7,
+      1.4,
+      51.2
+     ],
+     "min_z": 9.71
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/lucky-envelope-sleeve/web_envelope.bin",
+     "color": "#D9443F",
+     "name": "envelope"
+    },
+    {
+     "file": "products/lucky-envelope-sleeve/web_gold.bin",
+     "color": "#E2B24A",
+     "name": "gold"
+    }
+   ],
+   "download": "",
+   "cover": "products/lucky-envelope-sleeve/cover.jpg",
+   "build_seconds": 42.7,
+   "download_bytes": 17554989,
+   "dropped": "2026-12-05"
+  },
+  {
    "slug": "goat-keychain",
    "title": "Lucky Goat Keychain",
    "title_vi": "M\u00f3c Kh\u00f3a D\u00ea Con May M\u1eafn",
@@ -3705,6 +3773,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-01 08:50",
- "featured": "goat-keychain"
+ "updated": "2026-12-05 08:51",
+ "featured": "lucky-envelope-sleeve"
 }

@@ -1206,3 +1206,50 @@ def goat_keychain(step=0.26):
 CATALOG2["goat-keychain"] = (goat_keychain, dict(title="Lucky Goat Keychain", title_vi="Móc Khóa Dê Con May Mắn", price=0.0,
     blurb="A flat goat-head charm for the Year of the Goat (Lunar New Year / Tet 2027): gold curled horns and bell, red collar, pink ears, a reinforced key-ring hole. No supports. Free for the new year.",
     tags=["keychain", "lunar-new-year", "tet", "year-of-the-goat", "goat", "charm", "gift", "free"]))
+
+# ---------- Lucky Red Envelope Card Sleeve (Lunar New Year / Tet 2027, functional, 2026-12-05) ----------
+# A red-envelope (li xi / hong bao) pocket printed standing up: a 90 x 63 x 2.3 mm slot fits a gift card
+# (85.6 x 54 mm) or a folded banknote, thumb notches on both faces, and a raised gold flap line, lucky coin
+# and two apricot blossoms on the front. Relief edges slope at 45 degrees so nothing overhangs past 50.
+LE_W, LE_H, LE_T, LE_GAP, LE_REL = 48.0, 66.0, 3.0, 1.15, 1.0
+
+def _le_xz(p):              # front-face frame: (x, z) in the 2D helpers, depth = distance out of the front face
+    return np.stack([p[..., 0], p[..., 2], -p[..., 1]], -1)
+
+def _le_body(p):
+    q = _le_xz(p)
+    outer = extrude(rrect2(q, (0, LE_H / 2), (LE_W, LE_H / 2), 4.0), q, -LE_T, LE_T)
+    pocket = np.maximum(rrect2(q, (0, LE_H / 2 + 2.5 + 2), (LE_W - 3.0, LE_H / 2 + 2), 1.2), np.abs(p[..., 1]) - LE_GAP)
+    notch = np.maximum(circ2(q, (0, LE_H + 1.5), 11.0), np.abs(p[..., 1]) - LE_T - 1)
+    return diff(outer, pocket, notch)
+
+def _le_gold2(q):
+    flap = np.minimum(cap2(q, (-43.5, 60.0), (0, 41.0), 0.9), cap2(q, (0, 41.0), (43.5, 60.0), 0.9))
+    flap = np.maximum(flap, circ2(q, (0, LE_H + 1.5), 12.6) * -1)           # keep clear of the thumb notch
+    coin = np.maximum(circ2(q, (0, 24.0), 10.0), -rrect2(q, (0, 24.0), (3.3, 3.3), 0.5))
+    ring = np.abs(circ2(q, (0, 24.0), 13.4)) - 0.8
+    flowers = []
+    for cx in (-31.0, 31.0):
+        c = (cx, 15.0)
+        petals = np.minimum.reduce([circ2(q, (cx + 3.4 * np.cos(a), 15.0 + 3.4 * np.sin(a)), 2.6)
+                                    for a in np.pi / 2 + np.arange(5) * 2 * np.pi / 5])
+        flowers.append(np.maximum(petals, -circ2(q, c, 1.1)))
+    return np.minimum.reduce([flap, coin, ring] + flowers)
+
+def _le_gold(p):
+    q = _le_xz(p); depth = q[..., 2] - LE_T            # 0 on the front face, 1 mm at the top of the relief
+    d2 = _le_gold2(q) + np.maximum(depth, 0)           # 45-degree sloped sides
+    return np.maximum(d2, np.maximum(-0.4 - depth, depth - LE_REL))
+
+def lucky_envelope(step=0.38):
+    lo, hi = (-LE_W - 1, -LE_T - LE_REL - 1, 0), (LE_W + 1, LE_T + 1, LE_H + 1)
+    parts = []
+    for nm, fn, c in (("envelope", _le_body, "#D9443F"), ("gold", _le_gold, "#E2B24A")):
+        v, f = mesh(fn, lo, hi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, meta=dict(view=(14, -18), line="functional",
+        print_hint="Print standing up as shown (the open slot at the top), no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. The slot is 90 x 63 x 2.3 mm: a gift card (85.6 x 54 mm) or a banknote folded to 9 cm wide slides in, and the thumb notches help pull it out. Gold relief is 1 mm proud with 45-degree sides: print both parts with the 3MF on AMS, or in red only and paint the gold. Do not print the slot thinner; it needs 2.3 mm for a card."))
+
+CATALOG2["lucky-envelope-sleeve"] = (lucky_envelope, dict(title="Lucky Red Envelope Card Sleeve", title_vi="Bao Lì Xì In 3D", price=1.49,
+    blurb="A reusable red envelope for Lunar New Year / Tet 2027: a stand-up pocket for a gift card or folded banknote, with a raised gold flap, lucky coin and apricot blossoms. Prints upright, no supports.",
+    tags=["red-envelope", "lunar-new-year", "tet", "li-xi", "hong-bao", "gift-card-holder", "money-holder", "year-of-the-goat", "gift"]))
