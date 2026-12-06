@@ -1,0 +1,30 @@
+{
+ "id": "heart",
+ "title": "Toy Heart Hunt",
+ "hook": "Can you find\nthe hidden hearts?",
+ "captions": {
+  "oops": [
+   "Hee hee, not here!",
+   "Not this one!"
+  ],
+  "heart": [
+   "A heart!",
+   "Found one!",
+   "Peekaboo, heart!",
+   "Another heart!",
+   "Hop aside!",
+   "So lovely!",
+   "Keep looking!",
+   "One more!"
+  ],
+  "allfound": [
+   "All the hearts!",
+   "Love everywhere!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Can you find the hidden hearts? Valentine's game for kids #Shorts",
+ "yt_desc": "Little hearts are hiding behind the toy friends on a cosy shelf. Tap a friend, it hops aside, and maybe there's a heart! A gentle Valentine's Day game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Toddler #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

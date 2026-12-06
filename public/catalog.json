@@ -3,6 +3,74 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "tet-lantern-tealight",
+   "title": "Lucky Tet Lantern (LED tealight)",
+   "title_vi": "\u0110\u00e8n L\u1ed3ng T\u1ebft May M\u1eafn (n\u1ebfn LED)",
+   "price": 1.99,
+   "blurb": "A 10 cm red-and-gold Lunar New Year lantern with 12 ribbed gores and glowing diamond windows that slips over any 38 mm LED tealight, with a loop to hang it. Prints upright, no supports.",
+   "tags": [
+    "lantern",
+    "lunar-new-year",
+    "tet",
+    "chinese-new-year",
+    "year-of-the-goat",
+    "tealight",
+    "led",
+    "decor",
+    "nightlight"
+   ],
+   "line": "decor",
+   "print_hint": "Print upright as shown, open foot on the bed, no supports, no brim: gores lean at most 42 degrees, the inner ceiling is a 45-degree cone and every window has steep pointed ends. 0.2 mm layers, 2 walls, 10% infill. Red and gold: load both STLs together as one multi-part object on AMS, or print in red only with a filament swap at 6.5 mm and 80.5 mm. Translucent or silk red glows best. The 42 mm foot opening slips over any standard 38 mm LED tealight; thread a red cord through the crown loop to hang it. LED tealights only, never a real candle.",
+   "parts": [
+    {
+     "name": "lantern",
+     "triangles": 473704,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 44.38,
+     "size_mm": [
+      81.1,
+      81.1,
+      74.0
+     ],
+     "min_z": 6.5
+    },
+    {
+     "name": "gold",
+     "triangles": 97536,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 13.54,
+     "size_mm": [
+      52.0,
+      52.0,
+      99.8
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/tet-lantern-tealight/web_lantern.bin",
+     "color": "#D9443F",
+     "name": "lantern"
+    },
+    {
+     "file": "products/tet-lantern-tealight/web_gold.bin",
+     "color": "#E2B24A",
+     "name": "gold"
+    }
+   ],
+   "download": "",
+   "cover": "products/tet-lantern-tealight/cover.jpg",
+   "build_seconds": 27.9,
+   "download_bytes": 19174902,
+   "dropped": "2026-12-06"
+  },
+  {
    "slug": "lucky-envelope-sleeve",
    "title": "Lucky Red Envelope Card Sleeve",
    "title_vi": "Bao L\u00ec X\u00ec In 3D",
@@ -3773,6 +3841,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-05 08:51",
- "featured": "lucky-envelope-sleeve"
+ "updated": "2026-12-06 08:53",
+ "featured": "tet-lantern-tealight"
 }

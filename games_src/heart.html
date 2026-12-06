@@ -1,0 +1,177 @@
+<title>Toy Heart Hunt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Heart Hunt: little hearts hide behind toy friends on a cosy shelf; tap a friend and it hops aside. */
+.stage{background:linear-gradient(#FFE1EA,#FFF3F6 55%,#F7D3DC);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3A2036,#4A2A45 55%,#331D30)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3A2036,#4A2A45 55%,#331D30)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.tally{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 14px 0;padding:8px 16px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);min-height:64px;flex-wrap:wrap;max-width:94%}
+.tally .h{width:40px;height:40px;opacity:.28;transition:opacity .3s,transform .3s}
+.tally .h.got{opacity:1;animation:beat .6s ease}
+.tally .h svg{width:100%;height:100%;display:block}
+.msg{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;margin:8px 14px 0;min-height:52px;max-width:94%}
+.shelf{position:relative;flex:1;min-height:0;width:100%}
+.plank{position:absolute;left:5%;right:5%;height:16px;border-radius:8px;background:linear-gradient(#C98A55,#A86B3E);border:3px solid rgba(27,37,71,.55);box-shadow:0 6px 0 rgba(27,37,71,.12)}
+.wall{position:absolute;left:3%;right:3%;top:2%;bottom:4%;border-radius:22px;background:repeating-linear-gradient(90deg,rgba(255,143,184,.10) 0 22px,rgba(255,255,255,0) 22px 44px);border:3px dashed rgba(27,37,71,.15)}
+.slot{position:absolute;padding:0;border:0;background:none;touch-action:manipulation;cursor:pointer}
+.slot .heart{position:absolute;left:22%;right:22%;bottom:6%;height:52%;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.4,1.6,.6,1)}
+.slot .heart svg{width:100%;height:100%;display:block;overflow:visible}
+.slot .toy{position:absolute;left:4%;right:4%;bottom:0;height:96%;transition:transform .45s cubic-bezier(.4,1.4,.6,1)}
+.slot .toy img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
+.slot.show .heart{opacity:1;transform:scale(1)}
+.slot.aside .toy{transform:translateX(62%) rotate(8deg)}
+.slot.aside.left .toy{transform:translateX(-62%) rotate(-8deg)}
+.slot.giggle .toy{animation:gig .9s ease}
+.slot.hint .toy{animation:wig .8s ease-in-out infinite;filter:drop-shadow(0 0 8px #FF8FB8) drop-shadow(0 0 4px #FF8FB8)}
+.slot.fly .heart{transition:transform .7s cubic-bezier(.5,0,.6,1),opacity .7s;opacity:0}
+@keyframes gig{0%,100%{transform:translateY(0)}25%{transform:translateY(-22%) rotate(-7deg)}50%{transform:translateY(0) rotate(0)}70%{transform:translateY(-10%) rotate(6deg)}}
+@keyframes wig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.slot .toy,.slot .heart{transition:none}.slot.giggle .toy,.slot.hint .toy,.tally .h.got{animation:none}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Heart Hunt</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2.5 12.3 2.5 8.6 2.5 5.7 4.8 3.5 7.5 3.5c1.9 0 3.5 1 4.5 2.6 1-1.6 2.6-2.6 4.5-2.6 2.7 0 5 2.2 5 5.1 0 3.7-2.5 6.9-9.5 12.4z" fill="#FF6F91" stroke="#1B2547" stroke-width="2" stroke-linejoin="round"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="tally" id="tally" aria-hidden="true"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="shelf" id="shelf"><div class="wall"></div></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Where are the hearts?</h2>
+    <p data-t="introP">Little hearts are hiding behind the toy friends on the shelf. Tap a friend and it hops aside. Find all the hearts!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's look!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">All the hearts!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Heart Hunt", back: "Back", sound: "Sound on or off", introH: "Where are the hearts?", introP: "Little hearts are hiding behind the toy friends on the shelf. Tap a friend and it hops aside. Find all the hearts!", start: "Let's look!", again: "Play again", home: "More games",
+  find: n => "Find " + n + " hearts!", yay: n => "A heart behind " + n + "!", none: n => n + " giggles: not here, hee hee!", more: n => n === 1 ? "One more heart!" : n + " more hearts!", done: "You found them all!",
+  overH: s => s >= 3 ? "So much love!" : "Lovely hunting!", overP: n => "You found " + n + " hearts." };
+K.words.vi = { title: "Tìm Trái Tim", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Trái tim trốn ở đâu?", introP: "Những trái tim nhỏ trốn sau các bạn đồ chơi trên kệ. Chạm vào một bạn, bạn ấy sẽ nhảy sang bên. Tìm hết trái tim nhé!", start: "Tìm thôi!", again: "Chơi lại", home: "Trò khác",
+  find: n => "Tìm " + n + " trái tim nhé!", yay: n => "Có trái tim sau " + n + "!", none: n => n + " cười khúc khích: không có ở đây!", more: n => "Còn " + n + " trái tim nữa!", done: "Bé tìm được hết rồi!",
+  overH: s => s >= 3 ? "Thật nhiều yêu thương!" : "Bé tìm giỏi lắm!", overP: n => "Bé đã tìm được " + n + " trái tim." };
+
+// [friends on the shelf, hearts hidden]
+const ROUNDS = [[5, 3], [6, 4], [8, 5]];
+const HEARTS = ["#FF6F91", "#FF8FB8", "#E8457A", "#FF9B9B", "#F25C8A"];
+let toys = [], round = 0, total = 0, taps = 0, running = false, slots = [], found = 0, need = 0, timers = [], idle = null, busy = false;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function pick(a, n) { const o = []; while (o.length < n) o.push(...a.slice().sort(() => Math.random() - .5)); return o.slice(0, n); }
+function imgOf(t) { const i = document.createElement("img"); i.src = t.img.src; i.alt = ""; i.draggable = false; return i; }
+function heartSVG(col, on = true) {
+  return `<svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88C18 64 4 48 4 29 4 14 16 4 29 4c9 0 16 5 21 13 5-8 12-13 21-13 13 0 25 10 25 25 0 19-14 35-46 59z" fill="${on ? col : "#fff"}" stroke="#1B2547" stroke-width="6" stroke-linejoin="round"/><ellipse cx="28" cy="27" rx="9" ry="6" fill="rgba(255,255,255,.6)" transform="rotate(-30 28 27)"/></svg>`;
+}
+function say(k, ...a) { document.getElementById("msg").textContent = K.t(k, ...a); }
+function layout() {
+  const sh = document.getElementById("shelf"), W = sh.clientWidth, H = sh.clientHeight, n = slots.length;
+  const rows = n > 4 ? 2 : 1, per = Math.ceil(n / rows);
+  const size = Math.max(64, Math.min((W * 0.88) / per - 10, (H * 0.92) / rows - 30, 150));
+  sh.querySelectorAll(".plank").forEach(e => e.remove());
+  for (let r = 0; r < rows; r++) {
+    const y = H * (rows === 1 ? 0.7 : r === 0 ? 0.45 : 0.9);
+    const pl = document.createElement("div"); pl.className = "plank"; pl.style.top = y + "px"; sh.appendChild(pl);
+    const row = slots.slice(r * per, (r + 1) * per);
+    row.forEach((s, i) => { const cx = W / 2 + (i - (row.length - 1) / 2) * (W * 0.88 / per);
+      s.el.style.width = size + "px"; s.el.style.height = size + "px"; s.el.style.left = (cx - size / 2) + "px"; s.el.style.top = (y - size) + "px";
+      s.el.classList.toggle("left", cx > W / 2 + 4); });
+  }
+}
+function drawTally() {
+  document.getElementById("tally").innerHTML = Array.from({ length: need }, (_, i) => `<span class="h${i < found ? " got" : ""}">${heartSVG(HEARTS[i % HEARTS.length], i < found)}</span>`).join("");
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running || busy) return; const s = slots.find(o => o.heart && !o.open); if (s) s.el.classList.add("hint"); }, 6000);
+}
+function deal() {
+  const [n, h] = ROUNDS[round], set = pick(toys, n); found = 0; need = h; busy = false;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const sh = document.getElementById("shelf"); sh.querySelectorAll(".slot").forEach(e => e.remove());
+  const hidx = new Set(pick([...Array(n).keys()], n).slice(0, h));
+  slots = set.map((t, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.setAttribute("aria-label", K.toyName(t));
+    const hd = document.createElement("div"); hd.className = "heart"; hd.innerHTML = heartSVG(HEARTS[i % HEARTS.length]);
+    const toy = document.createElement("div"); toy.className = "toy"; toy.appendChild(imgOf(t));
+    b.append(hd, toy); sh.appendChild(b);
+    const s = { el: b, toy: t, heart: hidx.has(i), open: false }; b.onclick = () => tap(s); return s;
+  });
+  layout(); drawTally(); say("find", h); nudge();
+}
+async function tap(s) {
+  if (!running || s.open || s.busy) return;
+  taps++; slots.forEach(o => o.el.classList.remove("hint")); nudge();
+  if (s.heart) {
+    s.open = true; found++; total++; document.getElementById("count").textContent = total;
+    s.el.classList.add("aside", "show"); K.sfx.pop(); say("yay", K.toyName(s.toy));
+    await wait(350); K.sfx.chime();
+    const r = s.el.getBoundingClientRect(); if (!K.CALM) K.confetti(r.left + r.width / 2, r.top + r.height / 2, 24);
+    drawTally();
+    if (found >= need) {
+      busy = true; clearTimeout(idle); await wait(900); if (!running) return; say("done"); K.sfx.tada();
+      slots.forEach(o => { if (!o.heart) o.el.classList.add("giggle"); });
+      await wait(1600); if (!running) return;
+      if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+    } else { await wait(900); if (running && !busy) say("more", need - found); }
+  } else {
+    s.busy = true; s.el.classList.remove("giggle"); void s.el.offsetWidth; s.el.classList.add("giggle"); K.sfx.boing();
+    say("none", K.toyName(s.toy)); await wait(950); s.el.classList.remove("giggle"); s.busy = false;
+  }
+}
+function finish() {
+  running = false; clearTimeout(idle); const extra = taps - total, stars = extra <= 4 ? 3 : extra <= 9 ? 2 : 1;
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(i => K.starSVG(i < stars)).join("");
+  document.getElementById("overH").textContent = K.t("overH", stars); document.getElementById("overP").textContent = K.t("overP", total);
+  document.getElementById("over").hidden = false; K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img); if (toys.length < 1) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; total = 0; taps = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (slots.length) layout(); });
+K.initBar(); K.onLang = () => { if (running && !busy) say("more", need - found); slots.forEach(s => s.el.setAttribute("aria-label", K.toyName(s.toy))); }; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#B97A48"; x.strokeStyle = K.INK; x.lineWidth = 4; x.beginPath(); x.roundRect(20, 214, 360, 18, 9); x.fill(); x.stroke();
+  const heart = (cx, cy, s, col) => { x.save(); x.translate(cx, cy); x.scale(s, s); x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(-34, 6, -36, -26, -14, -28); x.bezierCurveTo(-6, -28, -1, -22, 0, -16); x.bezierCurveTo(1, -22, 6, -28, 14, -28); x.bezierCurveTo(36, -26, 34, 6, 0, 30); x.closePath(); x.fillStyle = col; x.fill(); x.lineWidth = (s < 0.8 ? 3 : 5) / s; x.strokeStyle = K.INK; x.stroke(); x.restore(); };
+  heart(200, 176, 1.15, "#FF6F91");
+  const ts = (list || []).filter(t => t.img).slice(0, 3);
+  [[70, 0], [290, 2]].forEach(([cx, k]) => { if (ts[k]) x.drawImage(ts[k].img, cx - 60, 94, 120, 120); });
+  heart(330, 50, 0.7, "#FF8FB8"); heart(70, 56, 0.6, "#E8457A");
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

@@ -1253,3 +1253,62 @@ def lucky_envelope(step=0.38):
 CATALOG2["lucky-envelope-sleeve"] = (lucky_envelope, dict(title="Lucky Red Envelope Card Sleeve", title_vi="Bao Lì Xì In 3D", price=1.49,
     blurb="A reusable red envelope for Lunar New Year / Tet 2027: a stand-up pocket for a gift card or folded banknote, with a raised gold flap, lucky coin and apricot blossoms. Prints upright, no supports.",
     tags=["red-envelope", "lunar-new-year", "tet", "li-xi", "hong-bao", "gift-card-holder", "money-holder", "year-of-the-goat", "gift"]))
+
+# ---------- Lucky Tet Lantern for an LED tealight (Lunar New Year / Tet 2027, decor, 2026-12-06) ----------
+# A round red lantern with 12 ribbed gores, a tall diamond light window in every gore, a gold foot ring and a
+# gold crown with a hanging loop. Prints upright with the open foot on the bed and no supports: gores lean at
+# most 42 degrees, the inside ceiling is a 45-degree cone, the windows have steep pointed ends and the crown has
+# a 8 mm vent. The 42 mm foot opening slips over a standard 38 mm LED tealight. LED tealights only, never a flame.
+TT_PROF = np.array([(0, 0), (26, 0), (26, 6.5), (28.5, 9.5), (37, 20), (41, 32), (41.5, 40), (41, 48),
+                    (37, 60), (29, 71), (20, 81), (20.5, 82), (20.5, 86), (15, 90), (8, 92), (0, 92)], float)
+TT_WALL, TT_FOOT, TT_CAP, TT_N = 2.2, 6.5, 80.5, 12
+
+def _tt_rz(P):
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    r = np.hypot(x, y); th = np.arctan2(y, x)
+    w = np.clip((z - 9.0) / 8.0, 0, 1) * np.clip((76.0 - z) / 8.0, 0, 1)   # ribs fade out at foot and crown
+    return r * (1.0 + 0.035 * w * (1.0 - np.cos(TT_N * th))), th, z     # grooves between the gores
+
+def _tt_solid(P):
+    r, th, z = _tt_rz(P)
+    d = poly2(np.stack([r, z, np.zeros_like(z)], -1), TT_PROF)
+    rr = np.hypot(P[..., 0], P[..., 1])
+    cav = np.maximum(d + TT_WALL, rr + z - 92.0)                    # 45-degree inner ceiling
+    cav = np.minimum(cav, np.maximum(rr - 21.0, z - 3.0))           # open foot for the tealight
+    cav = np.minimum(cav, rr - 4.0)                                 # crown vent
+    shell = np.maximum(d, -cav)
+    # one tall diamond window per gore, centred on the gore
+    ph = np.mod(th + np.pi / TT_N, 2 * np.pi / TT_N) - np.pi / TT_N
+    t = 40.0 * ph; s = P[..., 2] - 40.0
+    win = (np.abs(t) / 4.4 + np.abs(s) / 16.0 - 1.0) * 4.4
+    win = np.maximum(win, 30.0 - rr)
+    # small round windows between the big ones, above and below
+    ph2 = np.mod(th, 2 * np.pi / TT_N) - np.pi / TT_N
+    dots = np.minimum(np.hypot(40.0 * ph2, P[..., 2] - 25.0), np.hypot(40.0 * ph2, P[..., 2] - 55.0)) - 2.2
+    dots = np.maximum(dots, 30.0 - rr)
+    return np.maximum(shell, -np.minimum(win, dots))
+
+def _tt_loop(P):
+    x, y, z = P[..., 0], P[..., 1], P[..., 2] - 91.5
+    q = np.hypot(np.hypot(x, z) - 6.5, y) - 1.8                     # arch over the vent, in the x-z plane
+    return np.maximum(q, -z)
+
+def _tt_gold_zone(P):
+    z = P[..., 2]
+    return np.minimum(z - TT_FOOT, TT_CAP - z)                       # < 0 in the foot ring and the crown
+
+def tet_lantern(step=0.8):
+    if step > 1.0: step = 0.9          # build.py asks for a coarser preview; keep the cover and web view smooth
+    lo, hi = (-43, -43, 0), (43, 43, 101)
+    red = lambda P: np.maximum(np.maximum(_tt_solid(P), -_tt_gold_zone(P)), -P[..., 2])
+    gold = lambda P: np.maximum(np.minimum(np.maximum(_tt_solid(P), _tt_gold_zone(P)), _tt_loop(P)), -P[..., 2])
+    parts = []
+    for nm, fn, c in (("lantern", red, "#D9443F"), ("gold", gold, "#E2B24A")):
+        v, f = mesh(fn, lo, hi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, meta=dict(view=(16, -60), line="decor",
+        print_hint="Print upright as shown, open foot on the bed, no supports, no brim: gores lean at most 42 degrees, the inner ceiling is a 45-degree cone and every window has steep pointed ends. 0.2 mm layers, 2 walls, 10% infill. Red and gold: load both STLs together as one multi-part object on AMS, or print in red only with a filament swap at 6.5 mm and 80.5 mm. Translucent or silk red glows best. The 42 mm foot opening slips over any standard 38 mm LED tealight; thread a red cord through the crown loop to hang it. LED tealights only, never a real candle."))
+
+CATALOG2["tet-lantern-tealight"] = (tet_lantern, dict(title="Lucky Tet Lantern (LED tealight)", title_vi="Đèn Lồng Tết May Mắn (nến LED)", price=1.99,
+    blurb="A 10 cm red-and-gold Lunar New Year lantern with 12 ribbed gores and glowing diamond windows that slips over any 38 mm LED tealight, with a loop to hang it. Prints upright, no supports.",
+    tags=["lantern", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "tealight", "led", "decor", "nightlight"]))

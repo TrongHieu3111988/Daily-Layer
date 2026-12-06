@@ -135,6 +135,11 @@
    "id": "envelope",
    "artifact": "https://claude.ai/artifact/4W7kP2x4jCU6nurVr5oLcK",
    "library": "2d"
+  },
+  {
+   "id": "heart",
+   "artifact": "https://claude.ai/artifact/Q9y5QAQTP9rsPLw6TCbdW3",
+   "library": "2d"
   }
  ]
 }
