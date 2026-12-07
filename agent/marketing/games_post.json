@@ -1,0 +1,30 @@
+{
+ "id": "post",
+ "title": "Toy Valentine Post",
+ "hook": "Post a Valentine\nto every toy!",
+ "captions": {
+  "send": [
+   "Whoosh! A love letter!",
+   "Into the mailbox!",
+   "Special delivery!",
+   "Happy dance!",
+   "A heart for you!",
+   "Flag up, mail's here!",
+   "So much love!",
+   "Another card!",
+   "Off it flies!",
+   "Hugs by post!",
+   "Wiggle wiggle!",
+   "One more!"
+  ],
+  "party": [
+   "Everyone got a card!",
+   "Love is in the air!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Post a Valentine to every toy! Valentine's game for kids #Shorts",
+ "yt_desc": "Each heart card shows a toy friend. Tap a card and it flies into that friend's mailbox, the flag pops up and they do a happy dance! A gentle Valentine's Day game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Toddler #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}

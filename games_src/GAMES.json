@@ -140,6 +140,11 @@
    "id": "heart",
    "artifact": "https://claude.ai/artifact/Q9y5QAQTP9rsPLw6TCbdW3",
    "library": "2d"
+  },
+  {
+   "id": "post",
+   "artifact": "https://claude.ai/artifact/11gjMyoFYReuQ8nfFaLpco",
+   "library": "2d"
   }
  ]
 }

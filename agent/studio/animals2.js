@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
               green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,33 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  panda(s, k) {
+    // chibi Valentine panda (our own design): round white body, black ears, eye patches, arms and legs,
+    // hugging a big red heart against its tummy, pink cheeks and a little smile
+    k.blob([0, -0.34, 0], 0.37, "white");                                                        // body
+    k.blob([0, 0.08, 0.03], 0.32, "white");                                                      // head
+    k.mirror(sx => k.blob([0.22 * sx, 0.33, -0.02], 0.1, "ink"));                                // round ears
+    // tear-drop eye patches tilted outwards, eyes with a white sparkle
+    k.mirror(sx => { for (let t = 0; t <= 1; t += 0.2) k.paint([0.1 * sx + 0.05 * sx * t, 0.17 - 0.07 * t, 0.29], 0.065 - 0.015 * t, "ink"); });
+    k.mirror(sx => { const h = k.hit(0.115 * sx, 0.15); if (h) { k.blob([h.p[0], h.p[1], h.p[2] + 0.005], 0.04, "ink"); k.blob([h.p[0] + 0.012 * sx, h.p[1] + 0.015, h.p[2] + 0.035], 0.013, "white"); } });
+    k.line([0, 0.0, 0.27], [0, -0.01, 0.33], 0.085, 0.07, "white", 8);                          // small muzzle
+    k.blob([0, 0.035, 0.39], 0.03, "ink");                                                       // nose
+    k.mirror(sx => k.paint([0.2 * sx, 0.02, 0.26], 0.045, "pink"));                              // rosy cheeks
+    k.smile([[-0.06, -0.04], [-0.03, -0.07], [0, -0.05], [0.03, -0.07], [0.06, -0.04]], 0.022, 0.7);
+    // black band over the shoulders like a real panda
+    for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2, h = s.raycast([2 * Math.sin(t), -0.2, 2 * Math.cos(t)], [-Math.sin(t), 0, -Math.cos(t)]); if (h && Math.cos(t) < 0.3) { k.paint(h.p, 0.07, "ink"); } }
+    // black arms coming round the sides, paws holding the heart's edges
+    k.mirror(sx => { k.line([0.27 * sx, -0.18, 0.04], [0.25 * sx, -0.3, 0.26], 0.085, 0.075, "ink", 10); k.blob([0.23 * sx, -0.32, 0.31], 0.068, "ink"); });
+    // the heart: two clear lobes with a notch and a point, in front of the tummy, one piece with the body
+    const hz = 0.37, hy = -0.3;
+    k.mirror(sx => k.blob([0.085 * sx, hy + 0.05, hz], 0.1, "red"));
+    k.mirror(sx => { for (let t = 0; t <= 1.0001; t += 0.1) k.blob([0.1 * sx * (1 - t), hy + 0.03 - 0.2 * t, hz - 0.01 * t], 0.085 - 0.055 * t, "red"); });
+    k.blob([0, hy - 0.02, hz - 0.02], 0.1, "red");
+    k.mirror(sx => k.paint([0.1 * sx, hy + 0.1, hz + 0.09], 0.022, "pink"));                    // shine on a lobe
+    // black feet with pink pads
+    k.mirror(sx => { k.line([0.16 * sx, -0.62, 0.14], [0.18 * sx, -0.64, 0.3], 0.09, 0.08, "ink", 6); k.paint([0.18 * sx, -0.63, 0.38], 0.045, "pink"); });
+    k.blob([0, -0.36, -0.37], 0.07, "white");                                                    // tail
+  },
   goat(s, k) {
     // chibi lucky goat for the Year of the Goat (our own design): round white body, cream muzzle, short curled horns,
     // floppy ears with pink insides, a little chin tuft, a red festive scarf with a gold bell, slate hooves

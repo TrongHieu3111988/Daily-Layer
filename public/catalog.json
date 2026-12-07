@@ -3,6 +3,134 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "sculpt-panda-heart",
+   "title": "Chibi Valentine Panda",
+   "price": 2.49,
+   "blurb": "Chibi Valentine panda hugging a big red heart: black ears, eye patches, arms and feet, pink cheeks and a little smile. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
+   "tags": [
+    "figure",
+    "cute",
+    "animal",
+    "kids",
+    "multicolor",
+    "valentine",
+    "valentines-day",
+    "heart",
+    "panda",
+    "love",
+    "gift",
+    "2027"
+   ],
+   "line": "figure",
+   "print_hint": "Sculpted in Sculpt Studio. Painted OBJ/3MF (Bambu Studio maps the colours to your filaments on import), colour-split 3MF and single-colour STL; 0.12-0.16 mm layers.",
+   "parts": [
+    {
+     "name": "body",
+     "triangles": 163660,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 90.68,
+     "size_mm": [
+      47.3,
+      58.0,
+      70.1
+     ],
+     "min_z": 0.0
+    }
+   ],
+   "colour_parts": [
+    {
+     "name": "white",
+     "triangles": 159952,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 73.84,
+     "size_mm": [
+      47.3,
+      54.0,
+      68.2
+     ],
+     "min_z": -0.04
+    },
+    {
+     "name": "ink",
+     "triangles": 91624,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 9,
+     "volume_cm3": 12.85,
+     "size_mm": [
+      46.2,
+      49.6,
+      70.1
+     ],
+     "min_z": -0.05
+    },
+    {
+     "name": "pink",
+     "triangles": 1744,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 4,
+     "volume_cm3": 0.05,
+     "size_mm": [
+      28.4,
+      9.5,
+      44.3
+     ],
+     "min_z": 1.45
+    },
+    {
+     "name": "red",
+     "triangles": 18684,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.79,
+     "size_mm": [
+      25.4,
+      14.9,
+      23.2
+     ],
+     "min_z": 10.49
+    }
+   ],
+   "watertight": true,
+   "smooth": true,
+   "web": [
+    {
+     "file": null,
+     "color": "#FBFBF8",
+     "name": "white"
+    },
+    {
+     "file": null,
+     "color": "#24283A",
+     "name": "ink"
+    },
+    {
+     "file": null,
+     "color": "#F7A1B5",
+     "name": "pink"
+    },
+    {
+     "file": null,
+     "color": "#D9443F",
+     "name": "red"
+    }
+   ],
+   "preview": "products/sculpt-panda-heart/preview_fc.bin",
+   "preview_face": true,
+   "download": "",
+   "cover": "products/sculpt-panda-heart/cover.jpg",
+   "build_seconds": 0,
+   "title_vi": "G\u1ea5u Tr\u00fac \u00d4m Tim",
+   "download_bytes": 10336432,
+   "dropped": "2026-12-07"
+  },
+  {
    "slug": "tet-lantern-tealight",
    "title": "Lucky Tet Lantern (LED tealight)",
    "title_vi": "\u0110\u00e8n L\u1ed3ng T\u1ebft May M\u1eafn (n\u1ebfn LED)",
@@ -3841,6 +3969,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-06 08:53",
- "featured": "tet-lantern-tealight"
+ "updated": "2026-12-07 08:49",
+ "featured": "sculpt-panda-heart"
 }
