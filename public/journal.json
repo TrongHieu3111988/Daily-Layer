@@ -1,6 +1,14 @@
 {
  "entries": [
   {
+   "at": "2026-12-08 09:00",
+   "text": "New game: Toy Blossom Garden. Every toy friend from the shop has a red Tet pot; tap it and a blossom branch grows, buds and bursts into apricot or peach flowers while the friend dances (3, 4 then 5 pots, no fail state). Storage note: the claude.ai copy of the shop is full (256 MiB per version) and refused today's update, so this website is the up-to-date shop; the game itself has its own claude.ai page."
+  },
+  {
+   "at": "2026-12-08 08:50",
+   "text": "Heart Trinket Box (press-fit lid), $1.49, functional, for Valentine's Day 2027 (14 Feb, ten weeks out). Why: heart boxes are a steady Valentine print theme (MakerWorld and Printables both list several heart trinket boxes; a 3D-printed mechanical heart box sells at $18 on Etsy and a pillow heart trinket box at $15 on Whatnot), and it was next on the plan after yesterday's panda. A 74 x 67 x 30 mm heart box with 2.4 mm walls; the lid prints top-down with a plug ring that slides 5 mm into the box with 0.25 mm clearance per side and a lead-in chamfer, and a cream heart border and centre heart are 0.6 mm inlays in the first layers of the lid. Checks: box and lid watertight, 0 bad edges, 1 shell each; the cream inlay is 2 separate pieces (border and heart) by design. Not a figure, so the game library is unchanged today."
+  },
+  {
    "at": "2026-12-07 09:05",
    "text": "Storage note: the claude.ai copy of the shop has reached its 256 MiB limit, so today's Chibi Valentine Panda could not be added there (even a 300 KB upload is refused). The panda and today's game are live on the website dailylayer.funny3dprint.workers.dev. To make room in the claude.ai copy, the owner can decide whether to remove old paid model zips from it (they are kept in deliverables)."
   },

@@ -107,6 +107,27 @@ const DIRECTORS = {
     }
     await hold(10);
   },
+  // Toy Blossom Garden: tap each friend's pot four times; the branch grows, buds, then bursts into apricot or peach flowers
+  async blossom(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await hold(24); await s.tap("#startBtn"); await hold(30);
+    for (let r = 0; r < 3; r++) {
+      await until(() => running && plots.length && plots.every(o => o.s === 0)); await hold(r === 0 ? 20 : 12);
+      const n = await s.page.evaluate(() => plots.length);
+      for (let k = 0; k < n; k++) {
+        for (let t = 0; t < 4; t++) {
+          await s.tap(`.plot:nth-child(${k + 1})`);
+          if (t === 0 && (r === 0 || k === 0)) s.mark("grow");
+          if (t === 3) s.mark("bloom");
+          await hold(t < 3 ? (r === 0 ? 11 : 7) : (r === 0 ? 38 : 26));
+        }
+      }
+      s.mark("party"); await hold(r === 2 ? 40 : 36);
+    }
+    await until(() => !document.getElementById("over").hidden, 200); await hold(50);
+  },
   // Toy Valentine Post: tap each heart card; it flies into that toy friend's mailbox, the door opens and the friend dances
   async post(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

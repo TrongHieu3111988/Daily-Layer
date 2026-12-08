@@ -1,0 +1,196 @@
+<title>Toy Blossom Garden</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Blossom Garden: each toy friend has a little pot; tap a pot again and again and a blossom branch grows and bursts into apricot or peach flowers. */
+.stage{position:relative;background:linear-gradient(#FFF1D6,#FFF8EC 58%,#E8D2B0 58.1%,#D9BF98);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3B2E22,#47382A 58%,#4A3826 58.1%,#3A2C1E)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3B2E22,#47382A 58%,#4A3826 58.1%,#3A2C1E)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.garden{position:relative;flex:1;min-height:0;width:100%}
+.plot{position:absolute;padding:0;border:0;background:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plot .toy{position:absolute;left:0;bottom:0;width:52%;height:62%;transform-origin:50% 100%;pointer-events:none}
+.plot .toy img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.plot .pot{position:absolute;right:0;bottom:0;width:60%;height:100%;pointer-events:none;transform-origin:50% 100%}
+.plot .pot svg{width:100%;height:100%;display:block;overflow:visible}
+.plot .g{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.plot .fl{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);opacity:0;transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+.plot[data-s="1"] .g1,.plot[data-s="2"] .g1,.plot[data-s="3"] .g1,.plot[data-s="4"] .g1,
+.plot[data-s="2"] .g2,.plot[data-s="3"] .g2,.plot[data-s="4"] .g2,
+.plot[data-s="3"] .g3,.plot[data-s="4"] .g3,.plot[data-s="4"] .fl{transform:scale(1);opacity:1}
+.plot[data-s="4"] .g3{opacity:0}
+.plot.tap .pot{animation:squish .3s ease-out}
+.plot.cheer .toy{animation:dance 1.1s ease-in-out}
+.plot.hint .pot{animation:wig .8s ease-in-out infinite}
+.plot:focus-visible{outline:4px solid #FFC93C;border-radius:18px}
+.petal{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:44}
+.petal svg{width:100%;height:100%;display:block}
+@keyframes squish{0%{transform:none}35%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.05)}100%{transform:none}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.04)}75%{transform:rotate(6deg) scale(1.04)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-18%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.05,.95)}45%{transform:translateY(-18%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.05,.95)}80%{transform:translateY(-10%) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.plot .g,.plot .fl{transition:none}.plot.tap .pot,.plot.cheer .toy,.plot.hint .pot{animation:none}.plot.hint{outline:4px solid #FFC93C;border-radius:18px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Blossom Garden</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#1B2547" stroke-width="1.8"><circle cx="12" cy="6.5" r="4" fill="#FFD24C"/><circle cx="17.2" cy="10.3" r="4" fill="#FFD24C"/><circle cx="15.2" cy="16.5" r="4" fill="#FFD24C"/><circle cx="8.8" cy="16.5" r="4" fill="#FFD24C"/><circle cx="6.8" cy="10.3" r="4" fill="#FFD24C"/><circle cx="12" cy="12" r="2.6" fill="#F28C3A"/></g></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="garden" id="garden"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Blossom garden!</h2>
+    <p data-t="introP">Every toy friend has a little pot. Tap a pot again and again and watch a blossom branch grow and burst into flowers!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's grow!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">What a garden!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Blossom Garden", back: "Back", sound: "Sound on or off", introH: "Blossom garden!", introP: "Every toy friend has a little pot. Tap a pot again and again and watch a blossom branch grow and burst into flowers!", start: "Let's grow!", again: "Play again", home: "More games",
+  go: "Tap a pot to make it grow!", more: "It's growing! Tap again!", yay: n => "Flowers for the " + n + "!", party: "The whole garden is blooming!", pot: n => "Flower pot of the " + n,
+  overH: "What a garden!", overP: n => "You grew " + n + " blossom branches." };
+K.words.vi = { title: "Vườn Hoa Đồ Chơi", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Vườn hoa Tết!", introP: "Mỗi bạn đồ chơi có một chậu nhỏ. Chạm vào chậu nhiều lần để cành hoa lớn lên và nở bung!", start: "Trồng hoa thôi!", again: "Chơi lại", home: "Trò khác",
+  go: "Chạm vào chậu để cây lớn nhé!", more: "Cây đang lớn! Chạm nữa nào!", yay: n => "Hoa nở cho " + n + " rồi!", party: "Cả vườn đã nở hoa!", pot: n => "Chậu hoa của " + n,
+  overH: "Vườn hoa đẹp quá!", overP: n => "Bé đã trồng " + n + " cành hoa." };
+
+const ROUNDS = [3, 4, 5], STAGES = 4;
+const KINDS = [{ petal: "#FFD24C", mid: "#F28C3A" }, { petal: "#FFB3C7", mid: "#E0609A" }];   // apricot (mai) and peach (dao) blossom
+let toys = [], round = 0, plots = [], grown = 0, running = false, timers = [], idle = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function flower(x, y, r, k) {
+  const ps = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return `<circle cx="${(x + Math.cos(a) * r * 0.62).toFixed(1)}" cy="${(y + Math.sin(a) * r * 0.62).toFixed(1)}" r="${(r * 0.52).toFixed(1)}" fill="${k.petal}"/>`; }).join("");
+  return `<g class="fl" stroke="#1B2547" stroke-width="1.6">${ps}<circle cx="${x}" cy="${y}" r="${(r * 0.32).toFixed(1)}" fill="${k.mid}"/></g>`;
+}
+// a red Tet pot with a gold band in the friend's colour; the branch grows in 3 steps, then bursts into 7 flowers
+function potSVG(band, k) {
+  const ink = "#1B2547", br = "#7A4A2B";
+  const fls = [[50, 36], [30, 52], [70, 50], [22, 76], [80, 74], [44, 70], [58, 22]].map(([x, y], i) => flower(x, y, i === 6 ? 7 : 8.5, k)).join("");
+  const buds = [[50, 36], [30, 52], [70, 50], [22, 76], [80, 74], [44, 70], [58, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${k.petal}" stroke="${ink}" stroke-width="1.5"/>`).join("");
+  return `<svg viewBox="0 0 100 150" aria-hidden="true">
+  <g class="g g1"><path d="M50 112 C48 96 53 86 50 70" stroke="${br}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 88 c8 -6 14 -4 16 -2 c-6 6 -12 6 -16 2z" fill="#7CC56B" stroke="${ink}" stroke-width="1.6"/></g>
+  <g class="g g2"><path d="M50 72 C50 58 47 48 50 36 M50 80 C40 72 34 64 30 52 M50 76 C60 68 66 60 70 50 M38 66 C32 70 26 72 22 76 M64 64 C70 68 76 70 80 74 M50 48 C54 40 56 30 58 22" stroke="${br}" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
+  <g class="g g3">${buds}</g>
+  ${fls}
+  <path d="M22 108 H78 L72 146 H28 Z" fill="#D9443F" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="16" y="102" width="68" height="12" rx="4" fill="#D9443F" stroke="${ink}" stroke-width="4"/>
+  <rect x="25" y="121" width="50" height="8" rx="3" fill="${band}" stroke="${ink}" stroke-width="2.5"/>
+  <path d="M30 112 L34 140" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/></svg>`;
+}
+function petalSVG(c) { return `<svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="6" ry="9" fill="${c}" stroke="#1B2547" stroke-width="1.6"/></svg>`; }
+// flower petals drift down from a branch that has just bloomed
+function petals(x, y, n, k) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "petal"; c.innerHTML = petalSVG(i % 3 ? k.petal : "#FFFFFF"); document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 160, vy = -60 - Math.random() * 90, t0 = performance.now(), spin = (Math.random() - .5) * 720;
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.6) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t + Math.sin(t * 5 + i) * 12}px,${y + vy * t + 160 * t * t}px) rotate(${spin * t}deg)`; c.style.opacity = t > 1.1 ? (1.6 - t) / .5 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function layout() {
+  const g = document.getElementById("garden"), W = g.clientWidth, H = g.clientHeight, n = plots.length;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2;
+  const w = Math.max(80, Math.min((W - 24) / cols - 6, ((H - 16) / rows - 10) * 0.8, ((rows === 1 ? H : H * 0.64) / rows - 10) / 1.25, 190)), h = w * 1.25;   // two rows stay in the upper part of the garden
+  plots.forEach((p, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const rowH = h + 10, y0 = Math.max(0, (H - rows * rowH) * (rows === 1 ? 0.45 : 0.15));   // two rows sit high, clear of the bottom edge
+    const cx = (k + 0.5) * W / inRow, by = y0 + (r + 1) * rowH - 4;
+    Object.assign(p.el.style, { width: w + "px", height: h + "px", left: (cx - w / 2) + "px", top: (by - h) + "px" });
+  });
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running) return; const p = plots.find(o => o.s < STAGES); if (p) p.el.classList.add("hint"); }, 6000);
+}
+function deal() {
+  const n = Math.min(ROUNDS[round], toys.length), set = shuffle(toys).slice(0, n);
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const g = document.getElementById("garden"); g.innerHTML = "";
+  plots = set.map((t, i) => {
+    const k = KINDS[(i + round) % 2];
+    const b = document.createElement("button"); b.type = "button"; b.className = "plot"; b.dataset.s = "0"; b.setAttribute("aria-label", K.t("pot", K.toyName(t)));
+    b.innerHTML = `<div class="toy"><img alt="" draggable="false"></div><div class="pot">${potSVG(t.colour, k)}</div>`;
+    b.querySelector("img").src = t.img.src; g.appendChild(b);
+    const o = { el: b, toy: t, kind: k, s: 0 }; b.onclick = () => grow(o); return o;
+  });
+  layout(); say("go"); nudge();
+}
+async function grow(p) {
+  if (!running || p.s >= STAGES) return;
+  plots.forEach(o => o.el.classList.remove("hint"));
+  p.s++; p.el.dataset.s = String(p.s);
+  p.el.classList.remove("tap"); void p.el.offsetWidth; p.el.classList.add("tap");
+  if (p.s < STAGES) { K.sfx.note([392, 494, 587][p.s - 1]); say("more"); nudge(); return; }
+  clearTimeout(idle);
+  grown++; document.getElementById("count").textContent = grown;
+  K.sfx.chime(); say("yay", K.toyName(p.toy)); p.el.classList.add("cheer");
+  const r = p.el.querySelector(".pot").getBoundingClientRect();
+  petals(r.left + r.width / 2, r.top + r.height * 0.3, 12, p.kind);
+  if (!K.CALM) K.confetti(r.left + r.width / 2, r.top + r.height * 0.25, 10);
+  await wait(1150); p.el.classList.remove("cheer"); if (!running) return;
+  if (plots.every(o => o.s >= STAGES)) {
+    say("party"); K.sfx.tada(); plots.forEach(o => o.el.classList.add("cheer"));
+    plots.forEach(o => { const q = o.el.querySelector(".pot").getBoundingClientRect(); petals(q.left + q.width / 2, q.top + q.height * 0.3, 5, o.kind); });
+    await wait(1700); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else nudge();
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: a full garden earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", grown);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; grown = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (plots.length) layout(); });
+K.initBar(); K.onLang = () => { if (running) say("go"); plots.forEach(p => p.el.setAttribute("aria-label", K.t("pot", K.toyName(p.toy)))); }; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#E8D2B0"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const ts = (list || []).filter(t => t.img).slice(0, 2);
+  const draw = (svg, X, Y, w, h) => { const im = new Image(); im.onload = () => x.drawImage(im, X, Y, w, h); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/class="(g|fl)[^"]*"/g, "")); };
+  [0, 1].forEach(i => { const cx = 110 + i * 180;
+    if (ts[i]) x.drawImage(ts[i].img, cx - 80, 130, 90, 100);
+    draw(potSVG(ts[i] ? ts[i].colour : ["#F28C3A", "#7CC56B"][i], KINDS[i]), cx - 5, 76, 104, 156); });
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

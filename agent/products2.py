@@ -1312,3 +1312,66 @@ def tet_lantern(step=0.8):
 CATALOG2["tet-lantern-tealight"] = (tet_lantern, dict(title="Lucky Tet Lantern (LED tealight)", title_vi="Đèn Lồng Tết May Mắn (nến LED)", price=1.99,
     blurb="A 10 cm red-and-gold Lunar New Year lantern with 12 ribbed gores and glowing diamond windows that slips over any 38 mm LED tealight, with a loop to hang it. Prints upright, no supports.",
     tags=["lantern", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "tealight", "led", "decor", "nightlight"]))
+
+# ---------- Heart Trinket Box with press-fit lid (Valentine 2027, functional, 2026-12-08) ----------
+# A 74 x 68 mm heart box, 30 mm tall, 2.4 mm walls and a 2 mm floor. The lid prints top-down: a 2.4 mm plate
+# with a 1.6 mm plug ring that slides 5 mm into the box with 0.25 mm clearance per side (press fit) and a 0.6 mm
+# lead-in chamfer. A cream heart border and a small centre heart are 0.6 mm inlays in the lid's top face (first
+# three layers), so the colour change needs no supports and the top comes out bed-smooth.
+HB_A, HB_H, HB_WALL, HB_FLOOR = 21.7, 30.0, 2.4, 2.0
+HB_PLATE, HB_PLUG, HB_CLR, HB_RING, HB_INL = 2.4, 5.0, 0.25, 1.6, 0.6
+
+def _hb_heart(p, a=HB_A, cy=-1.6):
+    q = p.copy(); q[..., 1] = q[..., 1] - cy
+    r = rot2(q, np.pi / 4)
+    sq = rrect2(r, (0, 0), (a, a), 3.0)
+    m = a / np.sqrt(2)
+    return np.minimum.reduce([sq, circ2(q, (-m, m), a), circ2(q, (m, m), a)])
+
+def _hb_base(P):
+    h = _hb_heart(P); z = P[..., 2]
+    outer = np.maximum(h, np.maximum(-z, z - HB_H))
+    cav = np.maximum(h + HB_WALL, HB_FLOOR - z)
+    return np.maximum(outer, -cav)
+
+def _hb_inlay2(P):
+    h = _hb_heart(P)
+    band = np.maximum(h + 2.0, -(h + 4.0))
+    small = _hb_heart(P * np.array([1 / 0.36, 1 / 0.36, 1.0]), cy=-1.6 / 0.36 - 1.0) * 0.36
+    return np.minimum(band, small)
+
+def _hb_lid(P):
+    h = _hb_heart(P); z = P[..., 2]
+    plate = np.maximum(h, np.maximum(-z, z - HB_PLATE))
+    top = HB_PLATE + HB_PLUG
+    lead = np.clip(z - (top - 0.6), 0, 0.6)                 # chamfer on the plug's leading edge
+    ro = h + HB_WALL + HB_CLR + lead                         # outer face of the plug ring
+    ring = np.maximum(np.maximum(ro, -(h + HB_WALL + HB_CLR + HB_RING)), np.maximum(HB_PLATE - 0.01 - z, z - top))
+    lid = np.minimum(plate, ring)
+    return np.maximum(lid, -np.maximum(_hb_inlay2(P), z - HB_INL))   # recess for the inlay
+
+def _hb_inlay(P):
+    h = _hb_heart(P); z = P[..., 2]
+    return np.maximum(np.maximum(_hb_inlay2(P), h + 0.5), np.maximum(-z, z - HB_INL))
+
+def heart_box(step=0.45):
+    if step > 0.6: step = 0.5          # build.py asks for a coarser preview; keep the inlay crisp on the cover
+    lo, hi = (-39, -36, 0), (39, 36, HB_H)
+    parts = []
+    vb, fb = mesh(_hb_base, lo, hi, step); parts.append(("box", vb, fb, "#E8576E"))
+    hl = (-39, -36, 0), (39, 36, HB_PLATE + HB_PLUG)
+    vl, fl = mesh(_hb_lid, *hl, step); vi, fi = mesh(_hb_inlay, *hl, step)
+    pp = [("box", vb, fb, "#E8576E"), ("lid", vl + np.array([84.0, 0, 0], np.float32), fl, "#E8576E"),
+          ("lid_inlay", vi + np.array([84.0, 0, 0], np.float32), fi, "#FBF3EA")]
+    # display: the lid turned right side up (a half-turn about y keeps the heart and the face winding) beside the box
+    def show(v):
+        w = v.copy(); w[:, 0] = -w[:, 0]; w[:, 2] = (HB_PLATE + HB_PLUG) - w[:, 2]
+        w[:, 0] += 80.0; w[:, 1] -= 8.0
+        return w.astype(np.float32)
+    disp = [("box", vb, fb, "#E8576E"), ("lid", show(vl), fl, "#E8576E"), ("lid_inlay", show(vi), fi, "#FBF3EA")]
+    return dict(parts=disp, print_parts=pp, meta=dict(view=(38, -20), line="functional",
+        print_hint="Print the box upright and the lid top-down (as laid out in the files), no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. The cream inlay is the first 0.6 mm of the lid: use the 3MF on AMS, or swap filament at layer 4 (0.6 mm), or print it all in one colour. The plug ring fits the box with 0.25 mm per side; if your printer runs tight, scale the lid to 99.5% in X and Y. A keepsake box for small treasures, not for food and not a toy for children under 3."))
+
+CATALOG2["heart-trinket-box"] = (heart_box, dict(title="Heart Trinket Box (press-fit lid)", title_vi="Hộp Trái Tim Nắp Ấn", price=1.49,
+    blurb="A 7 cm heart-shaped keepsake box for Valentine's Day 2027 with a press-fit lid and a cream heart inlay on top, for rings, notes and tiny treasures. No supports.",
+    tags=["heart-box", "valentines-day", "trinket-box", "jewelry-box", "keepsake", "ring-box", "gift", "love"]))

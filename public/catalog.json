@@ -3,6 +3,92 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "heart-trinket-box",
+   "title": "Heart Trinket Box (press-fit lid)",
+   "title_vi": "H\u1ed9p Tr\u00e1i Tim N\u1eafp \u1ea4n",
+   "price": 1.49,
+   "blurb": "A 7 cm heart-shaped keepsake box for Valentine's Day 2027 with a press-fit lid and a cream heart inlay on top, for rings, notes and tiny treasures. No supports.",
+   "tags": [
+    "heart-box",
+    "valentines-day",
+    "trinket-box",
+    "jewelry-box",
+    "keepsake",
+    "ring-box",
+    "gift",
+    "love"
+   ],
+   "line": "functional",
+   "print_hint": "Print the box upright and the lid top-down (as laid out in the files), no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. The cream inlay is the first 0.6 mm of the lid: use the 3MF on AMS, or swap filament at layer 4 (0.6 mm), or print it all in one colour. The plug ring fits the box with 0.25 mm per side; if your printer runs tight, scale the lid to 99.5% in X and Y. A keepsake box for small treasures, not for food and not a toy for children under 3.",
+   "parts": [
+    {
+     "name": "box",
+     "triangles": 792940,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 21.15,
+     "size_mm": [
+      74.1,
+      66.5,
+      30.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "lid",
+     "triangles": 383008,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 9.13,
+     "size_mm": [
+      74.1,
+      66.5,
+      7.4
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "lid_inlay",
+     "triangles": 81512,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 0.48,
+     "size_mm": [
+      70.0,
+      62.4,
+      0.6
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/heart-trinket-box/web_box.bin",
+     "color": "#E8576E",
+     "name": "box"
+    },
+    {
+     "file": "products/heart-trinket-box/web_lid.bin",
+     "color": "#E8576E",
+     "name": "lid"
+    },
+    {
+     "file": "products/heart-trinket-box/web_lid_inlay.bin",
+     "color": "#FBF3EA",
+     "name": "lid_inlay"
+    }
+   ],
+   "download": "",
+   "cover": "products/heart-trinket-box/cover.jpg",
+   "build_seconds": 33.5,
+   "download_bytes": 14975418,
+   "dropped": "2026-12-08"
+  },
+  {
    "slug": "sculpt-panda-heart",
    "title": "Chibi Valentine Panda",
    "price": 2.49,
@@ -3969,6 +4055,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-07 08:49",
- "featured": "sculpt-panda-heart"
+ "updated": "2026-12-08 08:50",
+ "featured": "heart-trinket-box"
 }

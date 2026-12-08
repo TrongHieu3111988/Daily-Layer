@@ -145,6 +145,11 @@
    "id": "post",
    "artifact": "https://claude.ai/artifact/11gjMyoFYReuQ8nfFaLpco",
    "library": "2d"
+  },
+  {
+   "id": "blossom",
+   "artifact": "https://claude.ai/artifact/LL1GgiV5zyy5w6nGvCdj5o",
+   "library": "2d"
   }
  ]
 }
