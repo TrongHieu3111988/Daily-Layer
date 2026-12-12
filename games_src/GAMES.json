@@ -150,6 +150,11 @@
    "id": "blossom",
    "artifact": "https://claude.ai/artifact/LL1GgiV5zyy5w6nGvCdj5o",
    "library": "2d"
+  },
+  {
+   "id": "treasure",
+   "artifact": "https://claude.ai/artifact/BNmVhkYv1P5UTFrtLY2tzi",
+   "library": "2d"
   }
  ]
 }

@@ -3,6 +3,93 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "tet-blossom-bud-vase",
+   "title": "Lucky Blossom Bud Vase (Tet)",
+   "title_vi": "B\u00ecnh Hoa Mai Ng\u00e0y T\u1ebft",
+   "price": 1.49,
+   "blurb": "A 10 cm red-and-gold bud vase for one sprig of apricot or peach blossom at Lunar New Year 2027, with a gold branch and six raised yellow blossoms round the belly. Prints upright, no supports; optional 3-colour 3MF.",
+   "tags": [
+    "vase",
+    "bud-vase",
+    "lunar-new-year",
+    "tet",
+    "chinese-new-year",
+    "year-of-the-goat",
+    "blossom",
+    "decor",
+    "gift"
+   ],
+   "line": "decor",
+   "print_hint": "Print upright, no supports, no brim: every slope is 34 degrees from vertical or less and the blossoms stand 1 mm proud with 45-degree flanks. 0.2 mm layers, 3 walls, 15% infill; the 5 mm floor keeps it from tipping. With an AMS load the 3MF (vase red, foot, lip and branch gold, blossoms yellow; use pink for peach blossom), or print in red only. The neck takes a sprig up to 21 mm thick. Not watertight as printed: use dried, silk or paper blossoms, or put fresh ones in a glass tube liner.",
+   "parts": [
+    {
+     "name": "vase",
+     "triangles": 585500,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 27.08,
+     "size_mm": [
+      62.0,
+      61.9,
+      92.0
+     ],
+     "min_z": 5.0
+    },
+    {
+     "name": "gold",
+     "triangles": 130448,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 24,
+     "volume_cm3": 10.12,
+     "size_mm": [
+      62.4,
+      63.2,
+      104.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "blossoms",
+     "triangles": 54592,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 18,
+     "volume_cm3": 1.46,
+     "size_mm": [
+      63.0,
+      63.9,
+      24.5
+     ],
+     "min_z": 28.6
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/tet-blossom-bud-vase/web_vase.bin",
+     "color": "#C8302C",
+     "name": "vase"
+    },
+    {
+     "file": "products/tet-blossom-bud-vase/web_gold.bin",
+     "color": "#D4A23A",
+     "name": "gold"
+    },
+    {
+     "file": "products/tet-blossom-bud-vase/web_blossoms.bin",
+     "color": "#FFD84D",
+     "name": "blossoms"
+    }
+   ],
+   "download": "",
+   "cover": "products/tet-blossom-bud-vase/cover.jpg",
+   "build_seconds": 43.4,
+   "download_bytes": 35220921,
+   "dropped": "2026-12-12"
+  },
+  {
    "slug": "heart-trinket-box",
    "title": "Heart Trinket Box (press-fit lid)",
    "title_vi": "H\u1ed9p Tr\u00e1i Tim N\u1eafp \u1ea4n",
@@ -4055,6 +4142,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-08 08:50",
- "featured": "heart-trinket-box"
+ "updated": "2026-12-12 08:54",
+ "featured": "tet-blossom-bud-vase"
 }

@@ -1,0 +1,226 @@
+<title>Toy Treasure Box</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Treasure Box: tap the heart box, its lid pops up and shows which toy friend the treasure is for; tap that friend to give it. */
+.stage{position:relative;background:linear-gradient(#FFE9F0,#FFF6F0 58%,#F2D3B8 58.1%,#E7BF9C);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3A2036,#46293F 58%,#4A3426 58.1%,#3D2A1E)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3A2036,#46293F 58%,#4A3426 58.1%,#3D2A1E)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.plank{position:absolute;height:14px;border-radius:7px;background:linear-gradient(#D9A066,#B97A45);border:3px solid var(--outline);box-shadow:0 5px 0 rgba(27,37,71,.18);pointer-events:none}
+.pal{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
+.pal:active{transform:scale(.95)}
+.pal.dance{animation:dance 1.1s ease-in-out}
+.pal.nope{animation:nope .55s ease-in-out}
+.pal.glow img{animation:glow 1s ease-in-out infinite}
+.pal .got{position:absolute;right:-6%;bottom:6%;width:34%;height:34%;pointer-events:none}
+.pal .got svg{width:100%;height:100%;display:block}
+.chest{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.chest svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.chest .lid{transform-origin:50% 62%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.chest.open .lid{transform:translateY(-34%) rotate(-14deg)}
+.chest.hint{animation:wig .8s ease-in-out infinite}
+.chest:active{transform:scale(.96)}
+.sticker{position:absolute;pointer-events:none;border-radius:50%;background:#FFFFFF;border:5px solid #1B2547;box-shadow:0 4px 0 rgba(27,37,71,.25);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sticker img{width:84%;height:84%;object-fit:contain;display:block}
+.sticker.show{transform:scale(1)}
+.fly{position:fixed;z-index:45;pointer-events:none;width:60px;height:56px;margin:-28px 0 0 -30px;left:0;top:0}
+.fly svg{width:100%;height:100%;display:block}
+.puff{position:fixed;left:0;top:0;width:26px;height:24px;margin:-12px 0 0 -13px;pointer-events:none;z-index:44}
+.puff svg{width:100%;height:100%;display:block}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.04)}75%{transform:rotate(6deg) scale(1.04)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-16%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.06,.94)}45%{transform:translateY(-16%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.06,.94)}80%{transform:translateY(-8%) rotate(-4deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #FFC93C)}50%{filter:drop-shadow(0 0 12px #FFC93C) drop-shadow(0 0 5px #FFC93C)}}
+@media (prefers-reduced-motion:reduce){.chest .lid,.sticker{transition:none}.chest.hint,.pal.dance,.pal.nope,.pal.glow img{animation:none}.chest.hint{outline:4px solid #FFC93C;border-radius:24px}.pal.glow{outline:4px solid #FFC93C;border-radius:18px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Treasure Box</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#FFC93C" stroke="#1B2547" stroke-width="2.2" stroke-linejoin="round"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">A treasure box!</h2>
+    <p data-t="introP">Tap the heart box. The lid pops up and shows who the treasure is for. Then tap that toy friend to give it!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Open it!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">Treasures for everyone!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Treasure Box", back: "Back", sound: "Sound on or off", introH: "A treasure box!", introP: "Tap the heart box. The lid pops up and shows who the treasure is for. Then tap that toy friend to give it!", start: "Open it!", again: "Play again", home: "More games",
+  tapBox: "Tap the heart box!", who: "Who is it for? Find this friend!", yay: n => "A treasure for the " + n + "!", nope: "Hee hee, not me! Look at the picture.", party: "Everyone has a treasure!", box: "Heart treasure box", pal: n => n,
+  overH: "Treasures for everyone!", overP: n => "You gave " + n + " treasures to your toy friends." };
+K.words.vi = { title: "Hộp Báu Vật Đồ Chơi", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Hộp báu vật!", introP: "Chạm vào hộp trái tim. Nắp hộp bật lên và cho biết báu vật dành cho ai. Rồi chạm vào bạn đồ chơi đó để tặng nhé!", start: "Mở hộp!", again: "Chơi lại", home: "Trò khác",
+  tapBox: "Chạm vào hộp trái tim nào!", who: "Báu vật cho ai? Tìm bạn này nhé!", yay: n => "Báu vật cho " + n + "!", nope: "Hi hi, không phải tớ! Nhìn hình nhé.", party: "Bạn nào cũng có báu vật rồi!", box: "Hộp báu vật trái tim", pal: n => n,
+  overH: "Báu vật cho mọi người!", overP: n => "Bé đã tặng " + n + " báu vật cho các bạn đồ chơi." };
+
+const ROUNDS = [3, 4, 5];
+let toys = [], round = 0, pals = [], queue = [], target = null, given = 0, misses = 0, running = false, busy = false, phase = "box", timers = [], idle = null;
+let chest = null, sticker = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const HEART = "M40 74 C14 56 4 42 4 26 C4 13 14 5 25 5 C32 5 37 9 40 15 C43 9 48 5 55 5 C66 5 76 13 76 26 C76 42 66 56 40 74 Z";
+const GOLD = "#FFC93C", PINK = ["#FF6B8A", "#FF8FB8", "#E0609A", "#FF7A66"];
+function heartSVG(c, sw = 5) { return `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${HEART}" fill="${c}" stroke="#1B2547" stroke-width="${sw}" stroke-linejoin="round"/><path d="M16 24 Q19 15 27 14" stroke="rgba(255,255,255,.75)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`; }
+// the shop's heart trinket box seen from the front: a pink box and a lid with a cream heart inlay that pops up
+function chestSVG() {
+  const ink = "#1B2547";
+  return `<svg viewBox="0 0 200 170" aria-hidden="true">
+  <ellipse cx="100" cy="160" rx="84" ry="9" fill="rgba(27,37,71,.18)"/>
+  <path d="M22 78 H178 V138 a18 18 0 0 1 -18 18 H40 a18 18 0 0 1 -18 -18 Z" fill="#E8576E" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 92 V136" stroke="rgba(255,255,255,.4)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 146 C80 132 72 122 72 112 C72 104 78 99 85 99 C91 99 96 102 100 107 C104 102 109 99 115 99 C122 99 128 104 128 112 C128 122 120 132 100 146Z" fill="#FBF3EA" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="26" y="74" width="148" height="10" fill="#B83A54"/>
+  <g class="lid"><path d="M14 58 a16 16 0 0 1 16 -16 H170 a16 16 0 0 1 16 16 V78 H14 Z" fill="#E8576E" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 74 C88 66 82 60 82 54 C82 49 86 46 90 46 C94 46 97 48 100 51 C103 48 106 46 110 46 C114 46 118 49 118 54 C118 60 112 66 100 74Z" fill="#FBF3EA" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M26 56 Q30 49 40 48" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+function hearts(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "puff"; c.innerHTML = heartSVG(i % 3 ? PINK[i % PINK.length] : GOLD, 7); document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 120, t0 = performance.now(), sway = Math.random() * 6;
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.5) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t + Math.sin(t * 6 + sway) * 10}px,${y - 140 * t}px) scale(${0.6 + t * 0.4})`; c.style.opacity = t > 1 ? (1.5 - t) / .5 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function layout() {
+  const rm = document.getElementById("room"), W = rm.clientWidth, H = rm.clientHeight, n = pals.length;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2;
+  const topH = H * 0.56;                                            // friends in the upper part, the box on the floor below
+  const size = Math.max(64, Math.min((W - 30) / cols - 10, (topH - 10) / rows - 8, 170));
+  pals.forEach((p, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const rowH = size + 8, y0 = Math.max(4, (topH - rows * rowH) * 0.5);
+    const cx = (k + 0.5) * W / inRow, by = y0 + (r + 1) * rowH - 4;
+    Object.assign(p.el.style, { width: size + "px", height: size + "px", left: (cx - size / 2) + "px", top: (by - size) + "px" });
+    p.row = r; p.by = by;
+  });
+  rm.querySelectorAll(".plank").forEach(e => e.remove());
+  [...new Set(pals.map(p => p.by))].forEach(by => { const d = document.createElement("div"); d.className = "plank"; Object.assign(d.style, { left: W * 0.05 + "px", width: W * 0.9 + "px", top: (by - 4) + "px" }); rm.insertBefore(d, rm.firstChild); });
+  const bw = Math.min(W * 0.6, (H - topH) * 1.05, 290), bh = bw * 0.85, bx = (W - bw) / 2, byy = topH + (H - topH - bh) * 0.92;
+  Object.assign(chest.style, { width: bw + "px", height: bh + "px", left: bx + "px", top: byy + "px" });
+  const s = bw * 0.42; Object.assign(sticker.style, { width: s + "px", height: s + "px", left: (W - s) / 2 + "px", top: (byy - s * 0.62) + "px" });
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running || busy) return;
+    if (phase === "box") chest.classList.add("hint"); else { const p = pals.find(o => o.toy === target); if (p) p.el.classList.add("glow"); } }, 6000);
+}
+function deal() {
+  const n = Math.min(ROUNDS[round], toys.length), set = shuffle(toys).slice(0, n); busy = false;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  pals = set.map(t => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pal"; b.setAttribute("aria-label", K.toyName(t));
+    b.innerHTML = '<img alt="" draggable="false">'; b.querySelector("img").src = t.img.src; rm.appendChild(b);
+    const o = { el: b, toy: t, done: false }; b.onclick = () => give(o); return o;
+  });
+  chest = document.createElement("button"); chest.type = "button"; chest.className = "chest"; chest.setAttribute("aria-label", K.t("box"));
+  chest.innerHTML = chestSVG(); chest.onclick = openBox; rm.appendChild(chest);
+  sticker = document.createElement("div"); sticker.className = "sticker"; sticker.setAttribute("aria-hidden", "true"); sticker.innerHTML = '<img alt="" draggable="false">'; rm.appendChild(sticker);
+  queue = shuffle(set); phase = "box"; target = null;
+  layout(); say("tapBox"); nudge();
+}
+async function openBox() {
+  if (!running || busy || phase !== "box") return;
+  busy = true; clearTimeout(idle); chest.classList.remove("hint");
+  target = queue.shift(); misses = 0; K.sfx.pop();
+  chest.classList.add("open"); await wait(250); if (!running) return;
+  sticker.style.borderColor = target.colour; sticker.querySelector("img").src = target.img.src; sticker.classList.add("show"); K.sfx.chime();
+  say("who"); phase = "pal"; busy = false; nudge();
+}
+async function give(p) {
+  if (!running || busy) return;
+  if (phase === "box") { p.el.classList.remove("nope"); void p.el.offsetWidth; p.el.classList.add("nope"); K.sfx.tick(); chest.classList.add("hint"); return; }
+  clearTimeout(idle);
+  if (p.toy !== target) {
+    misses++; p.el.classList.remove("nope"); void p.el.offsetWidth; p.el.classList.add("nope"); K.sfx.boing(); say("nope");
+    if (misses >= 2) { const q = pals.find(o => o.toy === target); if (q) q.el.classList.add("glow"); }
+    nudge(); return;
+  }
+  busy = true; pals.forEach(o => o.el.classList.remove("glow"));
+  const a = sticker.getBoundingClientRect(), b = p.el.getBoundingClientRect();
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width * 0.5, y1 = b.top + b.height * 0.55;
+  sticker.classList.remove("show");
+  const f = document.createElement("div"); f.className = "fly"; f.innerHTML = heartSVG(GOLD); document.body.appendChild(f); K.sfx.pop();
+  await new Promise(res => {
+    if (K.CALM || !f.animate) { res(); return; }
+    const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 50;
+    f.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)` }, { transform: `translate(${mx}px,${my}px) scale(1.3) rotate(-10deg)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.8)` }], { duration: 700, easing: "ease-in-out", fill: "forwards" }).onfinish = res;
+  });
+  f.remove(); chest.classList.remove("open");
+  if (!p.el.querySelector(".got")) { const g = document.createElement("span"); g.className = "got"; g.innerHTML = heartSVG(GOLD, 6); p.el.appendChild(g); }
+  p.done = true; given++; document.getElementById("count").textContent = given;
+  p.el.classList.remove("dance"); void p.el.offsetWidth; p.el.classList.add("dance"); K.sfx.chime(); say("yay", K.toyName(p.toy)); hearts(x1, y1 - b.height * 0.3, 9);
+  if (!K.CALM) K.confetti(x1, b.top + b.height * 0.3, 14);
+  await wait(1250); p.el.classList.remove("dance"); if (!running) return;
+  if (!queue.length) {
+    say("party"); K.sfx.tada(); pals.forEach(o => o.el.classList.add("dance")); hearts(innerWidth / 2, innerHeight * 0.55, 14); await wait(1600); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else { phase = "box"; target = null; say("tapBox"); busy = false; nudge(); }
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: every treasure given earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", given);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; given = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (pals.length) layout(); });
+K.initBar(); K.onLang = () => { if (running && !busy) say(phase === "box" ? "tapBox" : "who"); pals.forEach(p => p.el.setAttribute("aria-label", K.toyName(p.toy))); if (chest) chest.setAttribute("aria-label", K.t("box")); if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", given); } }; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#F2D3B8"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const ts = (list || []).filter(t => t.img).slice(0, 2);
+  const draw = (svg, X, Y, w, h) => { const im = new Image(); im.onload = () => x.drawImage(im, X, Y, w, h); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); };
+  if (ts[0]) x.drawImage(ts[0].img, 14, 110, 110, 120);
+  if (ts[1]) x.drawImage(ts[1].img, 276, 110, 110, 120);
+  draw(chestSVG().replace('class="lid"', 'transform="translate(0 -26) rotate(-12 100 60)"'), 120, 100, 160, 136);
+  draw(heartSVG(GOLD), 168, 18, 64, 64);
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

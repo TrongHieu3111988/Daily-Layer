@@ -1375,3 +1375,88 @@ def heart_box(step=0.45):
 CATALOG2["heart-trinket-box"] = (heart_box, dict(title="Heart Trinket Box (press-fit lid)", title_vi="Hộp Trái Tim Nắp Ấn", price=1.49,
     blurb="A 7 cm heart-shaped keepsake box for Valentine's Day 2027 with a press-fit lid and a cream heart inlay on top, for rings, notes and tiny treasures. No supports.",
     tags=["heart-box", "valentines-day", "trinket-box", "jewelry-box", "keepsake", "ring-box", "gift", "love"]))
+
+# ---------- Lucky Blossom Bud Vase (Tet Dinh Mui 2027, decor, 2026-12-12) ----------
+# A 10.4 cm red bud vase for one sprig of apricot (hoa mai) or peach (hoa dao) blossom: a round belly, a 21 mm
+# neck and a flared lip, a gold foot and lip band, and a gold branch with six yellow apricot blossoms and six buds
+# raised 1 mm round the belly (45-degree flanks, so no supports). 2 mm walls, a 5 mm floor so it does not tip.
+# (The profiles' closing edge sits at r = -40 so the axis is not a surface.) Every slope is 34 degrees from vertical or less. Not watertight as printed: dried, silk or paper blossoms, or a
+# fresh sprig in a glass tube liner.
+BV_PROF = np.array([(-40, 0), (22, 0), (23.5, 1.5), (24, 5), (27, 14), (30, 26), (31, 38), (30, 50), (26, 62),
+                    (18, 74), (12.5, 84), (11.5, 90), (12, 96), (14.5, 102), (15, 104), (-40, 104)], float)
+BV_OPEN = np.array([(-40, 0), (22, 0), (23.5, 1.5), (24, 5), (27, 14), (30, 26), (31, 38), (30, 50), (26, 62),
+                    (18, 74), (12.5, 84), (11.5, 90), (12, 96), (14.5, 102), (15, 104), (15.5, 125), (-40, 125)], float)
+BV_WALL, BV_FLOOR, BV_REL, BV_N, BV_R = 2.0, 5.0, 1.0, 6, 31.0
+BV_FOOT, BV_LIP = 5.0, 97.0
+
+def _bv_rz(P):
+    r = np.hypot(P[..., 0], P[..., 1]); z = P[..., 2]
+    return r, z, np.stack([r, z, np.zeros_like(z)], -1)
+
+def _bv_shell(P):
+    r, z, q = _bv_rz(P)
+    d = poly2(q, BV_PROF)
+    cav = np.maximum(poly2(q, BV_OPEN) + BV_WALL, BV_FLOOR - z)
+    return np.maximum(d, -cav), d
+
+def _bv_uz(P):
+    th = np.arctan2(P[..., 1], P[..., 0])
+    per = 2 * np.pi / BV_N
+    ph = np.mod(th, per) - per / 2                     # blossom at ph = 0, bud at the seam
+    u = BV_R * ph
+    return np.stack([u, P[..., 2], np.zeros_like(u)], -1), BV_R * per
+
+def _bv_flower(q, c, rp=3.7, rd=4.3):
+    d = circ2(q, c, 3.2)
+    for k in range(5):
+        a = np.pi / 2 + k * 2 * np.pi / 5
+        d = np.minimum(d, circ2(q, (c[0] + rd * np.cos(a), c[1] + rd * np.sin(a)), rp))
+    return d
+
+def _bv_2d(P):
+    """(yellow petals, gold branch + flower centres) as 2D distances on the unrolled belly"""
+    q, W = _bv_uz(P)
+    u, z = q[..., 0], q[..., 1]
+    zc = 37.0 + 6.0 * np.cos(2 * np.pi * u / W)        # branch: high under the blossom, low at the buds
+    branch = np.abs(z - zc) - 1.0
+    branch = np.minimum(branch, cap2(q, (7.5, 38.0), (10.6, 49.3), 0.8))     # little twigs up to the buds
+    flower = _bv_flower(q, (0.0, 44.0))
+    bud = np.minimum(circ2(q, (W / 2, 31.0), 2.4), circ2(q, (-W / 2, 31.0), 2.4))
+    bud = np.minimum(bud, circ2(q, (11.0, 51.0), 2.1))
+    centre = circ2(q, (0.0, 44.0), 2.1)
+    petals = np.maximum(np.minimum(flower, bud), -centre)
+    gold = np.minimum(np.maximum(branch, -np.minimum(flower, bud)), centre)
+    return petals, gold
+
+def _bv_relief(d, d2):
+    """raised 1 mm from the belly, reaching 0.6 mm into the wall, flanks at 45 degrees"""
+    return np.maximum.reduce([d2 + np.maximum(d, 0), d - BV_REL, -d - 0.6])
+
+def _bv_parts(P):
+    shell, d = _bv_shell(P)
+    z = P[..., 2]
+    p2, g2 = _bv_2d(P)
+    belt = np.abs(z - 40.0) < 16.0
+    petals = np.where(belt, _bv_relief(d, p2), 1.0)
+    gold_r = np.where(belt, _bv_relief(d, g2), 1.0)
+    gold_r = np.maximum(gold_r, -petals)
+    feat = np.minimum(petals, gold_r)
+    bands = np.maximum(shell, np.minimum(z - BV_FOOT, BV_LIP - z))       # < 0 in the foot and lip bands
+    red = np.maximum.reduce([shell, -feat, np.maximum(BV_FOOT - z, z - BV_LIP)])
+    gold = np.minimum(bands, gold_r)
+    return red, gold, petals
+
+def blossom_vase(step=0.66):
+    if step > 0.8: step = 0.75          # build.py asks for a coarser preview; keep the blossoms crisp on the cover
+    lo, hi = (-33, -33, 0), (33, 33, 104)
+    parts = []
+    for i, (nm, c) in enumerate((("vase", "#C8302C"), ("gold", "#D4A23A"), ("blossoms", "#FFD84D"))):
+        if i == 2: v, f = mesh(lambda P: _bv_parts(P)[2], (-33, -33, 22), (33, 33, 58), step)
+        else: v, f = mesh(lambda P, i=i: _bv_parts(P)[i], lo, hi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, colour_3mf=parts, meta=dict(view=(14, -62), line="decor",
+        print_hint="Print upright, no supports, no brim: every slope is 34 degrees from vertical or less and the blossoms stand 1 mm proud with 45-degree flanks. 0.2 mm layers, 3 walls, 15% infill; the 5 mm floor keeps it from tipping. With an AMS load the 3MF (vase red, foot, lip and branch gold, blossoms yellow; use pink for peach blossom), or print in red only. The neck takes a sprig up to 21 mm thick. Not watertight as printed: use dried, silk or paper blossoms, or put fresh ones in a glass tube liner."))
+
+CATALOG2["tet-blossom-bud-vase"] = (blossom_vase, dict(title="Lucky Blossom Bud Vase (Tet)", title_vi="Bình Hoa Mai Ngày Tết", price=1.49,
+    blurb="A 10 cm red-and-gold bud vase for one sprig of apricot or peach blossom at Lunar New Year 2027, with a gold branch and six raised yellow blossoms round the belly. Prints upright, no supports; optional 3-colour 3MF.",
+    tags=["vase", "bud-vase", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "blossom", "decor", "gift"]))

@@ -128,6 +128,26 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Treasure Box: tap the heart box, the lid pops up with a friend's sticker, tap that friend (one wrong friend giggles in round 1)
+  async treasure(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await hold(24); await s.tap("#startBtn"); await hold(30);
+    for (let r = 0; r < 3; r++) {
+      await until(() => running && !busy && phase === "box" && pals.length && pals.every(p => !p.done)); await hold(r === 0 ? 18 : 10);
+      const n = await s.page.evaluate(() => pals.length);
+      for (let k = 0; k < n; k++) {
+        await until(() => running && !busy && phase === "box"); await hold(k === 0 ? 6 : 3);
+        await s.tap(".chest"); s.mark("open"); await until(() => phase === "pal" && !busy); await hold(r === 0 ? 22 : 14);
+        const ix = await s.page.evaluate(() => ({ ok: pals.findIndex(p => p.toy === target), no: pals.findIndex(p => p.toy !== target) }));
+        if (r === 0 && k === 0) { await s.tap(`.pal >> nth=${ix.no}`); s.mark("oops"); await hold(30); }
+        await s.tap(`.pal >> nth=${ix.ok}`); s.mark("give"); await hold(r === 0 ? 40 : 30);
+      }
+      s.mark("party"); await hold(r === 2 ? 40 : 30);
+    }
+    await until(() => !document.getElementById("over").hidden, 200); await hold(50);
+  },
   // Toy Valentine Post: tap each heart card; it flies into that toy friend's mailbox, the door opens and the friend dances
   async post(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

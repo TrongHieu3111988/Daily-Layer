@@ -1,0 +1,47 @@
+{
+ "id": "treasure",
+ "title": "Toy Treasure Box",
+ "hook": "Who gets the\ntreasure?",
+ "captions": {
+  "open": [
+   "Pop! Who is it for?",
+   "Open the heart box!",
+   "Peek inside!",
+   "A new treasure!",
+   "Look at the picture!",
+   "Who's next?",
+   "Pop goes the lid!",
+   "Another one!",
+   "Find this friend!",
+   "Open it up!",
+   "Peekaboo!",
+   "The last one!"
+  ],
+  "oops": [
+   "Hee hee, not me!"
+  ],
+  "give": [
+   "A golden heart for you!",
+   "Happy dance!",
+   "Treasure delivered!",
+   "Hugs and hearts!",
+   "Yay, it's mine!",
+   "So shiny!",
+   "Wiggle wiggle!",
+   "Found the friend!",
+   "Hearts everywhere!",
+   "Lovely!",
+   "Woo hoo!",
+   "Everyone smiles!"
+  ],
+  "party": [
+   "Treasures for all!",
+   "More friends, more hearts!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Who gets the treasure? Valentine's matching game for kids #Shorts",
+ "yt_desc": "Tap the heart box! The lid pops up and a little picture shows which toy friend the treasure is for. Find that friend, tap them, and a golden heart flies over while they do a happy dance. A gentle Valentine's Day picture-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Toddler #3DPrinting #FreeGames",
+ "icons": "/home/user/Daily-Layer/public/products",
+ "toys": "/home/user/Daily-Layer/public/toys.json"
+}
