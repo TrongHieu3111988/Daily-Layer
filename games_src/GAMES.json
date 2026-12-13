@@ -155,6 +155,11 @@
    "id": "treasure",
    "artifact": "https://claude.ai/artifact/BNmVhkYv1P5UTFrtLY2tzi",
    "library": "2d"
+  },
+  {
+   "id": "market",
+   "artifact": "https://claude.ai/artifact/6Em5c3Vb6ZDkLpE6YbchGh",
+   "library": "2d"
   }
  ]
 }

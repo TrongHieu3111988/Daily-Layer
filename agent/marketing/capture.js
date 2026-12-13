@@ -128,6 +128,25 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Tet Market: the basket shows a Tet treat; tap the toy friend's stall that sells it (one wrong stall giggles in round 1)
+  async market(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await hold(24); await s.tap("#startBtn"); await hold(30);
+    for (let r = 0; r < 3; r++) {
+      await until(() => running && !busy && stalls.length && stalls.every(o => !o.done)); await hold(r === 0 ? 24 : 14);
+      const n = await s.page.evaluate(() => stalls.length);
+      for (let k = 0; k < n; k++) {
+        await until(() => running && !busy && target); s.mark("want"); await hold(r === 0 ? 26 : 16);
+        const ix = await s.page.evaluate(() => ({ ok: stalls.findIndex(o => o.item === target), no: stalls.findIndex(o => o.item !== target && !o.done) }));
+        if (r === 0 && k === 0 && ix.no >= 0) { await s.tap(`.stall >> nth=${ix.no}`); s.mark("oops"); await hold(34); }
+        await s.tap(`.stall >> nth=${ix.ok}`); s.mark("buy"); await hold(r === 0 ? 50 : 40);
+      }
+      s.mark("party"); await hold(r === 2 ? 40 : 30);
+    }
+    await until(() => !document.getElementById("over").hidden, 200); await hold(50);
+  },
   // Toy Treasure Box: tap the heart box, the lid pops up with a friend's sticker, tap that friend (one wrong friend giggles in round 1)
   async treasure(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

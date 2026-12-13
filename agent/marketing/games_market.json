@@ -1,0 +1,47 @@
+{
+ "id": "market",
+ "title": "Toy Tet Market",
+ "hook": "Who sells\nthis treat?",
+ "captions": {
+  "want": [
+   "What's in the basket?",
+   "Who sells this one?",
+   "Next on the list!",
+   "Look at the picture!",
+   "Find the stall!",
+   "One more treat!",
+   "What do we need?",
+   "Shopping time!",
+   "Who has it?",
+   "Look closely!",
+   "Almost done!",
+   "The last treat!"
+  ],
+  "oops": [
+   "Hee hee, not here!"
+  ],
+  "buy": [
+   "Clink! Into the basket!",
+   "Thank you, friend!",
+   "Happy dance!",
+   "Coins go clink!",
+   "Got it!",
+   "Hop in, treat!",
+   "Yay, sold!",
+   "Basket's filling up!",
+   "Woo hoo!",
+   "Shopping star!",
+   "Lucky treat!",
+   "The basket is full!"
+  ],
+  "party": [
+   "Market done!",
+   "More friends, more stalls!",
+   "Happy Lunar New Year!"
+  ]
+ },
+ "yt_title": "Who sells this treat? Lunar New Year market game for kids #Shorts",
+ "yt_desc": "Off to the Lunar New Year market! Every toy friend runs a little stall with one treat: a red lantern, a lucky red envelope, an apricot blossom, a rice cake, a watermelon or a kumquat. The basket shows what to buy, so find the stall that sells it, tap it, and the coins clink as the treat hops into the basket. A gentle picture-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #LunarNewYear #Tet #Toddler #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json"
+}

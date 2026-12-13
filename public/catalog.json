@@ -3,6 +3,173 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "valentine-heart-pals",
+   "title": "Valentine Heart Pals Charms (4 pack)",
+   "title_vi": "B\u1ed9 4 M\u00f3c Kh\u00f3a Tr\u00e1i Tim Th\u00fa C\u01b0ng Valentine",
+   "price": 0.0,
+   "blurb": "Four flat heart-shaped animal charms for Valentine's Day class exchanges: a bear, a kitty, a bunny and a frog, each with a key-ring hole for a card, backpack or gift bag. No supports; copy the set to print 20+ on one plate. Free for Valentine's 2027.",
+   "tags": [
+    "valentine",
+    "valentines-day",
+    "class-exchange",
+    "classroom",
+    "charm",
+    "keychain",
+    "heart",
+    "kids",
+    "bear",
+    "cat",
+    "bunny",
+    "frog",
+    "free"
+   ],
+   "line": "decor",
+   "print_hint": "Print flat as shown, no supports, no brim. 0.2 mm layers, 3 walls, 20% infill. Four 4 mm heart charms (about 36 x 40 mm each) with raised colour details: swap filament at layer 18 (3.4 mm), use AMS with the 3MF, or print in one colour. Copy the set on the plate to print 20-24 for a class. The 5 mm hole takes a split ring, a clip or a ribbon for a valentine card, backpack or gift bag. A charm and card tag, not a toy for children under 3.",
+   "parts": [
+    {
+     "name": "bear",
+     "triangles": 154312,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.21,
+     "size_mm": [
+      34.1,
+      35.7,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "kitty",
+     "triangles": 161852,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.32,
+     "size_mm": [
+      34.1,
+      38.1,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "bunny",
+     "triangles": 182884,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.66,
+     "size_mm": [
+      34.1,
+      44.4,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "frog",
+     "triangles": 145944,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.09,
+     "size_mm": [
+      34.1,
+      35.7,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "white",
+     "triangles": 30624,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 6,
+     "volume_cm3": 0.14,
+     "size_mm": [
+      66.2,
+      52.8,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "rose",
+     "triangles": 42268,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 12,
+     "volume_cm3": 0.21,
+     "size_mm": [
+      65.3,
+      67.7,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "dark",
+     "triangles": 39228,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 20,
+     "volume_cm3": 0.15,
+     "size_mm": [
+      61.5,
+      56.4,
+      1.2
+     ],
+     "min_z": 3.4
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/valentine-heart-pals/web_bear.bin",
+     "color": "#D9443F",
+     "name": "bear"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_kitty.bin",
+     "color": "#F4A6B8",
+     "name": "kitty"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_bunny.bin",
+     "color": "#FBFBF8",
+     "name": "bunny"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_frog.bin",
+     "color": "#8FD3A6",
+     "name": "frog"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_white.bin",
+     "color": "#FFFFFF",
+     "name": "white"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_rose.bin",
+     "color": "#E8576E",
+     "name": "rose"
+    },
+    {
+     "file": "products/valentine-heart-pals/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    }
+   ],
+   "download": "products/valentine-heart-pals/valentine-heart-pals_files.zip",
+   "cover": "products/valentine-heart-pals/cover.jpg",
+   "build_seconds": 34.8,
+   "download_bytes": 10722297,
+   "dropped": "2026-12-13"
+  },
+  {
    "slug": "tet-blossom-bud-vase",
    "title": "Lucky Blossom Bud Vase (Tet)",
    "title_vi": "B\u00ecnh Hoa Mai Ng\u00e0y T\u1ebft",
@@ -4142,6 +4309,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-12 08:54",
- "featured": "tet-blossom-bud-vase"
+ "updated": "2026-12-13 08:50",
+ "featured": "valentine-heart-pals"
 }

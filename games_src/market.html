@@ -1,0 +1,233 @@
+<title>Toy Tet Market</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Tet Market: every toy friend runs a little stall with one Tet treat; the basket shows what to buy; tap the stall that sells it. */
+.stage{position:relative;background:linear-gradient(#FFE3C2,#FFF4E2 60%,#E9C79A 60.1%,#D9AE7A);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3B2418,#4A2F20 60%,#4A3426 60.1%,#3D2A1E)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3B2418,#4A2F20 60%,#4A3426 60.1%,#3D2A1E)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.garland{position:absolute;left:0;right:0;top:0;height:26px;pointer-events:none}
+.garland svg{width:100%;height:100%;display:block}
+.stall{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.stall:active{transform:scale(.96)}
+.stall .awn{position:absolute;left:-4%;right:-4%;top:0;height:24%;border:3px solid #1B2547;border-radius:10px 10px 4px 4px;pointer-events:none}
+.stall .awn::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-12px;height:14px;background:radial-gradient(circle at 50% 0,var(--c) 0 6px,transparent 6.5px) 0 0/18px 14px repeat-x;pointer-events:none}
+.stall .pole{position:absolute;top:20%;bottom:20%;width:6%;background:#B97A45;border:2.5px solid #1B2547;border-radius:4px;pointer-events:none}
+.stall .pal{position:absolute;left:14%;right:14%;top:23%;height:47%;pointer-events:none}
+.stall .pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.stall .counter{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(#D9A066,#B97A45);border:3px solid #1B2547;border-radius:8px;box-shadow:0 5px 0 rgba(27,37,71,.18);pointer-events:none}
+.stall .item{position:absolute;left:50%;bottom:9%;width:44%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none}
+.stall .item svg,.fly svg,.inbask svg{width:100%;height:100%;display:block}
+.want svg{width:72%;height:72%;margin:14%;display:block}
+.stall.sold .item{visibility:hidden}
+.stall.dance .pal{animation:dance 1.1s ease-in-out}
+.stall.nope .pal{animation:nope .55s ease-in-out}
+.stall.glow{animation:glowb 1s ease-in-out infinite}
+.stall.hint{animation:wig .8s ease-in-out infinite}
+.basket{position:absolute;pointer-events:none}
+.basket svg{width:100%;height:100%;display:block;overflow:visible}
+.want{position:absolute;pointer-events:none;background:#FFFFFF;border:5px solid #1B2547;border-radius:50%;box-shadow:0 4px 0 rgba(27,37,71,.25);padding:0;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.want.show{transform:scale(1)}
+.want::after{content:"";position:absolute;left:50%;bottom:-16px;margin-left:-10px;border:10px solid transparent;border-top:12px solid #1B2547}
+.inbask{position:absolute;pointer-events:none}
+.fly{position:fixed;z-index:45;pointer-events:none;left:0;top:0}
+.coin{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;z-index:44}
+.coin svg{width:100%;height:100%;display:block}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-14%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.06,.94)}45%{transform:translateY(-14%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.06,.94)}80%{transform:translateY(-7%) rotate(-4deg)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 0 0 #FFC93C)}50%{filter:drop-shadow(0 0 12px #FFC93C) drop-shadow(0 0 5px #FFC93C)}}
+@media (prefers-reduced-motion:reduce){.want{transition:none}.stall.hint,.stall.glow,.stall.dance .pal,.stall.nope .pal{animation:none}.stall.hint,.stall.glow{outline:4px solid #FFC93C;border-radius:14px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Tet Market</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFC93C" stroke="#1B2547" stroke-width="2.2"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="#1B2547" stroke-width="1.8"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Off to the Tet market!</h2>
+    <p data-t="introP">Your toy friends each run a little stall. The basket shows what to buy. Tap the stall that sells it!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's shop!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">The basket is full!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Tet Market", back: "Back", sound: "Sound on or off", introH: "Off to the Tet market!", introP: "Your toy friends each run a little stall. The basket shows what to buy. Tap the stall that sells it!", start: "Let's shop!", again: "Play again", home: "More games",
+  buy: it => "Let's buy " + it + "! Who sells it?", yay: (n, it) => "Thank you, " + n + "! " + it[0].toUpperCase() + it.slice(1) + " in the basket!", nope: n => n + " says: hee hee, not here! Look at the basket.", party: "Our Tet basket is ready!", stall: (n, it) => n + " sells " + it,
+  items: { lantern: "a red lantern", envelope: "a lucky red envelope", blossom: "an apricot blossom", cake: "a square rice cake", melon: "a watermelon", kumquat: "a kumquat" },
+  overH: "The basket is full!", overP: n => "You bought " + n + " Tet treats at the toy market. Happy New Year!" };
+K.words.vi = { title: "Chợ Tết Đồ Chơi", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Đi chợ Tết thôi!", introP: "Mỗi bạn đồ chơi có một gian hàng nhỏ. Cái giỏ cho biết cần mua gì. Chạm vào gian hàng bán món đó nhé!", start: "Đi chợ nào!", again: "Chơi lại", home: "Trò khác",
+  buy: it => "Mua " + it + " nào! Bạn nào bán nhỉ?", yay: (n, it) => "Cảm ơn " + n + "! " + it[0].toUpperCase() + it.slice(1) + " vào giỏ rồi!", nope: n => n + " nói: hi hi, tớ không bán món đó! Nhìn cái giỏ nhé.", party: "Giỏ đồ Tết đầy rồi!", stall: (n, it) => n + " bán " + it,
+  items: { lantern: "đèn lồng đỏ", envelope: "bao lì xì", blossom: "cành hoa mai", cake: "bánh chưng", melon: "dưa hấu", kumquat: "quả quất" },
+  overH: "Giỏ đầy rồi!", overP: n => "Bé đã mua " + n + " món đồ Tết ở chợ đồ chơi. Chúc mừng năm mới!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547";
+// original drawings of Tet treats, 100 x 100
+const ITEMS = {
+  lantern: `<path d="M50 4 V14" stroke="${INK}" stroke-width="4"/><rect x="34" y="12" width="32" height="10" rx="3" fill="#FFC93C" stroke="${INK}" stroke-width="4"/><ellipse cx="50" cy="48" rx="34" ry="27" fill="#E8403A" stroke="${INK}" stroke-width="5"/><path d="M38 23 Q28 48 38 73 M62 23 Q72 48 62 73 M50 21 V75" stroke="#B82E2A" stroke-width="3.5" fill="none"/><rect x="34" y="72" width="32" height="10" rx="3" fill="#FFC93C" stroke="${INK}" stroke-width="4"/><path d="M44 82 V96 M50 82 V98 M56 82 V96" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/><path d="M26 40 Q28 32 34 30" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  envelope: `<rect x="20" y="8" width="60" height="84" rx="7" fill="#E8403A" stroke="${INK}" stroke-width="5"/><path d="M20 30 Q50 50 80 30" fill="none" stroke="#B82E2A" stroke-width="4"/><circle cx="50" cy="44" r="12" fill="#FFC93C" stroke="${INK}" stroke-width="4"/><rect x="45" y="39" width="10" height="10" fill="none" stroke="#B8861A" stroke-width="2.5"/><path d="M33 70 h34 M38 80 h24" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/>`,
+  blossom: `<path d="M50 98 Q46 70 40 52 M44 66 Q58 56 70 46" stroke="#7A4A2A" stroke-width="5" fill="none" stroke-linecap="round"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="20" rx="12" ry="16" transform="rotate(${a} 50 38)" fill="#FFD43B" stroke="${INK}" stroke-width="4"/>`).join("")}<circle cx="50" cy="38" r="8" fill="#F08A24" stroke="${INK}" stroke-width="3.5"/><circle cx="74" cy="44" r="7" fill="#FFD43B" stroke="${INK}" stroke-width="3"/>`,
+  cake: `<rect x="12" y="18" width="76" height="70" rx="8" fill="#4CAF50" stroke="${INK}" stroke-width="5"/><rect x="20" y="26" width="60" height="54" rx="4" fill="#7CCB6A"/><path d="M38 18 V88 M62 18 V88 M12 42 H88 M12 64 H88" stroke="#E9D9A8" stroke-width="5"/><path d="M38 18 V88 M62 18 V88 M12 42 H88 M12 64 H88" stroke="${INK}" stroke-width="1.5" opacity=".35"/><path d="M50 18 Q44 8 50 4 Q56 8 50 18" fill="#E9D9A8" stroke="${INK}" stroke-width="3"/>`,
+  melon: `<path d="M6 40 A44 44 0 0 0 94 40 Z" fill="#3FA34D" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M14 40 A36 36 0 0 0 86 40 Z" fill="#FF5A5F"/><path d="M14 40 H86" stroke="${INK}" stroke-width="4"/>${[[34, 52], [50, 58], [66, 52], [42, 66], [58, 66]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="4" fill="${INK}"/>`).join("")}`,
+  kumquat: `<path d="M50 30 Q38 10 22 14 Q34 28 50 30 Z" fill="#3FA34D" stroke="${INK}" stroke-width="3.5"/><path d="M52 30 Q66 12 80 18 Q68 30 52 30 Z" fill="#3FA34D" stroke="${INK}" stroke-width="3.5"/><circle cx="50" cy="60" r="32" fill="#FF9F1C" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="30" r="4" fill="#7A4A2A"/><path d="M30 50 Q32 40 42 36" stroke="rgba(255,255,255,.6)" stroke-width="5" fill="none" stroke-linecap="round"/>`
+};
+const itemSVG = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${ITEMS[k]}</svg>`;
+const COIN = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#FFC93C" stroke="${INK}" stroke-width="3"/><rect x="11" y="11" width="8" height="8" fill="none" stroke="#B8861A" stroke-width="2.5"/></svg>`;
+function basketSVG() {
+  return `<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="124" rx="84" ry="7" fill="rgba(27,37,71,.18)"/>
+  <path d="M40 46 Q100 -26 160 46" fill="none" stroke="#B97A45" stroke-width="10" stroke-linecap="round"/><path d="M40 46 Q100 -26 160 46" fill="none" stroke="${INK}" stroke-width="3" opacity=".5"/>
+  <path d="M16 44 H184 L166 116 a10 10 0 0 1 -10 8 H44 a10 10 0 0 1 -10 -8 Z" fill="#E0A458" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M26 66 H174 M31 88 H169 M36 108 H164" stroke="#B97A45" stroke-width="4"/>${[50, 75, 100, 125, 150].map(x => `<path d="M${x} 46 L${x + (x - 100) * -0.12} 120" stroke="#B97A45" stroke-width="4"/>`).join("")}
+  <rect x="10" y="38" width="180" height="14" rx="7" fill="#E8403A" stroke="${INK}" stroke-width="4"/></svg>`;
+}
+let toys = [], round = 0, stalls = [], queue = [], target = null, bought = 0, misses = 0, running = false, busy = false, timers = [], idle = null, inBasket = 0;
+let basket = null, want = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const itemName = k => K.t("items")[k];
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function clink() { K.sfx.tick(); setTimeout(() => K.sfx.note(1568), 60); }
+function coins(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "coin"; c.innerHTML = COIN; document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 160, vy = -160 - Math.random() * 120, t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.1) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t}px,${y + vy * t + 380 * t * t}px) rotate(${t * 400}deg)`; c.style.opacity = t > .8 ? (1.1 - t) / .3 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function layout() {
+  const rm = document.getElementById("room"), W = rm.clientWidth, H = rm.clientHeight, n = stalls.length;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2, topH = H * 0.64;
+  const w = Math.max(70, Math.min((W - 24) / cols - 14, ((topH - 30) / rows - 14) / 1.2, 170)), h = w * 1.2;
+  stalls.forEach((s, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const y0 = 30 + Math.max(0, (topH - 30 - rows * (h + 14)) * 0.5), cx = (k + 0.5) * W / inRow;
+    Object.assign(s.el.style, { width: w + "px", height: h + "px", left: (cx - w / 2) + "px", top: (y0 + r * (h + 14)) + "px" });
+  });
+  const bw = Math.min(W * 0.5, (H - topH) * 1.2, 240), bh = bw * 0.65, bx = (W - bw) / 2, by = H - bh - Math.max(16, (H - topH - bh) * 0.2);
+  Object.assign(basket.style, { width: bw + "px", height: bh + "px", left: bx + "px", top: by + "px" });
+  const ws = Math.min(bw * 0.5, (by - topH) + bh * 0.4, 116); Object.assign(want.style, { width: ws + "px", height: ws + "px", left: (bx + bw + 4 + ws > W ? W - ws - 6 : bx + bw - ws * 0.35) + "px", top: (by - ws * 0.75) + "px" });
+  [...basket.querySelectorAll(".inbask")].forEach((e, i) => placeInBasket(e, i));
+}
+function placeInBasket(e, i) {
+  const bw = basket.clientWidth, s = bw * 0.26, slots = [[0.30, 0.02], [0.52, 0.0], [0.42, -0.1], [0.18, -0.06], [0.62, -0.1]];
+  const [fx, fy] = slots[i % slots.length];
+  Object.assign(e.style, { width: s + "px", height: s + "px", left: (bw * fx) + "px", top: (bw * 0.65 * 0.18 + bw * fy) + "px" });
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running || busy) return; const s = stalls.find(o => o.item === target); if (s) s.el.classList.add("hint"); }, 6000);
+}
+function deal() {
+  const n = Math.min(ROUNDS[round], toys.length), set = shuffle(toys).slice(0, n), its = shuffle(Object.keys(ITEMS)).slice(0, n); busy = false;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  const g = document.createElement("div"); g.className = "garland"; g.innerHTML = `<svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 22 100 4 Q150 22 200 4 Q250 22 300 4 Q350 22 400 4" fill="none" stroke="${INK}" stroke-width="2"/>${[25, 75, 125, 175, 225, 275, 325, 375].map((x, i) => `<circle cx="${x}" cy="14" r="5" fill="${i % 2 ? "#FFD43B" : "#E8403A"}" stroke="${INK}" stroke-width="1.5"/>`).join("")}</svg>`; rm.appendChild(g);
+  stalls = set.map((t, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "stall"; b.style.setProperty("--c", t.colour);
+    b.innerHTML = `<span class="pole" style="left:3%"></span><span class="pole" style="right:3%"></span><span class="awn" style="background:repeating-linear-gradient(90deg,${t.colour} 0 16px,#FFFFFF 16px 32px)"></span><span class="pal"><img alt="" draggable="false"></span><span class="counter"></span><span class="item">${itemSVG(its[i])}</span>`;
+    b.querySelector("img").src = t.img.src; rm.appendChild(b);
+    const o = { el: b, toy: t, item: its[i], done: false }; b.setAttribute("aria-label", K.t("stall", K.toyName(t), itemName(its[i]))); b.onclick = () => shop(o); return o;
+  });
+  basket = document.createElement("div"); basket.className = "basket"; basket.innerHTML = basketSVG(); rm.appendChild(basket); inBasket = 0;
+  want = document.createElement("div"); want.className = "want"; rm.appendChild(want);
+  queue = shuffle(its); layout(); next();
+}
+function next() {
+  target = queue.shift(); misses = 0; want.innerHTML = itemSVG(target); want.classList.remove("show"); void want.offsetWidth; want.classList.add("show");
+  K.sfx.pop(); say("buy", itemName(target)); busy = false; nudge();
+}
+async function shop(s) {
+  if (!running || busy || s.done) return;
+  clearTimeout(idle);
+  if (s.item !== target) {
+    misses++; s.el.classList.remove("nope"); void s.el.offsetWidth; s.el.classList.add("nope"); K.sfx.boing(); say("nope", K.toyName(s.toy));
+    if (misses >= 2) { const q = stalls.find(o => o.item === target); if (q) q.el.classList.add("glow"); }
+    nudge(); return;
+  }
+  busy = true; stalls.forEach(o => o.el.classList.remove("glow", "hint"));
+  const it = s.el.querySelector(".item"), a = it.getBoundingClientRect(), bb = basket.getBoundingClientRect();
+  clink(); coins(a.left + a.width / 2, a.top, 6);
+  s.el.classList.add("sold"); s.done = true; want.classList.remove("show");
+  const f = document.createElement("div"); f.className = "fly"; f.style.width = a.width + "px"; f.style.height = a.height + "px"; f.innerHTML = itemSVG(s.item); document.body.appendChild(f);
+  const x1 = bb.left + bb.width / 2 - a.width / 2, y1 = bb.top + bb.height * 0.1 - a.height / 2;
+  await new Promise(res => {
+    if (K.CALM || !f.animate) { res(); return; }
+    const mx = (a.left + x1) / 2, my = Math.min(a.top, y1) - 70;
+    f.animate([{ transform: `translate(${a.left}px,${a.top}px)` }, { transform: `translate(${mx}px,${my}px) scale(1.25) rotate(-12deg)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.7)` }], { duration: 750, easing: "ease-in-out", fill: "forwards" }).onfinish = res;
+  });
+  f.remove();
+  const e = document.createElement("div"); e.className = "inbask"; e.innerHTML = itemSVG(s.item); basket.insertBefore(e, basket.firstChild); placeInBasket(e, inBasket++);
+  bought++; document.getElementById("count").textContent = bought; K.sfx.thud();
+  s.el.classList.remove("dance"); void s.el.offsetWidth; s.el.classList.add("dance"); K.sfx.chime(); say("yay", K.toyName(s.toy), itemName(s.item));
+  if (!K.CALM) K.confetti(bb.left + bb.width / 2, bb.top, 14);
+  await wait(1400); s.el.classList.remove("dance"); if (!running) return;
+  if (!queue.length) {
+    say("party"); K.sfx.tada(); stalls.forEach(o => o.el.classList.add("dance")); coins(innerWidth / 2, bb.top, 14); await wait(1700); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else next();
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: a full basket earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", bought);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; bought = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (stalls.length) layout(); });
+K.initBar(); K.onLang = () => { if (running && !busy && target) say("buy", itemName(target)); stalls.forEach(s => s.el.setAttribute("aria-label", K.t("stall", K.toyName(s.toy), itemName(s.item)))); if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", bought); } }; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#E9C79A"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const draw = (svg, X, Y, w, h) => { const im = new Image(); im.onload = () => x.drawImage(im, X, Y, w, h); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); };
+  const ts = (list || []).filter(t => t.img).slice(0, 2);
+  if (ts[0]) x.drawImage(ts[0].img, 10, 96, 110, 120);
+  if (ts[1]) x.drawImage(ts[1].img, 280, 96, 110, 120);
+  draw(basketSVG(), 120, 130, 160, 104);
+  draw(itemSVG("lantern"), 130, 40, 70, 70); draw(itemSVG("blossom"), 200, 34, 70, 70);
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

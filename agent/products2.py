@@ -1460,3 +1460,115 @@ def blossom_vase(step=0.66):
 CATALOG2["tet-blossom-bud-vase"] = (blossom_vase, dict(title="Lucky Blossom Bud Vase (Tet)", title_vi="Bình Hoa Mai Ngày Tết", price=1.49,
     blurb="A 10 cm red-and-gold bud vase for one sprig of apricot or peach blossom at Lunar New Year 2027, with a gold branch and six raised yellow blossoms round the belly. Prints upright, no supports; optional 3-colour 3MF.",
     tags=["vase", "bud-vase", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "blossom", "decor", "gift"]))
+
+# ---------- Valentine Heart Pals Charms (Valentine 2027 class exchange, decor, 2026-12-13) ----------
+# Four flat 4 mm heart-shaped animal faces (bear, kitty, bunny, frog), about 36 x 40 mm each, with a reinforced
+# 5 mm ring hole at the top. Raised 1.2 mm colour details (white, rose, dark) sit 0.6 mm into the plaque like the
+# goat keychain, so the faces come out with one or two filament swaps. Prints 20+ to a P1S plate for class valentines.
+HP_T, HP_D0, HP_D1, HP_A = 4.0, 3.4, 4.6, 10.0
+HP_POS = {"bear": (-21.0, 23.0), "kitty": (21.0, 23.0), "bunny": (-21.0, -23.0), "frog": (21.0, -23.0)}
+HP_COL = {"bear": "#D9443F", "kitty": "#F4A6B8", "bunny": "#FBFBF8", "frog": "#8FD3A6"}
+
+def _hp_loc(p, kind):
+    c = HP_POS[kind]; q = p.copy(); q[..., 0] = p[..., 0] - c[0]; q[..., 1] = p[..., 1] - c[1]; return q
+
+def _hp_heart(q):
+    return _hb_heart(q, a=HP_A, cy=-2.5)
+
+def _hp_ears(q, kind, inner=False):
+    k = 1.0 if not inner else 0.0
+    if kind == "bear":
+        r = 4.6 if not inner else 2.4
+        return np.minimum(circ2(q, (11.0, 13.6), r), circ2(q, (-11.0, 13.6), r))
+    if kind == "kitty":
+        d = np.full(q.shape[:-1], np.inf)
+        for s in (1, -1):
+            pts = np.array([(s * 4.5, 11.0), (s * 13.5, 9.5), (s * 12.0, 21.5)]) if not inner else \
+                  np.array([(s * 7.6, 12.6), (s * 11.6, 11.9), (s * 11.0, 17.8)])
+            if s < 0: pts = pts[::-1]
+            d = np.minimum(d, poly2(q, pts) - (1.2 if not inner else 0.4))
+        return d
+    if kind == "bunny":
+        a, b = (3.4, 9.0) if not inner else (1.6, 6.2)
+        return np.minimum(ell2(q, (8.6, 20.5), a, b, ang=0.38), ell2(q, (-8.6, 20.5), a, b, ang=-0.38))
+    if kind == "frog":
+        r = 5.0 if not inner else 3.2
+        return np.minimum(circ2(q, (7.6, 12.4), r), circ2(q, (-7.6, 12.4), r))
+
+def _hp_outline(q, kind):
+    d = _smin(_hp_heart(q), _hp_ears(q, kind), 1.8)
+    d = _smin(d, circ2(q, (0, 15.6), 4.7), 1.6)          # key-ring loop
+    return np.maximum(d, -circ2(q, (0, 16.2), 2.5))
+
+def _hp_dark(q, kind):
+    smile = np.maximum(np.abs(np.linalg.norm(q[..., :2] - np.array([0.0, -2.4]), axis=-1) - 2.6) - 0.55, q[..., 1] + 3.4)
+    if kind == "frog":
+        eyes = np.minimum(circ2(q, (7.6, 12.4), 1.7), circ2(q, (-7.6, 12.4), 1.7))
+        smile = np.maximum(np.abs(np.linalg.norm(q[..., :2] - np.array([0.0, 2.0]), axis=-1) - 6.0) - 0.6, q[..., 1] + 1.2)
+        return np.minimum(eyes, smile)
+    eyes = np.minimum(ell2(q, (4.6, 3.0), 1.5, 1.9), ell2(q, (-4.6, 3.0), 1.5, 1.9))
+    eyes = np.maximum(eyes, -np.minimum(circ2(q, (5.1, 3.7), 0.55), circ2(q, (-4.1, 3.7), 0.55)))   # catch-lights
+    nose = ell2(q, (0, -0.4), 1.4, 1.0)
+    d = np.minimum.reduce([eyes, nose, smile])
+    if kind == "kitty":
+        for s in (1, -1):
+            for dy in (-0.2, -1.8):
+                d = np.minimum(d, cap2(q, (s * 9.2, dy), (s * 13.0, dy + (0.5 if dy > -1 else -0.5)), 0.45))
+    return d
+
+def _hp_rose(q, kind):
+    d = np.minimum(circ2(q, (8.2, -1.6), 1.9), circ2(q, (-8.2, -1.6), 1.9))
+    if kind == "frog": d = np.minimum(circ2(q, (8.6, -0.6), 1.9), circ2(q, (-8.6, -0.6), 1.9))
+    if kind in ("kitty", "bunny"): d = np.minimum(d, _hp_ears(q, kind, inner=True))
+    return d
+
+def _hp_white(q, kind):
+    if kind == "bear":
+        return np.minimum(ell2(q, (0, -1.6), 4.2, 3.0), _hp_ears(q, kind, inner=True))
+    if kind == "frog":
+        return _hp_ears(q, kind, inner=True)
+    if kind == "kitty":
+        return ell2(q, (0, -1.4), 3.6, 2.4)
+    return np.full(q.shape[:-1], np.inf)
+
+def _hp_all(p, fn):
+    return np.minimum.reduce([fn(_hp_loc(p, k), k) for k in HP_POS])
+
+def heart_pals(step=0.34):
+    def plaque(kind):
+        def f(p): q = _hp_loc(p, kind); return extrude(_hp_outline(q, kind), p, 0, HP_T)
+        return f
+    def feat(layer, inset=0.8, gap=0.0):
+        def f(p):
+            out = []
+            for k in HP_POS:
+                q = _hp_loc(p, k)
+                d = np.maximum(layer(q, k), _hp_outline(q, k) + inset)
+                if layer is _hp_white: d = np.maximum(d, -(np.minimum(_hp_dark(q, k), _hp_rose(q, k)) - 0.3))
+                if layer is _hp_rose: d = np.maximum(d, -(_hp_dark(q, k) - 0.3))
+                out.append(d)
+            return extrude(np.minimum.reduce(out), p, HP_D0, HP_D1)
+        return f
+    def plaque_cut(kind):
+        g = plaque(kind)
+        def f(p):   # pocket the plaque where the raised details sit, so parts touch but never overlap
+            q = _hp_loc(p, kind)
+            det = np.minimum.reduce([_hp_dark(q, kind), _hp_rose(q, kind), _hp_white(q, kind)])
+            det = np.maximum(det, _hp_outline(q, kind) + 0.8)
+            return np.maximum(g(p), -extrude(det, p, HP_D0, HP_D1 + 1))
+        return f
+    parts = []
+    for k in HP_POS:
+        c = HP_POS[k]
+        v, f = mesh(plaque_cut(k), (c[0] - 20, c[1] - 20, 0), (c[0] + 20, c[1] + 33, HP_T + 0.4), step)
+        parts.append((k, v, f, HP_COL[k]))
+    lo, hi = (-42, -44, 0), (42, 57, HP_D1 + 0.4)
+    for nm, layer, col in (("white", _hp_white, "#FFFFFF"), ("rose", _hp_rose, "#E8576E"), ("dark", _hp_dark, "#2B2E3A")):
+        v, f = mesh(feat(layer), lo, hi, step)
+        parts.append((nm, v, f, col))
+    return dict(parts=parts, print_parts=parts, meta=dict(view=(64, -12), line="decor",
+        print_hint="Print flat as shown, no supports, no brim. 0.2 mm layers, 3 walls, 20% infill. Four 4 mm heart charms (about 36 x 40 mm each) with raised colour details: swap filament at layer 18 (3.4 mm), use AMS with the 3MF, or print in one colour. Copy the set on the plate to print 20-24 for a class. The 5 mm hole takes a split ring, a clip or a ribbon for a valentine card, backpack or gift bag. A charm and card tag, not a toy for children under 3."))
+
+CATALOG2["valentine-heart-pals"] = (heart_pals, dict(title="Valentine Heart Pals Charms (4 pack)", title_vi="Bộ 4 Móc Khóa Trái Tim Thú Cưng Valentine", price=0.0,
+    blurb="Four flat heart-shaped animal charms for Valentine's Day class exchanges: a bear, a kitty, a bunny and a frog, each with a key-ring hole for a card, backpack or gift bag. No supports; copy the set to print 20+ on one plate. Free for Valentine's 2027.",
+    tags=["valentine", "valentines-day", "class-exchange", "classroom", "charm", "keychain", "heart", "kids", "bear", "cat", "bunny", "frog", "free"]))
