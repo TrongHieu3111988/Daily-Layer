@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
               green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,36 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  puppy(s, k) {
+    // chibi Valentine puppy (our own design): round cream body, long floppy brown ears, a brown patch round one eye,
+    // white muzzle with a black button nose, a tiny pink tongue, brown paws hugging a big red heart, and a wagging tail
+    k.blob([0, -0.34, 0], 0.37, "cream");                                                        // body
+    k.blob([0, 0.08, 0.03], 0.32, "cream");                                                      // head
+    // floppy ears: start at the top of the head, hang down along the cheeks, thick enough to print
+    k.mirror(sx => { k.line([0.2 * sx, 0.3, 0.0], [0.33 * sx, 0.18, 0.04], 0.085, 0.08, "brown", 10); k.line([0.33 * sx, 0.18, 0.04], [0.34 * sx, -0.02, 0.08], 0.08, 0.075, "brown", 10); });
+    // brown patch round the left eye (the puppy's right), painted on
+    { const pts = []; for (let a = 0; a < 18; a++) { const t = a / 18 * Math.PI * 2; pts.push([-0.125 + 0.07 * Math.cos(t), 0.155 + 0.075 * Math.sin(t)]); } pts.push([-0.125, 0.155]);
+      k.stroke("paint", pts, 0.05, 1, { color: "brown" }); }
+    k.mirror(sx => { const h = k.hit(0.12 * sx, 0.15); if (h) { k.blob([h.p[0], h.p[1], h.p[2] + 0.005], 0.042, "ink"); k.blob([h.p[0] + 0.012 * sx, h.p[1] + 0.016, h.p[2] + 0.037], 0.014, "white"); } });
+    k.line([0, 0.0, 0.27], [0, -0.02, 0.34], 0.1, 0.085, "white", 8);                           // muzzle
+    const muz = []; for (let x = -0.09; x <= 0.0901; x += 0.02) for (let y = -0.08; y <= 0.05; y += 0.02) if ((x / 0.095) ** 2 + ((y + 0.015) / 0.07) ** 2 < 1) muz.push([x, y]);
+    k.stroke("paint", muz, 0.035, 1, { color: "white" });
+    k.blob([0, 0.035, 0.41], 0.032, "ink");                                                      // button nose
+    k.mirror(sx => k.paint([0.2 * sx, 0.02, 0.26], 0.045, "pink"));                              // rosy cheeks
+    k.smile([[-0.06, -0.035], [-0.03, -0.065], [0, -0.045], [0.03, -0.065], [0.06, -0.035]], 0.022, 0.7);
+    { const h = k.hit(0.0, -0.075); if (h) k.blob([h.p[0], h.p[1] - 0.005, h.p[2] - 0.01], 0.03, "pink"); }   // little tongue
+    // brown arms round the sides, paws holding the heart's edges
+    k.mirror(sx => { k.line([0.27 * sx, -0.18, 0.04], [0.25 * sx, -0.3, 0.26], 0.085, 0.075, "cream", 10); k.blob([0.23 * sx, -0.32, 0.31], 0.068, "brown"); });
+    // the heart, one piece with the body
+    const hz = 0.37, hy = -0.3;
+    k.mirror(sx => k.blob([0.085 * sx, hy + 0.05, hz], 0.1, "red"));
+    k.mirror(sx => { for (let t = 0; t <= 1.0001; t += 0.1) k.blob([0.1 * sx * (1 - t), hy + 0.03 - 0.2 * t, hz - 0.01 * t], 0.085 - 0.055 * t, "red"); });
+    k.blob([0, hy - 0.02, hz - 0.02], 0.1, "red");
+    k.mirror(sx => k.paint([0.1 * sx, hy + 0.1, hz + 0.09], 0.022, "pink"));                    // shine on a lobe
+    // feet with brown toes
+    k.mirror(sx => { k.line([0.16 * sx, -0.62, 0.14], [0.18 * sx, -0.64, 0.3], 0.09, 0.08, "cream", 6); k.paint([0.18 * sx, -0.63, 0.38], 0.05, "brown"); });
+    k.line([0.0, -0.36, -0.35], [0.12, -0.24, -0.47], 0.07, 0.05, "brown", 10);                // wagging tail
+  },
   panda(s, k) {
     // chibi Valentine panda (our own design): round white body, black ears, eye patches, arms and legs,
     // hugging a big red heart against its tummy, pink cheeks and a little smile

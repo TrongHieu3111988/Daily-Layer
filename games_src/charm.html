@@ -1,0 +1,241 @@
+<title>Toy Valentine Charm Swap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Valentine Charm Swap: every toy friend holds out a little heart charm; the card shows one; tap the friend holding the same charm. */
+.stage{position:relative;background:radial-gradient(circle at 20% 18%,rgba(255,255,255,.55) 0 8px,transparent 9px) 0 0/90px 90px,linear-gradient(#FFE1EA,#FFF2F5 70%,#FFD9E4);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3A1F2B,#4A2836 70%,#3A1F2B)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3A1F2B,#4A2836 70%,#3A1F2B)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.card2{position:absolute;pointer-events:none}
+.card2 svg{width:100%;height:100%;display:block;overflow:visible}
+.slot{position:absolute;pointer-events:none;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.slot.show{transform:scale(1)}
+.slot svg,.pal .ch svg,.fly svg,.hung svg{width:100%;height:100%;display:block}
+.hung{position:absolute;pointer-events:none;transform-origin:50% 0}
+.hung::before{content:"";position:absolute;left:50%;top:-30%;height:32%;border-left:3px solid #E0457B;margin-left:-1.5px}
+.pal{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.pal:active{transform:scale(.96)}
+.pal .shadow{position:absolute;left:12%;right:12%;bottom:0;height:9%;border-radius:50%;background:rgba(27,37,71,.16);pointer-events:none}
+.pal .toy{position:absolute;left:4%;right:4%;top:0;height:78%;pointer-events:none}
+.pal .toy img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.pal .ch{position:absolute;right:-2%;bottom:6%;width:46%;aspect-ratio:1;pointer-events:none;background:#FFFFFF;border:3px solid #1B2547;border-radius:50%;padding:5%;box-shadow:0 3px 0 rgba(27,37,71,.2)}
+.pal .ch::before{content:"";position:absolute;left:-26%;top:-4%;width:34%;border-top:3px solid #E0457B;transform:rotate(-30deg);transform-origin:100% 0}
+.pal.given .ch{visibility:hidden}
+.pal.dance .toy{animation:dance 1.1s ease-in-out}
+.pal.nope .toy{animation:nope .55s ease-in-out}
+.pal.glow{animation:glowb 1s ease-in-out infinite}
+.pal.hint{animation:wig .8s ease-in-out infinite}
+.fly{position:fixed;z-index:45;pointer-events:none;left:0;top:0}
+.spark{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:44}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-14%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.06,.94)}45%{transform:translateY(-14%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.06,.94)}80%{transform:translateY(-7%) rotate(-4deg)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 0 0 #FF6FA0)}50%{filter:drop-shadow(0 0 12px #FF6FA0) drop-shadow(0 0 5px #FF6FA0)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hung{animation:sway 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.slot{transition:none}.hung,.pal.hint,.pal.glow,.pal.dance .toy,.pal.nope .toy{animation:none}.pal.hint,.pal.glow{outline:4px solid #FF6FA0;border-radius:14px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Valentine Charm Swap</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C5 16 2 12.5 2 8.6 C2 5.6 4.4 3.4 7 3.4 C9 3.4 10.9 4.6 12 6.4 C13.1 4.6 15 3.4 17 3.4 C19.6 3.4 22 5.6 22 8.6 C22 12.5 19 16 12 21 Z" fill="#FF6FA0" stroke="#1B2547" stroke-width="2.2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Valentine charm swap!</h2>
+    <p data-t="introP">Your toy friends each hold a little heart charm. The card shows one charm. Tap the friend holding the same one!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's swap!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">The card is full of charms!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Valentine Charm Swap", back: "Back", sound: "Sound on or off", introH: "Valentine charm swap!", introP: "Your toy friends each hold a little heart charm. The card shows one charm. Tap the friend holding the same one!", start: "Let's swap!", again: "Play again", home: "More games",
+  find: c => "Who has " + c + "?", yay: (n, c) => "Thank you, " + n + "! " + c[0].toUpperCase() + c.slice(1) + " is on the card!", nope: n => n + " says: hee hee, mine is different! Look at the card.", party: "Happy Valentine's Day, friends!", pal: (n, c) => n + " holds " + c,
+  charms: { bear: "the bear heart", kitty: "the kitty heart", bunny: "the bunny heart", frog: "the frog heart", puppy: "the puppy heart", chick: "the chick heart" },
+  overH: "The card is full of charms!", overP: n => "You swapped " + n + " heart charms with your toy friends. Happy Valentine's Day!" };
+K.words.vi = { title: "Đổi Bùa Tim Valentine", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Cùng đổi bùa tim nào!", introP: "Mỗi bạn đồ chơi cầm một chiếc bùa hình trái tim. Tấm thiệp cho biết một chiếc bùa. Chạm vào bạn đang cầm chiếc giống hệt nhé!", start: "Đổi bùa nào!", again: "Chơi lại", home: "Trò khác",
+  find: c => "Bạn nào có " + c + "?", yay: (n, c) => "Cảm ơn " + n + "! " + c[0].toUpperCase() + c.slice(1) + " lên thiệp rồi!", nope: n => n + " nói: hi hi, bùa của tớ khác cơ! Nhìn tấm thiệp nhé.", party: "Chúc mừng Valentine các bạn!", pal: (n, c) => n + " cầm " + c,
+  charms: { bear: "tim gấu", kitty: "tim mèo", bunny: "tim thỏ", frog: "tim ếch", puppy: "tim cún", chick: "tim gà con" },
+  overH: "Thiệp đầy bùa rồi!", overP: n => "Bé đã đổi " + n + " chiếc bùa tim với các bạn đồ chơi. Chúc mừng Valentine!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547";
+const HEART = "M50 92 C20 70 6 54 6 37 C6 22 18 12 31 12 C40 12 46 17 50 24 C54 17 60 12 69 12 C82 12 94 22 94 37 C94 54 80 70 50 92 Z";
+// original heart charms, each an animal face (100 x 100); ears drawn first so the heart covers their base
+const CH = {
+  bear: { c: "#C98552", back: `<circle cx="22" cy="18" r="13" fill="#C98552" stroke="${INK}" stroke-width="4.5"/><circle cx="78" cy="18" r="13" fill="#C98552" stroke="${INK}" stroke-width="4.5"/><circle cx="22" cy="18" r="6" fill="#F2C9A0"/><circle cx="78" cy="18" r="6" fill="#F2C9A0"/>`, face: `<ellipse cx="50" cy="58" rx="15" ry="11" fill="#F2C9A0"/><ellipse cx="50" cy="53" rx="5" ry="4" fill="${INK}"/>` },
+  kitty: { c: "#A9AFBF", back: `<path d="M12 30 L16 2 L38 16 Z M88 30 L84 2 L62 16 Z" fill="#A9AFBF" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><path d="M19 22 L20 11 L29 17 Z M81 22 L80 11 L71 17 Z" fill="#FFC4D6"/>`, face: `<path d="M47 52 L53 52 L50 56 Z" fill="#FF8FB8" stroke="${INK}" stroke-width="2"/><path d="M26 56 H14 M26 61 L15 65 M74 56 H86 M74 61 L85 65" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>` },
+  bunny: { c: "#F7F2FB", back: `<ellipse cx="34" cy="2" rx="9" ry="22" fill="#F7F2FB" stroke="${INK}" stroke-width="4.5"/><ellipse cx="66" cy="2" rx="9" ry="22" fill="#F7F2FB" stroke="${INK}" stroke-width="4.5"/><ellipse cx="34" cy="3" rx="4" ry="15" fill="#FFC4D6"/><ellipse cx="66" cy="3" rx="4" ry="15" fill="#FFC4D6"/>`, face: `<ellipse cx="50" cy="53" rx="4.5" ry="3.5" fill="#FF8FB8"/><rect x="46" y="60" width="8" height="7" rx="1.5" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>` },
+  frog: { c: "#7CC56B", back: `<circle cx="30" cy="16" r="13" fill="#7CC56B" stroke="${INK}" stroke-width="4.5"/><circle cx="70" cy="16" r="13" fill="#7CC56B" stroke="${INK}" stroke-width="4.5"/>`, face: `<circle cx="30" cy="16" r="8" fill="#FFFFFF"/><circle cx="70" cy="16" r="8" fill="#FFFFFF"/>`, eyes: [[30, 17], [70, 17]], wide: true },
+  puppy: { c: "#F4E9D4", back: ``, face: `<path d="M14 26 Q4 44 14 62 Q24 58 26 30 Z" fill="#8A5A3B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M86 26 Q96 44 86 62 Q76 58 74 30 Z" fill="#8A5A3B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="37" cy="42" r="9" fill="#8A5A3B"/><ellipse cx="50" cy="57" rx="13" ry="9" fill="#FFFFFF"/><ellipse cx="50" cy="52" rx="5" ry="4" fill="${INK}"/>` },
+  chick: { c: "#FFD24C", back: `<path d="M46 14 Q44 0 50 0 Q52 8 54 14" fill="#FFD24C" stroke="${INK}" stroke-width="4"/>`, face: `<path d="M43 52 L57 52 L50 60 Z" fill="#FF9B3D" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`, noSmile: true }
+};
+function charmSVG(k) {
+  const d = CH[k], eyes = d.eyes || [[37, 42], [63, 42]];
+  return `<svg viewBox="-4 -26 108 122" aria-hidden="true">${d.back}<path d="${HEART}" fill="${d.c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M20 34 Q22 24 30 22" stroke="rgba(255,255,255,.7)" stroke-width="5" fill="none" stroke-linecap="round"/>${d.face}
+  ${eyes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${INK}"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="1.8" fill="#FFF"/>`).join("")}
+  <ellipse cx="27" cy="54" rx="6" ry="3.6" fill="rgba(255,120,150,.6)"/><ellipse cx="73" cy="54" rx="6" ry="3.6" fill="rgba(255,120,150,.6)"/>
+  ${d.noSmile ? "" : `<path d="M${d.wide ? 36 : 43} ${d.wide ? 58 : 64} Q50 ${d.wide ? 70 : 72} ${d.wide ? 64 : 57} ${d.wide ? 58 : 64}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`}</svg>`;
+}
+const SPARK = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27 C6 21 2 17 2 11 C2 6 6 3 10 3 C12.5 3 14 4.5 15 6.5 C16 4.5 17.5 3 20 3 C24 3 28 6 28 11 C28 17 24 21 15 27 Z" fill="#FF6FA0" stroke="${INK}" stroke-width="2.5"/></svg>`;
+function cardSVG() {
+  return `<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="10" width="288" height="134" rx="18" fill="rgba(27,37,71,.15)"/>
+  <rect x="4" y="4" width="288" height="134" rx="18" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>
+  <rect x="14" y="14" width="268" height="114" rx="12" fill="none" stroke="#FF8FB8" stroke-width="3" stroke-dasharray="10 7"/>
+  <path d="M20 26 Q150 58 280 26" fill="none" stroke="#E0457B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M150 4 v134" stroke="#FFD1E0" stroke-width="10" opacity=".7"/></svg>`;
+}
+let toys = [], round = 0, pals = [], queue = [], target = null, swapped = 0, misses = 0, running = false, busy = false, timers = [], idle = null, onCard = 0;
+let card = null, slot = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const charmName = k => K.t("charms")[k];
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function hearts(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "spark"; c.innerHTML = SPARK; document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 160, vy = -120 - Math.random() * 120, t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.2) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t}px,${y + vy * t + 120 * t * t}px) scale(${1 - t * 0.4})`; c.style.opacity = t > .9 ? (1.2 - t) / .3 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function layout() {
+  const rm = document.getElementById("room"), W = rm.clientWidth, H = rm.clientHeight, n = pals.length;
+  // the card across the top, the friends below it
+  const cw = Math.min(W - 28, 420), ch = Math.min(H * 0.3, cw * 0.5), cx = (W - cw) / 2, cy = 12;
+  Object.assign(card.style, { width: cw + "px", height: ch + "px", left: cx + "px", top: cy + "px" });
+  const ss = Math.min(ch * 0.62, 110); Object.assign(slot.style, { width: ss + "px", height: ss + "px", left: (W / 2 - ss / 2) + "px", top: (cy + ch * 0.32) + "px" });
+  [...card.querySelectorAll(".hung")].forEach((e, i) => placeOnCard(e, i));
+  const top = cy + ch + 14, avail = H - top - 10;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2;
+  const w = Math.max(70, Math.min((W - 24) / cols - 14, (avail / rows - 14) / 1.1, 170)), h = w * 1.1;
+  pals.forEach((s, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const y0 = top + Math.max(0, (avail - rows * (h + 14)) * 0.22), x = (k + 0.5) * W / inRow;
+    Object.assign(s.el.style, { width: w + "px", height: h + "px", left: (x - w / 2) + "px", top: (y0 + r * (h + 14)) + "px" });
+  });
+}
+function placeOnCard(e, i) {
+  // collected charms hang from the ribbon, left and right of the middle slot
+  const cw = card.clientWidth, ch = card.clientHeight, s = Math.min(ch * 0.42, cw * 0.13), xs = [0.13, 0.87, 0.27, 0.73, 0.06, 0.94];
+  const fx = xs[i % xs.length], ry = ch * (0.2 + 0.2 * 4 * fx * (1 - fx)) / 1.0;
+  Object.assign(e.style, { width: s + "px", height: s + "px", left: (cw * fx - s / 2) + "px", top: (ry + s * 0.25) + "px", animationDelay: (-i * 0.4) + "s" });
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running || busy) return; const s = pals.find(o => o.charm === target && !o.done); if (s) s.el.classList.add("hint"); }, 6000);
+}
+function deal() {
+  const n = Math.min(ROUNDS[round], toys.length), set = shuffle(toys).slice(0, n), cs = shuffle(Object.keys(CH)).slice(0, n); busy = false;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  card = document.createElement("div"); card.className = "card2"; card.innerHTML = cardSVG(); rm.appendChild(card); onCard = 0;
+  slot = document.createElement("div"); slot.className = "slot"; rm.appendChild(slot);
+  pals = set.map((t, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pal";
+    b.innerHTML = `<span class="shadow"></span><span class="toy"><img alt="" draggable="false"></span><span class="ch">${charmSVG(cs[i])}</span>`;
+    b.querySelector("img").src = t.img.src; rm.appendChild(b);
+    const o = { el: b, toy: t, charm: cs[i], done: false }; b.setAttribute("aria-label", K.t("pal", K.toyName(t), charmName(cs[i]))); b.onclick = () => swap(o); return o;
+  });
+  queue = shuffle(cs); layout(); next();
+}
+function next() {
+  target = queue.shift(); misses = 0; slot.innerHTML = charmSVG(target); slot.classList.remove("show"); void slot.offsetWidth; slot.classList.add("show");
+  K.sfx.pop(); say("find", charmName(target)); busy = false; nudge();
+}
+async function swap(s) {
+  if (!running || busy || s.done) return;
+  clearTimeout(idle);
+  if (s.charm !== target) {
+    misses++; s.el.classList.remove("nope"); void s.el.offsetWidth; s.el.classList.add("nope"); K.sfx.boing(); say("nope", K.toyName(s.toy));
+    if (misses >= 2) { const q = pals.find(o => o.charm === target); if (q) q.el.classList.add("glow"); }
+    nudge(); return;
+  }
+  busy = true; pals.forEach(o => o.el.classList.remove("glow", "hint"));
+  const it = s.el.querySelector(".ch"), a = it.getBoundingClientRect(), sb = slot.getBoundingClientRect();
+  K.sfx.chime(); hearts(a.left + a.width / 2, a.top, 6);
+  s.el.classList.add("given"); s.done = true;
+  const f = document.createElement("div"); f.className = "fly"; f.style.width = a.width + "px"; f.style.height = a.height + "px"; f.innerHTML = charmSVG(s.charm); document.body.appendChild(f);
+  const sc = sb.width / a.width, x1 = sb.left + (sb.width - a.width) / 2, y1 = sb.top + (sb.height - a.height) / 2;
+  await new Promise(res => {
+    if (K.CALM || !f.animate) { res(); return; }
+    const mx = (a.left + x1) / 2, my = Math.min(a.top, y1) - 50;
+    f.animate([{ transform: `translate(${a.left}px,${a.top}px)` }, { transform: `translate(${mx}px,${my}px) scale(${(1 + sc) / 2 * 1.15}) rotate(-12deg)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(${sc})` }], { duration: 750, easing: "ease-in-out", fill: "forwards" }).onfinish = res;
+  });
+  f.remove(); K.sfx.thud();
+  if (!K.CALM) K.confetti(sb.left + sb.width / 2, sb.top + sb.height / 2, 14);
+  await wait(450); if (!running) return;
+  slot.classList.remove("show");
+  const e = document.createElement("div"); e.className = "hung"; e.innerHTML = charmSVG(s.charm); card.appendChild(e); placeOnCard(e, onCard++);
+  swapped++; document.getElementById("count").textContent = swapped;
+  s.el.classList.remove("dance"); void s.el.offsetWidth; s.el.classList.add("dance"); K.sfx.note(1046); say("yay", K.toyName(s.toy), charmName(s.charm));
+  await wait(1400); s.el.classList.remove("dance"); if (!running) return;
+  if (!queue.length) {
+    say("party"); K.sfx.tada(); pals.forEach(o => o.el.classList.add("dance")); const cb = card.getBoundingClientRect(); hearts(innerWidth / 2, cb.bottom, 14); await wait(1700); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else next();
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: a full card earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", swapped);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; swapped = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (pals.length) layout(); });
+K.initBar(); K.onLang = () => { if (running && !busy && target) say("find", charmName(target)); pals.forEach(s => s.el.setAttribute("aria-label", K.t("pal", K.toyName(s.toy), charmName(s.charm)))); if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", swapped); } }; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#FFD1E0"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const draw = (svg, X, Y, w, h) => { const im = new Image(); im.onload = () => x.drawImage(im, X, Y, w, h); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); };
+  const ts = (list || []).filter(t => t.img).slice(0, 2);
+  if (ts[0]) x.drawImage(ts[0].img, 10, 96, 110, 120);
+  if (ts[1]) x.drawImage(ts[1].img, 280, 96, 110, 120);
+  draw(cardSVG(), 110, 20, 180, 96);
+  draw(charmSVG("puppy"), 165, 52, 70, 70); draw(charmSVG("bunny"), 100, 150, 70, 70); draw(charmSVG("kitty"), 230, 150, 70, 70);
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-07 08:49",
- "featured": "sculpt-panda-heart",
+ "updated": "2026-12-19 08:49",
+ "featured": "sculpt-puppy-heart",
  "toys": [
+  {
+   "slug": "sculpt-puppy-heart",
+   "title": "Chibi Valentine Puppy",
+   "title_vi": "C\u00fan Con \u00d4m Tim",
+   "price": 2.49,
+   "dropped": "2026-12-19",
+   "height_mm": 70.6,
+   "game": "products/sculpt-puppy-heart/game.bin",
+   "cover": "products/sculpt-puppy-heart/cover.jpg",
+   "icon": "products/sculpt-puppy-heart/icon.png",
+   "colour": "#F4E9D4",
+   "look": "puppy",
+   "featured": true
+  },
   {
    "slug": "sculpt-panda-heart",
    "title": "Chibi Valentine Panda",
@@ -14,7 +28,7 @@
    "icon": "products/sculpt-panda-heart/icon.png",
    "colour": "#FBFBF8",
    "look": null,
-   "featured": true
+   "featured": false
   },
   {
    "slug": "sculpt-goat",

@@ -69,7 +69,7 @@ def main():
     icons = sorted(glob.glob(os.path.join(meta.get("icons", "/home/claude/site/products"), "*", "icon.png")))
     lib = json.load(open(meta.get("toys", "/home/claude/site/toys.json")))["toys"]           # featured / newest toys first
     order = [os.path.join(os.path.dirname(icons[0]), "..", t["slug"], "icon.png") for t in lib] if icons else []
-    endcard_png(meta["title"], [p for p in order if os.path.exists(p)], f"{tmp}/end.png")
+    endcard_png(meta.get("end_title", meta["title"]), [p for p in order if os.path.exists(p)], f"{tmp}/end.png")
     # captions land on the recorder's marks ("found", ...): the n-th mark gets the n-th line of that kind
     marks = json.load(open(os.path.join(frames, "marks.json"))) if os.path.exists(os.path.join(frames, "marks.json")) else []
     lines = meta.get("captions", {}); caps = []; used = {}

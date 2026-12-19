@@ -160,6 +160,11 @@
    "id": "market",
    "artifact": "https://claude.ai/artifact/6Em5c3Vb6ZDkLpE6YbchGh",
    "library": "2d"
+  },
+  {
+   "id": "charm",
+   "artifact": "https://claude.ai/artifact/Lgkfwjd8Xfeyi39TP4uUko",
+   "library": "2d"
   }
  ]
 }

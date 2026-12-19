@@ -30,6 +30,7 @@ def read_stl(p):
     return uq.astype(np.float32), inv.reshape(-1, 3).astype(np.int64)
 
 BLURB = {
+    "puppy": "Chibi Valentine puppy hugging a big red heart: long floppy brown ears, a patch round one eye, a button nose, a tiny pink tongue and a wagging tail. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
     "chick": "Round little chick with a tuft, rosy cheeks and orange feet. Sculpted in Sculpt Studio and split by colour for AMS.",
     "bunny": "Soft bunny with tall ears, pink nose and a fluffy tail. One solid piece, colour-split 3MF included.",
     "bear": "Chubby bear cub with a tan muzzle and belly. Prints as one piece with no loose parts.",

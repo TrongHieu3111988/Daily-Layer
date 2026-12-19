@@ -1,0 +1,48 @@
+{
+ "id": "charm",
+ "title": "Toy Valentine Charm Swap",
+ "hook": "Who has\nthis heart?",
+ "captions": {
+  "want": [
+   "Look at the card!",
+   "Who has this heart?",
+   "Next charm!",
+   "Find the same one!",
+   "Look closely!",
+   "Which friend?",
+   "Heart hunt!",
+   "Match the charm!",
+   "Who's holding it?",
+   "Almost there!",
+   "One more heart!",
+   "The last charm!"
+  ],
+  "oops": [
+   "Hee hee, mine is different!"
+  ],
+  "swap": [
+   "Onto the card!",
+   "Thank you, friend!",
+   "Happy dance!",
+   "A perfect match!",
+   "Hop on the ribbon!",
+   "Yay, swapped!",
+   "The card is filling up!",
+   "Woo hoo!",
+   "Heart star!",
+   "So sweet!",
+   "Lovely!",
+   "The card is full!"
+  ],
+  "party": [
+   "Charms swapped!",
+   "More hearts!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Who has this heart? Valentine matching game for kids #Shorts",
+ "yt_desc": "Valentine's charm swap with your toy friends! Every friend holds out a little heart charm with an animal face: a bear, a kitty, a bunny, a frog, a puppy or a chick. The card shows one charm, so find the friend holding the same heart and tap it, and the charm hops onto the card on a pink ribbon. A gentle picture-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Valentine Charm Swap"
+}
