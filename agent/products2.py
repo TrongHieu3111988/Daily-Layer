@@ -1572,3 +1572,149 @@ def heart_pals(step=0.34):
 CATALOG2["valentine-heart-pals"] = (heart_pals, dict(title="Valentine Heart Pals Charms (4 pack)", title_vi="Bộ 4 Móc Khóa Trái Tim Thú Cưng Valentine", price=0.0,
     blurb="Four flat heart-shaped animal charms for Valentine's Day class exchanges: a bear, a kitty, a bunny and a frog, each with a key-ring hole for a card, backpack or gift bag. No supports; copy the set to print 20+ on one plate. Free for Valentine's 2027.",
     tags=["valentine", "valentines-day", "class-exchange", "classroom", "charm", "keychain", "heart", "kids", "bear", "cat", "bunny", "frog", "free"]))
+
+# ---------- Wiggle Heart Caterpillar (print-in-place, Valentine 2027, 2026-12-20) ----------
+# A 12 cm caterpillar of five hearts and a heart tail behind a round smiling head, on the same captured bicone pins
+# as the Rainbow Wiggle Snake (45-degree overhangs, 0.55 mm clearance). Each heart's notch wraps the knuckle of the
+# heart in front, so the segments swing about 30 degrees each way. Flat-sided with rounded top edges: no supports.
+HC_J = [24.0 + 14.0 * k for k in range(6)]
+HC_TIP = HC_J[-1] + 17.0
+HC_H, HC_R = 10.0, 3.0            # height, top-edge rounding
+HC_RL = 5.5                       # heart lobe radius
+HC_PINK, HC_RED = "#F58FB0", "#E23D4F"
+HC_ACC = {"eye": "#2B2E3A", "cheek": "#D9466F"}
+
+def _hc_ext(d2, p, h=HC_H, r=HC_R):
+    """2D shape extruded from the bed to h with a rounded top edge (radius r): vertical walls, flat bottom."""
+    qx = d2 + r; qy = p[..., 2] - (h - r)
+    out = np.minimum(np.maximum(qx, qy), 0) + np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - r
+    return np.maximum(out, -p[..., 2])
+
+def _hc_heart2(p, x0, tip, rl, lx=5.0):
+    """Heart planform: two lobes near x0 (front), point at (tip, 0)."""
+    cx = x0 + lx
+    pts = []
+    for sd in (1, -1):
+        C = np.array([cx, sd * rl]); T = np.array([tip, 0.0]); v = T - C; D = np.linalg.norm(v)
+        base = np.arctan2(v[1], v[0]); a = np.arccos(rl / D)
+        cand = [C + rl * np.array([np.cos(base + s * a), np.sin(base + s * a)]) for s in (1, -1)]
+        pts.append(max(cand, key=lambda q: sd * q[1]))
+    poly = np.array([[tip, 0.0], pts[0], [cx, rl], [cx, -rl], pts[1]])
+    return np.minimum.reduce([circ2(p, (cx, rl), rl), circ2(p, (cx, -rl), rl), poly2(p, poly)])
+
+def _hc_top(x, y):   # top surface height of the head (flat inside, rounded within HC_R of the edge)
+    d = 11.0 - np.hypot(x - 10.0, y)
+    if d >= HC_R: return HC_H
+    return HC_H - HC_R + np.sqrt(max(0.0, HC_R ** 2 - (HC_R - d) ** 2))
+
+def _hc_features(p, i):
+    add, acc = [], {}
+    def put(name, s): acc[name] = s if name not in acc else np.minimum(acc[name], s)
+    if i == 0:
+        for sd in (1, -1):    # two flat antennae on the bed ending in little hearts
+            add.append(_wf_flat(cap2(p, (4.0, sd * 6.0), (-4.5, sd * 12.0), 1.5), p, 3.0))
+            add.append(_wf_flat(circ2(p, (-5.6, sd * 13.0), 2.7), p, 3.0))
+            ex, ey = 5.6, sd * 4.6
+            put("eye", sphere(p, np.array([ex, ey, _hc_top(ex, ey) - 1.1]), 2.4))
+            cx_, cy_ = 9.8, sd * 7.2
+            put("cheek", sphere(p, np.array([cx_, cy_, _hc_top(cx_, cy_) - 1.25]), 1.9))
+        for sx, sy in [(11.2, 0.0), (10.9, 1.5), (10.9, -1.5), (10.1, 2.8), (10.1, -2.8)]:
+            put("eye", sphere(p, np.array([sx, sy, _hc_top(sx, sy) - 0.15]), 0.7))
+    return add, acc
+
+def _hc_seg(p, i):
+    n = len(HC_J)
+    x0 = HC_J[i - 1] if i > 0 else -8.0
+    x1 = HC_J[i] if i < n else HC_TIP + 1.0
+    if i == 0:
+        plan = np.minimum(circ2(p, (10.0, 0), 11.0), rrect2(p, (19.0, 0), (5.0, 5.0), 1.0))
+    else:
+        tip = x1 if i < n else HC_TIP
+        plan = _hc_heart2(p, x0, tip, HC_RL if i < n else 5.0)
+    plan = np.maximum(plan, np.maximum(x0 - p[..., 0], p[..., 0] - x1))
+    s = _hc_ext(plan, p)
+    add, acc = _hc_features(p, i)
+    if add: s = np.minimum(s, np.minimum.reduce(add))
+    for nm, a in acc.items():
+        if nm == "eye" or nm == "cheek": s = np.minimum(s, a)
+    if i < n:
+        jx = x1
+        s = np.minimum(s, _hc_ext(circ2(p, (jx, 0), SNK_WRAP), p))
+        cav = np.minimum(_wf_pin(p, jx) - SNK_CLR, circ2(p, (jx, 0), 2.0 + SNK_CLR))
+        slot = np.abs(np.arctan2(p[..., 1], p[..., 0] - jx)) - np.radians(50)
+        s = diff(s, cav, slot)
+    if i > 0:
+        jx = x0
+        s = diff(s, circ2(p, (jx, 0), SNK_WRAP + SNK_CLR))
+        pin = np.maximum(_wf_pin(p, jx), _hc_ext(circ2(p, (jx, 0), 6.0), p))
+        neck = extrude(rrect2(p, (jx + 3.8, 0), (3.8, 1.6), 0.5), p, 2.4, 6.6)
+        s = union(s, pin, neck)
+    return s
+
+def _hc_range(i):
+    n = len(HC_J)
+    a = (HC_J[i - 1] - 7.0) if i > 0 else -10.0
+    b = (HC_J[i] + 7.5) if i < n else HC_TIP + 2.0
+    return a, b
+
+def _hc_sdf(segs, accent=None):
+    def f(P):
+        sh = P.shape[:-1]; Q = P.reshape(-1, 3); out = np.full(len(Q), 50.0)
+        for i in segs:
+            a, b = _hc_range(i); m = (Q[:, 0] > a - 0.5) & (Q[:, 0] < b + 0.5)
+            if not m.any(): continue
+            s = _hc_seg(Q[m], i)
+            if accent is not None:
+                _, acc = _hc_features(Q[m], i)
+                s = np.maximum(s, acc[accent]) if accent in acc else np.full(len(s), 50.0)
+            out[m] = np.minimum(out[m], s)
+        return out.reshape(sh)
+    return f
+
+def _hc_col(i): return HC_RED if i % 2 else HC_PINK
+
+def heart_caterpillar(step=0.3):
+    n = len(HC_J) + 1
+    lo, hi = (-12.0, -19.0, 0.0), (HC_TIP + 1.0, 19.0, HC_H + 2.0)
+    v, f = mesh(_hc_sdf(range(n)), lo, hi, step)
+    names = list(HC_ACC)
+    pinks = [i for i in range(n) if _hc_col(i) == HC_PINK]; reds = [i for i in range(n) if _hc_col(i) == HC_RED]
+    accs = [_hc_sdf([0], a) for a in names]
+    pk = _hc_sdf(pinks)
+    colour_parts = []
+    pv_, pf_ = mesh(lambda P: diff(pk(P), *[a(P) for a in accs]), lo, hi, step); colour_parts.append(("pink", pv_, pf_, HC_PINK))
+    rv_, rf_ = mesh(_hc_sdf(reds), lo, hi, step); colour_parts.append(("red", rv_, rf_, HC_RED))
+    for a, fn in zip(names, accs):
+        av, af = mesh(fn, (lo[0], lo[1], lo[2]), (HC_J[0] + 8, hi[1], hi[2]), step)
+        if len(af): colour_parts.append((a, av, af, HC_ACC[a]))
+    # shop preview: posed in a gentle S after a wiggle (the print file is straight)
+    ang = [0.0] + [np.radians(18) * np.sin(1.0 * k + 0.5) for k in range(1, n)]
+    T = [np.eye(3)]; posed = {}
+    for i in range(n):
+        if i > 0:
+            jx = HC_J[i - 1]; c, s_ = np.cos(ang[i]), np.sin(ang[i])
+            T.append(T[-1] @ np.array([[c, -s_, jx - c * jx], [s_, c, -s_ * jx], [0, 0, 1]]))
+        a, b = _hc_range(i); slo, shi = (a - 1, lo[1], lo[2]), (b + 1, hi[1], hi[2])
+        sb = _hc_sdf([i]); col = "pink" if _hc_col(i) == HC_PINK else "red"
+        if i == 0:
+            sacc = [_hc_sdf([0], an) for an in names]
+            pieces = [(col, mesh(lambda P: diff(sb(P), *[q(P) for q in sacc]), slo, shi, step))] + \
+                     [(an, mesh(q, slo, shi, step)) for an, q in zip(names, sacc)]
+        else:
+            pieces = [(col, mesh(sb, slo, shi, step))]
+        for nm, (sv, sf) in pieces:
+            if len(sf) == 0: continue
+            xy = np.c_[sv[:, :2], np.ones(len(sv))] @ T[i].T
+            sv = np.c_[xy[:, :2], sv[:, 2]].astype(np.float32)
+            pv, pf = posed.get(nm, (np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)))
+            posed[nm] = (np.concatenate([pv, sv]), np.concatenate([pf, sf + len(pv)]))
+    allv = np.concatenate([pv for pv, _ in posed.values()]); ctr = (allv.max(0) + allv.min(0)) / 2
+    cols = {"pink": HC_PINK, "red": HC_RED, **HC_ACC}
+    preview = [(nm, pv - np.array([ctr[0], ctr[1], 0], np.float32), pf, cols[nm]) for nm, (pv, pf) in posed.items()]
+    return dict(parts=preview, print_parts=[("caterpillar", v, f, HC_PINK)], expect_shells=n, colour_3mf=colour_parts,
+                meta=dict(view=(55, -60), line="print-in-place",
+                          print_hint="Prints in one piece, flat on the bed, no supports, no assembly: a head and six hearts on 6 captured pins, 45-degree overhangs only, 0.55 mm clearance. 0.2 mm layers, 2 walls, PLA. One STL for a single colour (red, pink or a silk filament), plus a 3MF pre-split into pink and red hearts, dark eyes and smile and rosy cheeks for AMS. Flex each joint gently after printing. Contains small parts: not for children under 3."))
+
+CATALOG2["wiggle-heart-caterpillar"] = (heart_caterpillar, dict(title="Wiggle Heart Caterpillar", title_vi="Sâu Trái Tim Uốn Éo", price=1.49,
+    blurb="A 12 cm caterpillar made of six hearts with a smiling face that prints in one piece and wiggles straight off the bed. A Valentine fidget for class exchanges: no supports, no assembly.",
+    tags=["flexi", "print-in-place", "fidget", "valentine", "heart", "caterpillar", "kids"]))

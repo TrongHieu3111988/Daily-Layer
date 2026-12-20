@@ -1,0 +1,245 @@
+<title>Toy Valentine Mailbox Hugs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Valentine Mailbox Hugs: tap the heart mailbox, a card flies out with a toy friend's picture; tap that friend and they hug the card. */
+.stage{position:relative;background:radial-gradient(circle at 20% 18%,rgba(255,255,255,.55) 0 8px,transparent 9px) 0 0/90px 90px,linear-gradient(#FFE1EA,#FFF2F5 70%,#FFD9E4);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#3A1F2B,#4A2836 70%,#3A1F2B)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#3A1F2B,#4A2836 70%,#3A1F2B)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--outline);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.pal{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.pal:active{transform:scale(.96)}
+.pal .shadow{position:absolute;left:12%;right:12%;bottom:0;height:9%;border-radius:50%;background:rgba(27,37,71,.16);pointer-events:none}
+.pal .toy{position:absolute;left:4%;right:4%;top:0;height:78%;pointer-events:none}
+.pal .toy img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.pal.dance .toy{animation:dance 1.1s ease-in-out}
+.pal.nope .toy{animation:nope .55s ease-in-out}
+.pal.glow{animation:glowb 1s ease-in-out infinite}
+.pal.hint{animation:wig .8s ease-in-out infinite}
+.box{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.box svg{width:100%;height:100%;display:block;overflow:visible}
+.box .door{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s ease}
+.box.open .door{transform:scaleY(.2)}
+.box .flag{transform-box:fill-box;transform-origin:30% 95%;transition:transform .35s ease}
+.box.open .flag{transform:rotate(-18deg)}
+.box.hint{animation:wig .8s ease-in-out infinite}
+.box:disabled{cursor:default}
+.note{position:absolute;pointer-events:none;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.note.show{transform:scale(1)}
+.note svg,.fly svg,.pal .got svg{width:100%;height:100%;display:block;overflow:visible}
+.note img,.fly img,.pal .got img{position:absolute;left:24%;top:20%;width:52%;height:48%;object-fit:contain}
+.pal .got{position:absolute;left:24%;top:24%;width:52%;aspect-ratio:1.25;pointer-events:none;transform:scale(0) rotate(-8deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pal.hug .got{transform:scale(1) rotate(-8deg)}
+.pal.hug .toy{animation:squeeze 1.2s ease-in-out}
+@keyframes squeeze{0%,100%{transform:none}20%{transform:scale(1.08,.92)}40%{transform:scale(.94,1.06) rotate(-5deg)}60%{transform:scale(1.06,.94) rotate(5deg)}80%{transform:scale(.98,1.02)}}
+.fly{position:fixed;z-index:45;pointer-events:none;left:0;top:0}
+.spark{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:44}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-14%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.06,.94)}45%{transform:translateY(-14%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.06,.94)}80%{transform:translateY(-7%) rotate(-4deg)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 0 0 #FF6FA0)}50%{filter:drop-shadow(0 0 12px #FF6FA0) drop-shadow(0 0 5px #FF6FA0)}}
+@media (prefers-reduced-motion:reduce){.note,.box .door,.box .flag{transition:none}.box.hint,.pal.hug .toy,.pal.hint,.pal.glow,.pal.dance .toy,.pal.nope .toy{animation:none}.pal.hint,.pal.glow{outline:4px solid #FF6FA0;border-radius:14px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Valentine Mailbox Hugs</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C5 16 2 12.5 2 8.6 C2 5.6 4.4 3.4 7 3.4 C9 3.4 10.9 4.6 12 6.4 C13.1 4.6 15 3.4 17 3.4 C19.6 3.4 22 5.6 22 8.6 C22 12.5 19 16 12 21 Z" fill="#FF6FA0" stroke="#1B2547" stroke-width="2.2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Valentine mail is here!</h2>
+    <p data-t="introP">Tap the heart mailbox. A card flies out with a toy friend's picture. Tap that friend to give them a big Valentine hug!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Open the mail!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">Every friend got a hug!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Valentine Mailbox Hugs", back: "Back", sound: "Sound on or off", introH: "Valentine mail is here!", introP: "Tap the heart mailbox. A card flies out with a toy friend's picture. Tap that friend to give them a big Valentine hug!", start: "Open the mail!", again: "Play again", home: "More games",
+  tapBox: "Tap the heart mailbox!", who: n => "This card is for " + n + "! Where is " + n + "?", yay: n => n + " hugs the card! Happy Valentine's Day, " + n + "!", nope: n => n + " giggles: not me! Look at the card.", party: "Every friend got Valentine mail!", pal: n => n, box: "Heart mailbox",
+  overH: "Every friend got a hug!", overP: n => "You delivered " + n + " Valentine cards and gave " + n + " big hugs. Happy Valentine's Day!" };
+K.words.vi = { title: "Hộp Thư Ôm Valentine", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Thư Valentine tới rồi!", introP: "Chạm vào hộp thư trái tim. Một tấm thiệp bay ra có hình một bạn đồ chơi. Chạm vào bạn đó để trao một cái ôm Valentine thật chặt!", start: "Mở thư nào!", again: "Chơi lại", home: "Trò khác",
+  tapBox: "Chạm vào hộp thư trái tim nhé!", who: n => "Thiệp này của " + n + "! " + n + " đâu rồi?", yay: n => n + " ôm tấm thiệp! Chúc mừng Valentine, " + n + "!", nope: n => n + " cười khúc khích: không phải tớ! Nhìn tấm thiệp nhé.", party: "Bạn nào cũng nhận được thư Valentine!", pal: n => n, box: "Hộp thư trái tim",
+  overH: "Bạn nào cũng được ôm!", overP: n => "Bé đã đưa " + n + " tấm thiệp Valentine và trao " + n + " cái ôm thật chặt. Chúc mừng Valentine!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547";
+const HEART = "M50 92 C20 70 6 54 6 37 C6 22 18 12 31 12 C40 12 46 17 50 24 C54 17 60 12 69 12 C82 12 94 22 94 37 C94 54 80 70 50 92 Z";
+// our own heart-shaped mailbox on a post (viewBox 0 0 160 200)
+function boxSVG() {
+  return `<svg viewBox="0 0 160 200" aria-hidden="true">
+  <rect x="70" y="120" width="20" height="78" rx="4" fill="#B97A4E" stroke="${INK}" stroke-width="5"/>
+  <ellipse cx="80" cy="196" rx="44" ry="6" fill="rgba(27,37,71,.18)"/>
+  <g transform="translate(4 0) scale(1.52 1.4)"><path d="${HEART}" fill="#E8455C" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M20 34 Q22 24 30 22" stroke="rgba(255,255,255,.65)" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+  <rect x="44" y="56" width="72" height="42" rx="10" fill="#7A1F33" stroke="${INK}" stroke-width="4"/>
+  <g class="door"><rect x="44" y="56" width="72" height="42" rx="10" fill="#FF8FA8" stroke="${INK}" stroke-width="4"/><circle cx="104" cy="77" r="4.5" fill="#FFD24C" stroke="${INK}" stroke-width="2.5"/>
+  <path d="M80 86 C72 80 68 76 68 72 C68 68.5 71 66.5 73.6 66.5 C76 66.5 78.5 68 80 70.5 C81.5 68 84 66.5 86.4 66.5 C89 66.5 92 68.5 92 72 C92 76 88 80 80 86 Z" fill="#FFF" stroke="${INK}" stroke-width="2.4"/></g>
+  <g class="flag"><rect x="128" y="40" width="7" height="58" rx="3" fill="#FFD24C" stroke="${INK}" stroke-width="3.5"/><rect x="128" y="36" width="26" height="17" rx="4" fill="#FFD24C" stroke="${INK}" stroke-width="3.5"/></g></svg>`;
+}
+// a Valentine card (viewBox 0 0 125 100); the toy's picture sits on top of it as an <img>
+function noteSVG() {
+  return `<svg viewBox="0 0 125 100" aria-hidden="true"><rect x="5" y="8" width="117" height="88" rx="12" fill="rgba(27,37,71,.18)"/>
+  <rect x="3" y="4" width="117" height="88" rx="12" fill="#FFFFFF" stroke="${INK}" stroke-width="4"/>
+  <rect x="10" y="11" width="103" height="74" rx="8" fill="#FFF1F5" stroke="#FF8FB8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  ${[[18, 20], [105, 20], [18, 76], [105, 76]].map(([x, y]) => `<g transform="translate(${x - 7} ${y - 7}) scale(.14)"><path d="${HEART}" fill="#FF6FA0"/></g>`).join("")}</svg>`;
+}
+function noteHTML(t) { return noteSVG() + `<img alt="" draggable="false" src="${t.img.src}">`; }
+const SPARK = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27 C6 21 2 17 2 11 C2 6 6 3 10 3 C12.5 3 14 4.5 15 6.5 C16 4.5 17.5 3 20 3 C24 3 28 6 28 11 C28 17 24 21 15 27 Z" fill="#FF6FA0" stroke="${INK}" stroke-width="2.5"/></svg>`;
+let toys = [], round = 0, pals = [], queue = [], target = null, hugs = 0, misses = 0, running = false, busy = false, timers = [], idle = null, cardOut = false;
+let box = null, note = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function hearts(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "spark"; c.innerHTML = SPARK; document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 160, vy = -120 - Math.random() * 120, t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.2) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t}px,${y + vy * t + 120 * t * t}px) scale(${1 - t * 0.4})`; c.style.opacity = t > .9 ? (1.2 - t) / .3 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function layout() {
+  const rm = document.getElementById("room"), W = rm.clientWidth, H = rm.clientHeight, n = pals.length;
+  // the mailbox on the left of the top band, the card pops out beside it; friends below
+  const bh = Math.min(H * 0.34, 210), bw = bh * 0.8, bx = W / 2 - bw - 6, by = 6;
+  Object.assign(box.style, { width: bw + "px", height: bh + "px", left: bx + "px", top: by + "px" });
+  const nw = Math.min(bh * 0.85, W / 2 - 20, 170), nh = nw * 0.8;
+  Object.assign(note.style, { width: nw + "px", height: nh + "px", left: (W / 2 + 6) + "px", top: (by + bh * 0.12) + "px" });
+  const top = by + bh + 12, avail = H - top - 10;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2;
+  const w = Math.max(70, Math.min((W - 24) / cols - 14, (avail / rows - 14) / 1.1, 170)), h = w * 1.1;
+  pals.forEach((s, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const y0 = top + Math.max(0, (avail - rows * (h + 14)) * 0.22), x = (k + 0.5) * W / inRow;
+    Object.assign(s.el.style, { width: w + "px", height: h + "px", left: (x - w / 2) + "px", top: (y0 + r * (h + 14)) + "px" });
+  });
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    if (!running || busy) return;
+    if (!cardOut) box.classList.add("hint");
+    else { const s = pals.find(o => o === target && !o.done); if (s) s.el.classList.add("hint"); }
+  }, 6000);
+}
+function deal() {
+  const n = Math.min(ROUNDS[round], toys.length), set = shuffle(toys).slice(0, n); busy = false; cardOut = false;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  box = document.createElement("button"); box.type = "button"; box.className = "box hint"; box.innerHTML = boxSVG(); box.setAttribute("aria-label", K.t("box")); box.onclick = openBox; rm.appendChild(box);
+  note = document.createElement("div"); note.className = "note"; rm.appendChild(note);
+  pals = set.map(t => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pal";
+    b.innerHTML = `<span class="shadow"></span><span class="toy"><img alt="" draggable="false"></span><span class="got"></span>`;
+    b.querySelector("img").src = t.img.src; rm.appendChild(b);
+    const o = { el: b, toy: t, done: false }; b.setAttribute("aria-label", K.t("pal", K.toyName(t))); b.onclick = () => give(o); return o;
+  });
+  queue = shuffle(pals); layout(); say("tapBox"); nudge();
+}
+async function openBox() {
+  if (!running || busy || cardOut || !queue.length) return;
+  clearTimeout(idle); busy = true; box.classList.remove("hint"); box.classList.add("open"); K.sfx.pop();
+  target = queue.shift(); misses = 0;
+  note.innerHTML = noteHTML(target.toy);
+  const b = box.getBoundingClientRect(), nb = note.getBoundingClientRect();
+  if (!K.CALM && note.animate) {
+    note.classList.add("show");
+    await new Promise(res => { note.animate([{ transform: `translate(${b.left + b.width * 0.3 - nb.left}px,${b.top + b.height * 0.3 - nb.top}px) scale(.2) rotate(-20deg)` }, { transform: "translate(0,-30px) scale(1.1) rotate(6deg)", offset: .6 }, { transform: "none" }], { duration: 650, easing: "ease-out" }).onfinish = res; });
+  } else note.classList.add("show");
+  K.sfx.chime(); cardOut = true; busy = false; say("who", K.toyName(target.toy)); nudge();
+}
+async function give(s) {
+  if (!running || busy || s.done) return;
+  clearTimeout(idle);
+  if (!cardOut) { box.classList.remove("hint"); void box.offsetWidth; box.classList.add("hint"); say("tapBox"); nudge(); return; }
+  if (s !== target) {
+    misses++; s.el.classList.remove("nope"); void s.el.offsetWidth; s.el.classList.add("nope"); K.sfx.boing(); say("nope", K.toyName(s.toy));
+    if (misses >= 2) target.el.classList.add("glow");
+    nudge(); return;
+  }
+  busy = true; pals.forEach(o => o.el.classList.remove("glow", "hint"));
+  const a = note.getBoundingClientRect(), g = s.el.querySelector(".got"); g.innerHTML = noteHTML(s.toy);
+  const gb = s.el.getBoundingClientRect(), gw = gb.width * 0.52, gh = gw * 0.8, x1 = gb.left + gb.width * 0.24, y1 = gb.top + gb.height * 0.24;
+  const f = document.createElement("div"); f.className = "fly"; f.style.width = a.width + "px"; f.style.height = a.height + "px"; f.innerHTML = noteHTML(s.toy); document.body.appendChild(f);
+  note.classList.remove("show"); K.sfx.pop();
+  await new Promise(res => {
+    if (K.CALM || !f.animate) { res(); return; }
+    const sc = gw / a.width, mx = (a.left + x1) / 2, my = Math.min(a.top, y1) - 40;
+    f.animate([{ transform: `translate(${a.left}px,${a.top}px)` }, { transform: `translate(${mx}px,${my}px) scale(${(1 + sc) / 2}) rotate(12deg)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(${sc}) rotate(-8deg)` }], { duration: 700, easing: "ease-in-out", fill: "forwards" }).onfinish = res;
+  });
+  f.remove(); s.done = true; s.el.classList.add("hug"); K.sfx.thud(); K.sfx.note(1046);
+  hearts(gb.left + gb.width / 2, gb.top + gb.height * 0.3, 8);
+  hugs++; document.getElementById("count").textContent = hugs; say("yay", K.toyName(s.toy));
+  await wait(1500); if (!running) return;
+  box.classList.remove("open"); cardOut = false;
+  if (!queue.length) {
+    say("party"); K.sfx.tada(); pals.forEach(o => { o.el.classList.remove("hug"); void o.el.offsetWidth; o.el.classList.add("hug", "dance"); }); hearts(innerWidth / 2, innerHeight * 0.5, 14);
+    await wait(1800); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else { busy = false; box.classList.add("hint"); say("tapBox"); nudge(); }
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: every delivery earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", hugs);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; hugs = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+addEventListener("resize", () => { if (pals.length) layout(); });
+K.initBar(); K.onLang = () => {
+  if (running && !busy) { if (cardOut && target) say("who", K.toyName(target.toy)); else say("tapBox"); }
+  pals.forEach(s => s.el.setAttribute("aria-label", K.t("pal", K.toyName(s.toy)))); if (box) box.setAttribute("aria-label", K.t("box"));
+  if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", hugs); }
+}; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#FFD1E0"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const draw = (svg, X, Y, w, h, then) => { const im = new Image(); im.onload = () => { x.drawImage(im, X, Y, w, h); if (then) then(); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); };
+  const ts = (list || []).filter(t => t.img).slice(0, 2);
+  draw(boxSVG(), 20, 20, 168, 210);
+  draw(noteSVG(), 200, 30, 120, 96, () => { if (ts[1]) x.drawImage(ts[1].img, 230, 48, 60, 50); });
+  if (ts[0]) x.drawImage(ts[0].img, 270, 120, 110, 120);
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

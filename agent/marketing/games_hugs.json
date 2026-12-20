@@ -1,0 +1,48 @@
+{
+ "id": "hugs",
+ "title": "Toy Valentine Mailbox Hugs",
+ "hook": "Who is this\nValentine for?",
+ "captions": {
+  "mail": [
+   "You've got mail!",
+   "Open the mailbox!",
+   "Another card!",
+   "Who is it for?",
+   "More Valentine mail!",
+   "Look at the picture!",
+   "Ding dong, mail!",
+   "A card for a friend!",
+   "Who's on the card?",
+   "Almost done!",
+   "One more card!",
+   "The last card!"
+  ],
+  "oops": [
+   "Hee hee, not me!"
+  ],
+  "hug": [
+   "Big Valentine hug!",
+   "Squeeze!",
+   "Hearts everywhere!",
+   "Special delivery!",
+   "So happy!",
+   "Hug time!",
+   "Thank you!",
+   "Love it!",
+   "Cuddles!",
+   "So sweet!",
+   "Yay, a hug!",
+   "Everyone got mail!"
+  ],
+  "party": [
+   "All delivered!",
+   "More friends!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Who is this Valentine for? Toy mailbox game for kids #Shorts",
+ "yt_desc": "Valentine mail for your toy friends! Tap the red heart mailbox and a card flies out with a friend's picture: a kitten, a bear, a puppy, a frog and more. Find that friend and tap it, and it hugs the card while little hearts float up. A gentle look-and-find game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Valentine Mailbox Hugs"
+}

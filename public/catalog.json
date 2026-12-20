@@ -3,6 +3,68 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "wiggle-heart-caterpillar",
+   "title": "Wiggle Heart Caterpillar",
+   "title_vi": "S\u00e2u Tr\u00e1i Tim U\u1ed1n \u00c9o",
+   "price": 1.49,
+   "blurb": "A 12 cm caterpillar made of six hearts with a smiling face that prints in one piece and wiggles straight off the bed. A Valentine fidget for class exchanges: no supports, no assembly.",
+   "tags": [
+    "flexi",
+    "print-in-place",
+    "fidget",
+    "valentine",
+    "heart",
+    "caterpillar",
+    "kids"
+   ],
+   "line": "print-in-place",
+   "print_hint": "Prints in one piece, flat on the bed, no supports, no assembly: a head and six hearts on 6 captured pins, 45-degree overhangs only, 0.55 mm clearance. 0.2 mm layers, 2 walls, PLA. One STL for a single colour (red, pink or a silk filament), plus a 3MF pre-split into pink and red hearts, dark eyes and smile and rosy cheeks for AMS. Flex each joint gently after printing. Contains small parts: not for children under 3.",
+   "parts": [
+    {
+     "name": "caterpillar",
+     "triangles": 1022904,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 7,
+     "volume_cm3": 16.19,
+     "size_mm": [
+      119.2,
+      31.4,
+      11.3
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/wiggle-heart-caterpillar/web_pink.bin",
+     "color": "#F58FB0",
+     "name": "pink"
+    },
+    {
+     "file": "products/wiggle-heart-caterpillar/web_eye.bin",
+     "color": "#2B2E3A",
+     "name": "eye"
+    },
+    {
+     "file": "products/wiggle-heart-caterpillar/web_cheek.bin",
+     "color": "#D9466F",
+     "name": "cheek"
+    },
+    {
+     "file": "products/wiggle-heart-caterpillar/web_red.bin",
+     "color": "#E23D4F",
+     "name": "red"
+    }
+   ],
+   "download": "",
+   "cover": "products/wiggle-heart-caterpillar/cover.jpg",
+   "build_seconds": 64.5,
+   "download_bytes": 30819376,
+   "dropped": "2026-12-20"
+  },
+  {
    "slug": "sculpt-puppy-heart",
    "title": "Chibi Valentine Puppy",
    "price": 2.49,
@@ -4477,6 +4539,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-19 08:49",
- "featured": "sculpt-puppy-heart"
+ "updated": "2026-12-20 08:54",
+ "featured": "wiggle-heart-caterpillar"
 }
