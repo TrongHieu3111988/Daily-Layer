@@ -170,6 +170,11 @@
    "id": "hugs",
    "artifact": "https://claude.ai/artifact/7S14tzbUvrRudRAmM8BuY5",
    "library": "2d"
+  },
+  {
+   "id": "caterpillar",
+   "artifact": "https://claude.ai/artifact/VQS52Jk7Ayvmenk5R3pVyF",
+   "library": "2d"
   }
  ]
 }

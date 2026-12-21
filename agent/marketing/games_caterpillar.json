@@ -1,0 +1,40 @@
+{
+ "id": "caterpillar",
+ "title": "Toy Heart Caterpillar Parade",
+ "hook": "Which friend has\nthis heart?",
+ "captions": {
+  "want": [
+   "Which colour?",
+   "Who has this one?"
+  ],
+  "oops": [
+   "Hee hee, wrong one!"
+  ],
+  "hop": [
+   "Hop on!",
+   "Wiggle wiggle!",
+   "Another heart!",
+   "It's growing!",
+   "Boing!",
+   "Longer!",
+   "So colourful!",
+   "Yay!",
+   "Hop hop!"
+  ],
+  "full": [
+   "All the hearts!",
+   "Full caterpillar!",
+   "Five hearts long!"
+  ],
+  "party": [
+   "Off it crawls!",
+   "A longer one!",
+   "Happy Valentine's!"
+  ]
+ },
+ "yt_title": "Match the heart colours! Caterpillar game for kids #Shorts",
+ "yt_desc": "A wiggly caterpillar needs its hearts! Every toy friend holds a heart in its own colour: a kitten, a bear, a frog, a whale and more. Look at the next heart, tap the friend holding the same colour, and the heart hops onto the caterpillar. A gentle colour-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Colors #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Heart Caterpillar Parade"
+}

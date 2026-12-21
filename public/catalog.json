@@ -3,6 +3,151 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "lucky-goat-plaque",
+   "title": "Lucky Goat Door Plaque (Lunar New Year)",
+   "title_vi": "Bi\u1ec3n Treo C\u1eeda D\u00ea Con May M\u1eafn",
+   "price": 1.49,
+   "blurb": "A red-and-gold diamond plaque for the door or wall at Lunar New Year / Tet 2027 (Year of the Goat): a smiling goat with gold horns, a gold border and yellow apricot blossoms. Prints flat, no supports; optional 6-colour 3MF.",
+   "tags": [
+    "plaque",
+    "door-sign",
+    "wall-decor",
+    "lunar-new-year",
+    "tet",
+    "chinese-new-year",
+    "year-of-the-goat",
+    "goat",
+    "decor",
+    "gift"
+   ],
+   "line": "decor",
+   "print_hint": "Print flat as shown, no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. A 4 mm red diamond plaque (116 x 116 mm corner to corner) with raised 1.2 mm details: swap to gold (or white) at layer 18 (3.4 mm), or load the 3MF with an AMS (plaque red; border, horns, collar and blossom centres gold; goat cream; blossoms yellow; ears and cheeks pink; eyes and smile dark), or print it in red only. Hang it from a pin, ribbon or command hook through the 5.6 mm hole in the top corner. A decoration, not a toy.",
+   "parts": [
+    {
+     "name": "plaque",
+     "triangles": 1063900,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 27.94,
+     "size_mm": [
+      113.0,
+      113.0,
+      4.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "gold",
+     "triangles": 293992,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 13,
+     "volume_cm3": 1.86,
+     "size_mm": [
+      107.8,
+      107.7,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "goat",
+     "triangles": 170944,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 4,
+     "volume_cm3": 1.11,
+     "size_mm": [
+      57.9,
+      51.0,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "blossoms",
+     "triangles": 91276,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 0.59,
+     "size_mm": [
+      97.0,
+      56.2,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "pink",
+     "triangles": 30660,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 4,
+     "volume_cm3": 0.19,
+     "size_mm": [
+      51.1,
+      16.8,
+      1.2
+     ],
+     "min_z": 3.4
+    },
+    {
+     "name": "dark",
+     "triangles": 16832,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 0.08,
+     "size_mm": [
+      19.0,
+      21.5,
+      1.2
+     ],
+     "min_z": 3.4
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/lucky-goat-plaque/web_plaque.bin",
+     "color": "#C8302C",
+     "name": "plaque"
+    },
+    {
+     "file": "products/lucky-goat-plaque/web_gold.bin",
+     "color": "#E2B24A",
+     "name": "gold"
+    },
+    {
+     "file": "products/lucky-goat-plaque/web_goat.bin",
+     "color": "#FBFBF8",
+     "name": "goat"
+    },
+    {
+     "file": "products/lucky-goat-plaque/web_blossoms.bin",
+     "color": "#FFD84D",
+     "name": "blossoms"
+    },
+    {
+     "file": "products/lucky-goat-plaque/web_pink.bin",
+     "color": "#F4A6B8",
+     "name": "pink"
+    },
+    {
+     "file": "products/lucky-goat-plaque/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    }
+   ],
+   "download": "",
+   "cover": "products/lucky-goat-plaque/cover.jpg",
+   "build_seconds": 65.9,
+   "download_bytes": 19979159,
+   "dropped": "2026-12-21"
+  },
+  {
    "slug": "wiggle-heart-caterpillar",
    "title": "Wiggle Heart Caterpillar",
    "title_vi": "S\u00e2u Tr\u00e1i Tim U\u1ed1n \u00c9o",
@@ -4539,6 +4684,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-20 08:54",
- "featured": "wiggle-heart-caterpillar"
+ "updated": "2026-12-21 08:50",
+ "featured": "lucky-goat-plaque"
 }

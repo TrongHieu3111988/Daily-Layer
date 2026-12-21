@@ -1718,3 +1718,82 @@ def heart_caterpillar(step=0.3):
 CATALOG2["wiggle-heart-caterpillar"] = (heart_caterpillar, dict(title="Wiggle Heart Caterpillar", title_vi="Sâu Trái Tim Uốn Éo", price=1.49,
     blurb="A 12 cm caterpillar made of six hearts with a smiling face that prints in one piece and wiggles straight off the bed. A Valentine fidget for class exchanges: no supports, no assembly.",
     tags=["flexi", "print-in-place", "fidget", "valentine", "heart", "caterpillar", "kids"]))
+
+# ---------- Lucky Goat Door Plaque (Lunar New Year / Tet 2027, decor, 2026-12-21) ----------
+# A 4 mm red diamond plaque (the shape of a Lunar New Year door sign), 116 mm corner to corner, with a gold border,
+# a cream goat face with gold horns in the middle and three yellow apricot blossoms in the corners; a 5.6 mm hanging
+# hole in the top corner. Raised 1.2 mm colour details sit 0.6 mm into the plaque, like the Lucky Goat Keychain.
+LP_T, LP_D0, LP_D1, LP_A, LP_S, LP_GY = 4.0, 3.4, 4.6, 42.0, 1.25, -5.0
+LP_HOLE = (0.0, 47.5)
+LP_BLOSSOMS = [(-41.0, 0.0, 1.0), (41.0, 0.0, 1.0), (0.0, -43.0, 0.8), (-22.0, -27.0, 0.62), (22.0, -27.0, 0.62)]
+
+def _lp_outline(p):
+    d = rrect2(rot2(p, np.pi / 4), (0, 0), (LP_A, LP_A), 7.0)
+    return np.maximum(d, -circ2(p, LP_HOLE, 2.8))
+
+def _lp_border(p):
+    d = rrect2(rot2(p, np.pi / 4), (0, 0), (LP_A, LP_A), 7.0)
+    band = np.maximum(d + 2.6, -(d + 5.6))
+    return np.maximum(band, -circ2(p, LP_HOLE, 6.0))
+
+def _lp_g(p):          # goat space: centred and scaled down so the keychain-sized shapes can be reused
+    q = p.copy(); q[..., 0] = p[..., 0] / LP_S; q[..., 1] = (p[..., 1] - LP_GY) / LP_S; return q
+
+def _lp_goat_out(p):
+    q = _lp_g(p)
+    d = _smin(ell2(q, (0, 1), 12.5, 14.5), ell2(q, (0, -9), 9.5, 7.5), 4)
+    for s in (1, -1):
+        d = _smin(d, ell2(q, (s * 15.5, 3), 8.0, 4.2, ang=s * 0.35), 2.5)
+        d = _smin(d, _gk_horn(q, s), 1.5)
+    d = _smin(d, rrect2(q, (0, -16.5), (10.5, 2.8), 2.5), 2)
+    d = _smin(d, circ2(q, (0, -21), 3.6), 1.2)
+    return d * LP_S
+
+def _lp_blossom(p, cx, cy, k):
+    d = np.full(p.shape[:-1], np.inf)
+    for i in range(5):
+        a = np.pi / 2 + i * 2 * np.pi / 5
+        d = np.minimum(d, circ2(p, (cx + 4.2 * k * np.cos(a), cy + 4.2 * k * np.sin(a)), 3.5 * k))
+    return d
+
+def _lp_gold(p):
+    q = _lp_g(p)
+    goat = np.minimum.reduce([_gk_horn(q, 1), _gk_horn(q, -1), circ2(q, (0, -21.2), 2.6),
+                              rrect2(q, (0, -16.5), (9.0, 1.7), 1.6)]) * LP_S
+    centres = np.minimum.reduce([circ2(p, (bx, by), 1.9 * k) for bx, by, k in LP_BLOSSOMS])
+    return np.minimum.reduce([_lp_border(p), goat, centres])
+
+def _lp_pink(p):
+    q = _lp_g(p)
+    return np.minimum.reduce([ell2(q, (15.5, 3), 5.2, 2.2, ang=0.35), ell2(q, (-15.5, 3), 5.2, 2.2, ang=-0.35),
+                              circ2(q, (8.2, -5.5), 2.2), circ2(q, (-8.2, -5.5), 2.2)]) * LP_S
+
+def _lp_dark(p):
+    q = _lp_g(p)
+    return _gk_dark(q) * LP_S
+
+def _lp_yellow(p):
+    d = np.minimum.reduce([_lp_blossom(p, bx, by, k) for bx, by, k in LP_BLOSSOMS])
+    return np.maximum(d, -np.minimum.reduce([circ2(p, (bx, by), 1.9 * k) for bx, by, k in LP_BLOSSOMS]))
+
+def _lp_cream(p):
+    return np.maximum(_lp_goat_out(p), -np.minimum.reduce([_lp_gold(p), _lp_pink(p), _lp_dark(p)]))
+
+def goat_plaque(step=0.34):
+    if step > 0.45: step = 0.4
+    def plaque(p): return extrude(_lp_outline(p), p, 0, LP_T)
+    def feat(fn, inset=0.8):
+        def f(p): return extrude(np.maximum(fn(p), _lp_outline(p) + inset), p, LP_D0, LP_D1)
+        return f
+    lo, hi = (-62, -62, 0), (62, 62, LP_D1 + 0.4)
+    parts = []
+    for nm, fn, c in (("plaque", plaque, "#C8302C"), ("gold", feat(_lp_gold), "#E2B24A"), ("goat", feat(_lp_cream), "#FBFBF8"),
+                      ("blossoms", feat(_lp_yellow), "#FFD84D"), ("pink", feat(_lp_pink), "#F4A6B8"), ("dark", feat(_lp_dark), "#2B2E3A")):
+        v, f = mesh(fn, lo, hi, step)
+        parts.append((nm, v, f, c))
+    return dict(parts=parts, print_parts=parts, meta=dict(view=(70, -10), line="decor",
+        print_hint="Print flat as shown, no supports, no brim. 0.2 mm layers, 3 walls, 15% infill. A 4 mm red diamond plaque (116 x 116 mm corner to corner) with raised 1.2 mm details: swap to gold (or white) at layer 18 (3.4 mm), or load the 3MF with an AMS (plaque red; border, horns, collar and blossom centres gold; goat cream; blossoms yellow; ears and cheeks pink; eyes and smile dark), or print it in red only. Hang it from a pin, ribbon or command hook through the 5.6 mm hole in the top corner. A decoration, not a toy."))
+
+CATALOG2["lucky-goat-plaque"] = (goat_plaque, dict(title="Lucky Goat Door Plaque (Lunar New Year)", title_vi="Biển Treo Cửa Dê Con May Mắn", price=1.49,
+    blurb="A red-and-gold diamond plaque for the door or wall at Lunar New Year / Tet 2027 (Year of the Goat): a smiling goat with gold horns, a gold border and yellow apricot blossoms. Prints flat, no supports; optional 6-colour 3MF.",
+    tags=["plaque", "door-sign", "wall-decor", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "goat", "decor", "gift"]))
