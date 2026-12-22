@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-19 08:49",
- "featured": "sculpt-puppy-heart",
+ "updated": "2026-12-22 08:50",
+ "featured": "sculpt-axolotl-heart",
  "toys": [
+  {
+   "slug": "sculpt-axolotl-heart",
+   "title": "Chibi Valentine Axolotl",
+   "title_vi": "K\u1ef3 Gi\u00f4ng \u00d4m Tim",
+   "price": 2.49,
+   "dropped": "2026-12-22",
+   "height_mm": 70.5,
+   "game": "products/sculpt-axolotl-heart/game.bin",
+   "cover": "products/sculpt-axolotl-heart/cover.jpg",
+   "icon": "products/sculpt-axolotl-heart/icon.png",
+   "colour": "#FBFBF8",
+   "look": "axolotl",
+   "featured": true
+  },
   {
    "slug": "sculpt-puppy-heart",
    "title": "Chibi Valentine Puppy",
@@ -14,7 +28,7 @@
    "icon": "products/sculpt-puppy-heart/icon.png",
    "colour": "#F4E9D4",
    "look": "puppy",
-   "featured": true
+   "featured": false
   },
   {
    "slug": "sculpt-panda-heart",

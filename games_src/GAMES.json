@@ -175,6 +175,11 @@
    "id": "caterpillar",
    "artifact": "https://claude.ai/artifact/VQS52Jk7Ayvmenk5R3pVyF",
    "library": "2d"
+  },
+  {
+   "id": "doors",
+   "artifact": "https://claude.ai/artifact/CxJt6n8jnXGqZmvhFtzQix",
+   "library": "2d"
   }
  ]
 }

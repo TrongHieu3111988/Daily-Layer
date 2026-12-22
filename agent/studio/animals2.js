@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
               green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream", lovelotl: "white" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,39 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  lovelotl(s, k) {
+    // chibi Valentine axolotl (our own design): round white body, wide smiling head, three pink gill stalks each side
+    // that end in little magenta hearts, rosy cheeks, a finned tail, and both arms hugging a big red heart
+    k.blob([0, -0.36, 0], 0.36, "white");                                                        // body
+    k.blob([0, 0.04, 0.03], 0.32, "white");                                                      // head
+    k.mirror(sx => k.blob([0.12 * sx, 0.02, 0.05], 0.28, "white"));                              // wide axolotl cheeks
+    // gill stalks, thick enough to print, each ending in a heart
+    k.mirror(sx => {
+      for (const [ang, len] of [[1.15, 0.27], [0.5, 0.29], [-0.14, 0.26]]) {
+        const c = Math.cos(ang), q = Math.sin(ang), a = [0.27 * sx * (ang > 0.8 ? 0.72 : 1), 0.07 + 0.2 * q, -0.02], b = [a[0] + sx * len * c, a[1] + len * q, -0.04];
+        k.line(a, b, 0.065, 0.046, "pink", 10);
+        // heart: two lobes at the outer end, the point towards the head
+        const px = -q * sx, py = c;                                                              // across the stalk
+        for (const m of [1, -1]) for (let t = 0; t <= 1.001; t += 0.2) k.blob([b[0] + sx * c * (0.062 - 0.115 * t) + px * m * 0.055 * (1 - t), b[1] + q * (0.062 - 0.115 * t) + py * m * 0.055 * (1 - t), b[2] + 0.015], 0.05 - 0.016 * t, "magenta");
+      }
+    });
+    k.mirror(sx => { const h = k.hit(0.17 * sx, 0.1); if (h) { k.blob([h.p[0], h.p[1], h.p[2] - 0.005], 0.047, "ink"); k.blob([h.p[0] + 0.012 * sx, h.p[1] + 0.018, h.p[2] + 0.034], 0.015, "white"); } });
+    k.mirror(sx => { const h = k.hit(0.255 * sx, -0.01); if (h) k.paint(h.p, 0.055, "pink"); });   // rosy cheeks
+    k.smile(k.arc(0, 0.035, 0.1, 0.055, Math.PI * 1.12, Math.PI * 1.88, 14), 0.025);             // wide smile
+    // arms round the sides, pink hands holding the heart's edges
+    k.mirror(sx => { k.line([0.27 * sx, -0.2, 0.04], [0.25 * sx, -0.32, 0.26], 0.08, 0.07, "white", 10); k.blob([0.23 * sx, -0.34, 0.31], 0.064, "pink"); });
+    // the heart, one piece with the body
+    const hz = 0.37, hy = -0.32;
+    k.mirror(sx => k.blob([0.085 * sx, hy + 0.05, hz], 0.1, "red"));
+    k.mirror(sx => { for (let t = 0; t <= 1.0001; t += 0.1) k.blob([0.1 * sx * (1 - t), hy + 0.03 - 0.2 * t, hz - 0.01 * t], 0.085 - 0.055 * t, "red"); });
+    k.blob([0, hy - 0.02, hz - 0.02], 0.1, "red");
+    k.mirror(sx => k.paint([0.1 * sx, hy + 0.1, hz + 0.09], 0.022, "pink"));                    // shine on a lobe
+    k.mirror(sx => { k.line([0.16 * sx, -0.64, 0.14], [0.19 * sx, -0.66, 0.29], 0.085, 0.075, "white", 6); k.paint([0.19 * sx, -0.65, 0.36], 0.05, "pink"); });   // feet
+    // tail curling to one side, resting on the bed, with a pink fin ridge
+    k.line([0.05, -0.5, -0.28], [0.27, -0.56, -0.42], 0.13, 0.1, "white", 10);
+    k.line([0.27, -0.56, -0.42], [0.47, -0.57, -0.3], 0.1, 0.055, "white", 10);
+    for (let t = 0; t <= 1; t += 0.08) k.paint([0.08 + 0.38 * t, -0.38 - 0.13 * t, -0.33 - 0.1 * Math.sin(Math.PI * t)], 0.055, "pink");
+  },
   puppy(s, k) {
     // chibi Valentine puppy (our own design): round cream body, long floppy brown ears, a brown patch round one eye,
     // white muzzle with a black button nose, a tiny pink tongue, brown paws hugging a big red heart, and a wagging tail

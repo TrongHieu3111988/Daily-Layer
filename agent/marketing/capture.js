@@ -147,6 +147,28 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Lucky Door Signs: a friend walks up with a red sign; tap the house with the same colour (one wrong house giggles in round 1)
+  async doors(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the walking friend above the Shorts overlay and the URL tag
+    await hold(24); await s.tap("#startBtn"); await hold(6);
+    for (let r = 0; r < 3; r++) {
+      const n = await s.page.evaluate(() => homes.length);
+      for (let k = 0; k < n; k++) {
+        if (k === 0 || r === 0) s.mark("walk");
+        await until(() => running && !busy); await hold(r === 0 ? 16 : 6);
+        const ix = await s.page.evaluate(() => ({ ok: homes.indexOf(order[at]), no: homes.findIndex(o => o !== order[at] && !o.done) }));
+        if (r === 0 && k === 1 && ix.no >= 0) { await s.tap(`.house >> nth=${ix.no}`); s.mark("oops"); await hold(34); }
+        await s.tap(`.house >> nth=${ix.ok}`); await until(() => order[at - 1] && order[at - 1].el.classList.contains("open") && !walker, 80);
+        s.mark("home"); if (k < n - 1) await until(() => walker, 80);
+      }
+      await until(() => homes.every(o => o.el.classList.contains("party")), 80); s.mark("party");
+      const last = r === 2; await until(last ? () => !document.getElementById("over").hidden : () => homes.every(o => !o.done), 200);
+    }
+    await hold(40);
+  },
   // Toy Valentine Mailbox Hugs: tap the heart mailbox, a card flies out with a toy's picture; tap that friend for a hug (one wrong friend giggles in round 1)
   async hugs(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

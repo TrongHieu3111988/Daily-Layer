@@ -1,0 +1,41 @@
+{
+ "id": "doors",
+ "title": "Toy Lucky Door Signs",
+ "hook": "Which house is\nit for?",
+ "captions": {
+  "walk": [
+   "Who's coming?",
+   "Match the colour!",
+   "Another friend!",
+   "More houses!",
+   "Five houses!"
+  ],
+  "oops": [
+   "Not that one!"
+  ],
+  "home": [
+   "Welcome home!",
+   "Knock knock!",
+   "Lucky door!",
+   "Come on in!",
+   "Hello, friend!",
+   "Same colour!",
+   "Home sweet home!",
+   "Lucky again!",
+   "Hooray!",
+   "One more!",
+   "Nearly there!",
+   "Everyone's home!"
+  ],
+  "party": [
+   "Everybody waves!",
+   "What a lucky street!",
+   "Happy New Year!"
+  ]
+ },
+ "yt_title": "Match the house colours! Lunar New Year game for kids #Shorts",
+ "yt_desc": "It's nearly Lunar New Year and every door needs a lucky red sign! A toy friend walks up holding a sign with a coloured border. Find the house with the same colour, tap it, and the sign hops up, the door opens and your friend waves hello. A gentle colour-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #LunarNewYear #Tet2027 #YearOfTheGoat #Colors #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Lucky Door Signs"
+}

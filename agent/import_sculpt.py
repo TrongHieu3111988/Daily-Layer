@@ -30,6 +30,7 @@ def read_stl(p):
     return uq.astype(np.float32), inv.reshape(-1, 3).astype(np.int64)
 
 BLURB = {
+    "lovelotl": "Chibi Valentine axolotl hugging a big red heart: a white body, a wide smile, rosy cheeks and pink gills that end in little hearts. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
     "puppy": "Chibi Valentine puppy hugging a big red heart: long floppy brown ears, a patch round one eye, a button nose, a tiny pink tongue and a wagging tail. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
     "chick": "Round little chick with a tuft, rosy cheeks and orange feet. Sculpted in Sculpt Studio and split by colour for AMS.",
     "bunny": "Soft bunny with tall ears, pink nose and a fluffy tail. One solid piece, colour-split 3MF included.",
@@ -95,7 +96,7 @@ Which file to open:
 - {slug}.stl: single colour.
 
 Colours: {", ".join(names)}.
-Print: 0.12-0.16 mm layers, 3 walls, 10-15% infill, no supports for the body; tree supports only if your slicer flags the chin.
+Print: 0.12-0.16 mm layers, 3 walls, 10-15% infill, no supports for the body; tree supports only if your slicer flags the chin, ears or gills.
 
 Safety: for ages 3+, adult supervision. Prints come out as one solid piece. Not for mouthing or chewing.
 
@@ -113,6 +114,7 @@ License: personal use. Commercial sale of prints requires a Pro Seller membershi
                      parts=[dict(name="body", **rep_body)], colour_parts=[dict(name=c, **reps[c]) for c, *_ in parts],
                      watertight=ok, smooth=True, web=web, preview="preview_fc.bin", preview_face=True,
                      download=f"{slug}_files.zip", cover="cover.jpg", build_seconds=0)
+        if name == "lovelotl": entry["print_hint"] += " The gills reach out sideways: use tree supports under them."
         json.dump(entry, open(os.path.join(d, "entry.json"), "w"), indent=1)
         print(slug, "OK" if ok else "NOT WATERTIGHT", rep_body["triangles"], "painted", rep_paint["triangles"], rep_paint["watertight"], rep_body["size_mm"], round(os.path.getsize(zp) / 1e6, 1), "MB")
 
