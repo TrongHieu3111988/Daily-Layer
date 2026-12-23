@@ -1,0 +1,42 @@
+{
+ "id": "pond",
+ "title": "Toy Axolotl Heart Pond",
+ "hook": "How many hearts\ncan you count?",
+ "captions": {
+  "pop": [
+   "Pop!",
+   "Count them!",
+   "Pop! Again!",
+   "Four friends!",
+   "Up to five!"
+  ],
+  "oops": [
+   "Count again!"
+  ],
+  "n1": [
+   "One heart!"
+  ],
+  "n2": [
+   "1, 2!"
+  ],
+  "n3": [
+   "1, 2, 3!"
+  ],
+  "n4": [
+   "1, 2, 3, 4!"
+  ],
+  "n5": [
+   "1, 2, 3, 4, 5!"
+  ],
+  "party": [
+   "Splash, splash!",
+   "Happy pond!",
+   "So much love!"
+  ]
+ },
+ "yt_title": "How many hearts? Axolotl counting game for kids #Shorts",
+ "yt_desc": "Pop! A little axolotl jumps out of the pond with hearts on its gills. Count them, then tap the lily pad with the same number and your toy friend catches every one. A gentle 1 to 5 counting game for Valentine's Day, easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #Axolotl #Counting #ValentinesDay #LearnToCount #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Axolotl Heart Pond"
+}

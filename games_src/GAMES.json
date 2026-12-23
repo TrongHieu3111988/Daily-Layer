@@ -180,6 +180,11 @@
    "id": "doors",
    "artifact": "https://claude.ai/artifact/CxJt6n8jnXGqZmvhFtzQix",
    "library": "2d"
+  },
+  {
+   "id": "pond",
+   "artifact": "https://claude.ai/artifact/85h5FfNZkkNUCAmJXd5pX5",
+   "library": "2d"
   }
  ]
 }

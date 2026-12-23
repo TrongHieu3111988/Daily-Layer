@@ -1797,3 +1797,186 @@ def goat_plaque(step=0.34):
 CATALOG2["lucky-goat-plaque"] = (goat_plaque, dict(title="Lucky Goat Door Plaque (Lunar New Year)", title_vi="Biển Treo Cửa Dê Con May Mắn", price=1.49,
     blurb="A red-and-gold diamond plaque for the door or wall at Lunar New Year / Tet 2027 (Year of the Goat): a smiling goat with gold horns, a gold border and yellow apricot blossoms. Prints flat, no supports; optional 6-colour 3MF.",
     tags=["plaque", "door-sign", "wall-decor", "lunar-new-year", "tet", "chinese-new-year", "year-of-the-goat", "goat", "decor", "gift"]))
+
+# ---------- Valentine Wiggle Pals (print-in-place, Valentine 2027, 2026-12-23) ----------
+# Four face-up animal friends (bear, bunny, kitty, puppy), each a smiling head, a tummy with a raised heart, a lower body
+# with two feet and a heart tail, on the same captured bicone pins as the Rainbow Wiggle Snake (45-degree overhangs,
+# 0.55 mm clearance). Everything stands flat on the bed: ears, arms and feet are low flat shapes, so no supports.
+VP_HC = (13.6, 12.6)                                   # head half-width (across y) and half-length (along x)
+VP_J = [19.0, 38.5, 55.5]                              # joints along x; the head's centre is x = 0, ears towards -x
+VP_TIP = VP_J[-1] + 17.0
+VP_H, VP_D0, VP_D1 = 10.0, 9.4, 10.9
+VP_Y = {"bear": -51.0, "bunny": -17.0, "kitty": 17.0, "puppy": 51.0}
+VP_COL = {"bear": "#B8834F", "bunny": "#FBFBF8", "kitty": "#F4A6B8", "puppy": "#F4E3C2"}
+VP_ACC = {"white": "#FFFFFF", "rose": "#E8576E", "dark": "#2B2E3A", "brown": "#7A4E33", "red": "#D92F3F"}
+
+def _vp_uv(p):                                         # face frame: u across, v up (towards the ears)
+    return np.stack([p[..., 1], -p[..., 0], p[..., 2]], -1)
+
+def _vp_ears(q, kind, inner=False):
+    if kind == "bear":
+        r = 5.0 if not inner else 2.7
+        return np.minimum(circ2(q, (9.8, 11.2), r), circ2(q, (-9.8, 11.2), r))
+    if kind == "bunny":
+        a, b = (3.9, 9.5) if not inner else (1.9, 6.4)
+        return np.minimum(ell2(q, (6.6, 18.6), a, b, ang=-0.16), ell2(q, (-6.6, 18.6), a, b, ang=0.16))
+    if kind == "kitty":
+        d = np.full(q.shape[:-1], np.inf)
+        for s in (1, -1):
+            pts = np.array([(s * 3.8, 10.0), (s * 12.0, 6.0), (s * 11.6, 17.0)]) if not inner else \
+                  np.array([(s * 7.6, 11.4), (s * 11.0, 10.0), (s * 10.9, 14.6)])
+            if s < 0: pts = pts[::-1]
+            d = np.minimum(d, poly2(q, pts) - (1.4 if not inner else 0.4))
+        return d
+    d = np.full(q.shape[:-1], np.inf)                  # puppy: floppy ears hanging down the sides of the head
+    if not inner:
+        for s in (1, -1): d = np.minimum(d, np.minimum(cap2(q, (s * 10.5, 9.0), (s * 15.2, 4.0), 3.6), cap2(q, (s * 15.2, 4.0), (s * 16.0, -4.0), 3.6)))
+    return d
+
+def _vp_head2(q): return ell2(q, (0, 0), *VP_HC)
+
+def _vp_face(q, kind):
+    """2D colour layers of the face, all inside the flat top of the head: {colour: sdf}, first listed wins"""
+    eyes = np.minimum(ell2(q, (4.9, 2.6), 1.75, 2.2), ell2(q, (-4.9, 2.6), 1.75, 2.2))
+    eyes = np.maximum(eyes, -np.minimum(circ2(q, (5.5, 3.5), 0.65), circ2(q, (-4.3, 3.5), 0.65)))
+    smile = np.minimum(*[np.maximum(np.abs(circ2(q, (s * 1.45, -3.2), 1.45)) - 0.5, q[..., 1] + 3.2) for s in (1, -1)])
+    nose = ell2(q, (0, -1.2), 1.7, 1.15)
+    stem = cap2(q, (0, -1.6), (0, -3.2), 0.45)
+    dark = np.minimum.reduce([eyes, smile, stem])
+    rose = np.minimum(circ2(q, (8.4, -2.2), 1.9), circ2(q, (-8.4, -2.2), 1.9))
+    white = ell2(q, (0, -2.8), 5.0, 3.5)
+    out = {}
+    if kind in ("bear", "puppy"): dark = np.minimum(dark, nose)
+    else: rose = np.minimum(rose, nose); dark = np.maximum(dark, -(nose - 0.35))
+    if kind == "kitty":
+        for s in (1, -1):
+            for dy in (0.9, -5.0): dark = np.minimum(dark, cap2(q, (s * 8.0, dy - (0.0 if dy > 0 else -0.2)), (s * 10.6, dy + (0.6 if dy > 0 else -0.4)), 0.5))
+    out["dark"] = dark; out["rose"] = rose
+    if kind != "bunny": out["white"] = white
+    if kind == "puppy": out["brown"] = ell2(q, (-5.0, 3.0), 3.7, 4.2, ang=0.15)
+    return out
+
+def _vp_heart(p, cx, k):                               # a small raised heart, the right way up for the face
+    return _hb_heart(np.stack([p[..., 1] / k, -(p[..., 0] - cx) / k, p[..., 2]], -1), a=10.0, cy=-2.5) * k
+
+def _vp_parts(p, kind, i):
+    """(solids added to segment i, accent solids {colour: region}); every accent region is cut from the finished segment"""
+    q = _vp_uv(p); add, acc = [], {}
+    def put(nm, s): acc[nm] = s if nm not in acc else np.minimum(acc[nm], s)
+    def layers(ls, z0, z1):                            # raised colour details; earlier layers win where they overlap
+        taken = None
+        for nm, d in ls:
+            dd = d if taken is None else np.maximum(d, -taken)
+            add.append(extrude(d, p, z0 - 0.4, z1)); put(nm, np.maximum(dd, z0 - p[..., 2]))
+            taken = d if taken is None else np.minimum(taken, d)
+    if i == 0:
+        ear = _vp_ears(q, kind); eh = 7.5 if kind == "puppy" else 6.5
+        add.append(_hc_ext(ear, p, h=eh, r=1.6))
+        if kind == "puppy": put("brown", np.maximum(ear, -(_vp_head2(q) - 0.0)))
+        else:
+            inn = np.maximum(_vp_ears(q, kind, True), -(_vp_head2(q) - 0.9))
+            layers([("white" if kind == "bear" else "rose", inn)], eh - 0.6, eh + 0.8)
+        face = _vp_face(q, kind); inset = _vp_head2(q) + 1.9
+        layers([(nm, np.maximum(d, inset)) for nm, d in face.items()], VP_D0, VP_D1)
+    elif i == 1:                                       # tummy: two stubby arms and a raised heart
+        for s in (1, -1): add.append(_hc_ext(cap2(p, (VP_J[0] + 6.0, s * 7.0), (VP_J[0] + 9.6, s * 12.2), 2.9), p, h=6.5, r=1.6))
+        layers([("red", _vp_heart(p, VP_J[0] + 9.9, 0.36))], VP_D0, VP_D1)
+    elif i == 2:                                       # lower body: two feet with toe pads
+        for s in (1, -1):
+            c = (VP_J[1] + 9.0, s * 11.0)
+            add.append(_hc_ext(np.minimum(circ2(p, c, 4.2), cap2(p, (VP_J[1] + 7.0, s * 6.0), c, 3.4)), p, h=6.5, r=1.6))
+            layers([("rose" if kind != "bear" else "white", circ2(p, c, 2.1))], 5.9, 7.3)
+    return add, acc
+
+def _vp_seg(p, kind, i):
+    n = len(VP_J)
+    x0 = VP_J[i - 1] if i > 0 else -40.0
+    x1 = VP_J[i] if i < n else VP_TIP + 1.0
+    if i == 0: plan = np.minimum(_vp_head2(_vp_uv(p)), rrect2(p, (VP_J[0] - 5.0, 0), (5.0, 5.0), 1.0))
+    elif i < n: plan = np.minimum(rrect2(p, ((x0 + 1.5 + x1 - 5.0) / 2, 0), ((x1 - x0 - 6.5) / 2, 8.6 if i == 1 else 8.0), 3.6), rrect2(p, (x1 - 5.0, 0), (5.0, 5.0), 1.0))
+    else: plan = _hc_heart2(p, x0, VP_TIP, 6.2, lx=5.4)
+    plan = np.maximum(plan, np.maximum(x0 - p[..., 0], p[..., 0] - x1))
+    s = _hc_ext(plan, p)
+    add, _ = _vp_parts(p, kind, i)
+    if add: s = np.minimum(s, np.minimum.reduce(add))
+    if i < n:
+        s = np.minimum(s, _hc_ext(circ2(p, (x1, 0), SNK_WRAP), p))
+        cav = np.minimum(_wf_pin(p, x1) - SNK_CLR, circ2(p, (x1, 0), 2.0 + SNK_CLR))
+        slot = np.abs(np.arctan2(p[..., 1], p[..., 0] - x1)) - np.radians(50)
+        s = diff(s, cav, slot)
+    if i > 0:
+        s = diff(s, circ2(p, (x0, 0), SNK_WRAP + SNK_CLR))
+        pin = np.maximum(_wf_pin(p, x0), _hc_ext(circ2(p, (x0, 0), 6.0), p))
+        neck = extrude(rrect2(p, (x0 + 3.8, 0), (3.8, 1.6), 0.5), p, 2.4, 6.6)
+        s = union(s, pin, neck)
+    return s
+
+def _vp_range(i):
+    n = len(VP_J)
+    return (VP_J[i - 1] - 7.0) if i > 0 else -32.0, (VP_J[i] + 7.5) if i < n else VP_TIP + 2.0
+
+def _vp_sdf(kind, segs, part=None):
+    """part None: everything; "body": the animal's own colour; an accent name: that colour's region (the heart tail is red)"""
+    n = len(VP_J)
+    def f(P):
+        sh = P.shape[:-1]; Q = P.reshape(-1, 3); out = np.full(len(Q), 50.0)
+        for i in segs:
+            a, b = _vp_range(i); m = (Q[:, 0] > a - 0.5) & (Q[:, 0] < b + 0.5)
+            if not m.any(): continue
+            s = _vp_seg(Q[m], kind, i)
+            if part is not None:
+                acc = _vp_parts(Q[m], kind, i)[1] if i < n else {}
+                if i == n: s = s if part == "red" else np.full(len(s), 50.0)
+                elif part == "body": s = diff(s, *acc.values()) if acc else s
+                else: s = np.maximum(s, acc[part]) if part in acc else np.full(len(s), 50.0)
+            out[m] = np.minimum(out[m], s)
+        return out.reshape(sh)
+    return f
+
+def _vp_mesh(fn, lo, hi, step):
+    try: return mesh(fn, lo, hi, step)
+    except (ValueError, RuntimeError): return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)   # this colour is not on this friend
+
+def _vp_friend(args):
+    """One friend: (print mesh, {colour: mesh} straight, {colour: [mesh]} posed for the shop preview)."""
+    k, kind, y, step = args
+    n = len(VP_J) + 1
+    lo, hi = (-30.0, -21.0, 0.0), (VP_TIP + 1.0, 21.0, VP_D1 + 0.6)
+    off = np.array([0, y, 0], np.float32); names = ["body"] + list(VP_ACC)
+    straight, posed = [], []
+    prn = step <= 0.3                                      # build.py calls again with a coarser step just for the shop preview
+    v, f = mesh(_vp_sdf(kind, range(n)), lo, hi, step) if prn else (np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64))
+    for nm in names if prn else []:
+        pv, pf = _vp_mesh(_vp_sdf(kind, range(n), nm), lo, hi, step)
+        if len(pf): straight.append((kind if nm == "body" else nm, pv + off, pf))
+    T = np.eye(3); bend = [0, 13, -20, 24] if k % 2 else [0, -13, 20, -24]
+    for i in range(0 if prn else n):
+        if i > 0:
+            jx = VP_J[i - 1]; c, s_ = np.cos(np.radians(bend[i])), np.sin(np.radians(bend[i]))
+            T = T @ np.array([[c, -s_, jx - c * jx], [s_, c, -s_ * jx], [0, 0, 1]])
+        a, b = _vp_range(i)
+        for nm in names:
+            sv, sf = _vp_mesh(_vp_sdf(kind, [i], nm), (a - 1, lo[1], 0), (b + 1, hi[1], hi[2]), 0.6)
+            if not len(sf): continue
+            xy = np.c_[sv[:, :2], np.ones(len(sv))] @ T.T
+            posed.append((kind if nm == "body" else nm, np.c_[xy[:, 0], xy[:, 1] + (k - 1.5) * 41.0, sv[:, 2]], sf))
+    return (kind, v + off, f, VP_COL[kind]), straight, posed
+
+def valentine_wiggle_pals(step=0.3):   # keep the print mesh at 0.3: a 0.4 mm grid bridges the 0.55 mm joint gaps on the diagonal (the shell check caught it)
+    from multiprocessing import get_context
+    n = len(VP_J) + 1
+    with get_context("fork").Pool(4) as pool: res = pool.map(_vp_friend, [(k, kind, y, step) for k, (kind, y) in enumerate(VP_Y.items())])
+    cols = {**VP_COL, **VP_ACC}
+    def merge(lists):
+        d = {}
+        for nm, v, f in (t for l in lists for t in l):
+            a, b = d.get(nm, (np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)))
+            d[nm] = (np.concatenate([a, v]).astype(np.float32), np.concatenate([b, f + len(a)]))
+        return [(nm, v - np.array([25.0, 0, 0], np.float32), f, cols[nm]) for nm, (v, f) in d.items()]
+    return dict(parts=merge(r[2] for r in res), print_parts=[r[0] for r in res], expect_shells=4 * n, colour_3mf=merge(r[1] for r in res),
+                meta=dict(view=(62, -90), line="print-in-place",
+                          print_hint="Four wiggle friends on one plate (or print one at a time). Print-in-place, flat on the bed, no supports, no assembly: each has a head, two body pieces and a heart tail on 3 captured pins, 45-degree overhangs only, 0.55 mm clearance. 0.2 mm layers, 2 walls, PLA. One STL per friend for a single colour each, plus a 3MF pre-split by colour for AMS. Copy friends on the plate for a class set. Flex each joint gently after printing. Contains small parts: not for children under 3."))
+
+CATALOG2["valentine-wiggle-pals"] = (valentine_wiggle_pals, dict(title="Valentine Wiggle Pals (4 minis)", title_vi="Bộ 4 Bạn Uốn Éo Valentine", price=2.49,
+    blurb="Four articulated Valentine animals that print in one piece each: a bear, a bunny, a kitty and a puppy with a heart on the tummy and a heart for a tail. Made for class exchanges: no supports, no assembly.",
+    tags=["flexi", "print-in-place", "fidget", "valentine", "valentines-day", "class-exchange", "heart", "bear", "bunny", "cat", "dog", "kids"]))

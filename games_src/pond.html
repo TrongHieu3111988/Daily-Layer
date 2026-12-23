@@ -1,0 +1,223 @@
+<title>Toy Axolotl Heart Pond</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Axolotl Heart Pond: an axolotl pops up with 1 to 5 hearts on its gills; tap the lily pad that shows the same number of hearts. */
+.stage{position:relative;background:radial-gradient(ellipse at 22% 30%,rgba(255,255,255,.35) 0 26px,transparent 27px) 0 0/190px 120px,radial-gradient(ellipse at 70% 70%,rgba(255,255,255,.22) 0 16px,transparent 17px) 0 0/150px 100px,linear-gradient(#BFEBF2,#7FD0E6 45%,#5BB6DA);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#173A5E,#1B4E74 45%,#14405F)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#173A5E,#1B4E74 45%,#14405F)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--ink);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+@media (max-width:520px){.say{font-size:19px;min-height:62px;justify-content:center;width:94%}}
+.axo{position:absolute;pointer-events:none;overflow:hidden}
+.axo .up{position:absolute;inset:0;transform:translateY(105%)}
+.axo svg,.fly svg{width:100%;height:100%;display:block;overflow:visible}
+.pool{position:absolute;pointer-events:none;border-radius:50%;background:#9ADCEB;border:4px solid rgba(255,255,255,.85);box-shadow:inset 0 5px 0 rgba(27,37,71,.14)}
+:root[data-theme="dark"] .pool{background:#1E587F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pool{background:#1E587F}}
+.ring{position:absolute;pointer-events:none;border:4px solid rgba(255,255,255,.75);border-radius:50%}
+.pad{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 80%}
+.pad:active{transform:scale(.97)}
+.pad svg{width:100%;height:100%;display:block;overflow:visible}
+.pad .leaf{position:absolute;inset:0}
+.pad .toy{position:absolute;left:21%;top:0;width:58%;height:66%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.pad .card{all:unset;position:absolute;left:14%;top:63%;width:72%;height:33%;pointer-events:none}
+.pad.nope .toy{animation:nope .55s ease-in-out}
+.pad.yes .toy{animation:hop .7s ease-in-out 2}
+.pad.party .toy{animation:hop .7s ease-in-out infinite}
+.pad.done .card{opacity:.95}
+.pad.glow{animation:glowb 1s ease-in-out infinite}
+.pad.hint{animation:wig .8s ease-in-out infinite}
+.fly{position:fixed;z-index:45;pointer-events:none;left:0;top:0;transform-origin:0 0}
+.drop{position:fixed;left:0;top:0;width:14px;height:18px;margin:-9px 0 0 -7px;pointer-events:none;z-index:44;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;background:#D9F6FF;border:2px solid #1B2547}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg) scale(1.04)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-16%) rotate(-5deg)}60%{transform:none}80%{transform:translateY(-8%) rotate(5deg)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 0 0 #FFE14D)}50%{filter:drop-shadow(0 0 12px #FFE14D) drop-shadow(0 0 5px #FFE14D)}}
+@media (prefers-reduced-motion:reduce){.pad.nope .toy,.pad.yes .toy,.pad.party .toy,.pad.hint,.pad.glow{animation:none}.pad.hint,.pad.glow{outline:4px solid #FFB400;border-radius:18px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Axolotl Heart Pond</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.5 2 5.4 4.3 3.4 7 3.4c2.1 0 3.9 1.1 5 3 1.1-1.9 2.9-3 5-3 2.7 0 5 2 5 5.1 0 4-3 7.5-10 12.500z" fill="#E8455C" stroke="#1B2547" stroke-width="2.2" stroke-linejoin="round"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Splash! Who has the hearts?</h2>
+    <p data-t="introP">A little axolotl pops up with hearts on its gills. Count them, then tap the lily pad with the same number of hearts. Your friend catches them all!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">To the pond!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">The whole pond is full of love!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Axolotl Heart Pond", back: "Back", sound: "Sound on or off", introH: "Splash! Who has the hearts?", introP: "A little axolotl pops up with hearts on its gills. Count them, then tap the lily pad with the same number of hearts. Your friend catches them all!", start: "To the pond!", again: "Play again", home: "More games",
+  next: "How many hearts? Tap the same number!", yay: (n, k) => n + " caught " + (k === 1 ? "1 heart!" : k + " hearts!"), nope: n => n + " giggles: count again!", party: "Splash, splash! Happy pond!", padOf: (n, k) => n + " on a lily pad with " + k + (k === 1 ? " heart" : " hearts"),
+  overH: "The whole pond is full of love!", overP: n => "You counted and shared " + n + " hearts with your toy friends. Happy Valentine's Day!" };
+K.words.vi = { title: "Hồ Trái Tim Kỳ Giông", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Tõm! Ai có trái tim nào?", introP: "Bạn kỳ giông nhỏ ngoi lên với những trái tim trên mang. Đếm xem có mấy trái tim rồi chạm vào lá sen có cùng số trái tim. Bạn đồ chơi sẽ bắt hết!", start: "Ra hồ thôi!", again: "Chơi lại", home: "Trò khác",
+  next: "Có mấy trái tim? Chạm lá sen cùng số nhé!", yay: (n, k) => n + " bắt được " + k + " trái tim!", nope: n => n + " cười khúc khích: đếm lại nào!", party: "Tõm, tõm! Cả hồ vui quá!", padOf: (n, k) => n + " trên lá sen có " + k + " trái tim",
+  overH: "Cả hồ ngập tràn yêu thương!", overP: n => "Bé đã đếm và tặng " + n + " trái tim cho các bạn đồ chơi. Chúc mừng ngày Valentine!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547", NOTES = [523, 587, 659, 698, 784];
+const HP = "M0 9C-7 4-10 .5-10-3.5-10-6.6-7.7-8.6-5-8.6-2.9-8.6-1.1-7.5 0-5.6 1.1-7.5 2.9-8.6 5-8.6 7.7-8.6 10-6.6 10-3.5 10 .5 7 4 0 9Z";
+const HEART = (x, y, s, cls = "") => `<path class="${cls}" d="${HP}" transform="translate(${x} ${y}) scale(${s})" fill="#E8455C" stroke="${INK}" stroke-width="${(3.2 / s).toFixed(2)}" stroke-linejoin="round"/>`;
+// gill tips, filled left-right from the top so the hearts are easy to count
+const TIPS = [[58, 22], [142, 22], [28, 58], [172, 58], [34, 97], [166, 97]], ROOTS = [[78, 50], [122, 50], [66, 68], [134, 68], [70, 86], [130, 86]];
+// our own axolotl (viewBox 0 0 200 150): white head, pink feathery gills; n of the gills hold a heart
+function axoSVG(n) {
+  return `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="140" rx="42" ry="40" fill="#FBFBF8" stroke="${INK}" stroke-width="4.5"/>
+  ${TIPS.map(([x, y], i) => `<path d="M${ROOTS[i][0]} ${ROOTS[i][1]}L${x} ${y}" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M${ROOTS[i][0]} ${ROOTS[i][1]}L${x} ${y}" stroke="#FF8FB8" stroke-width="9.5" stroke-linecap="round"/>`).join("")}
+  <ellipse cx="100" cy="74" rx="48" ry="39" fill="#FBFBF8" stroke="${INK}" stroke-width="4.5"/>
+  <circle cx="81" cy="70" r="6" fill="${INK}"/><circle cx="119" cy="70" r="6" fill="${INK}"/><circle cx="79" cy="67.5" r="2.2" fill="#fff"/><circle cx="117" cy="67.5" r="2.2" fill="#fff"/>
+  <ellipse cx="69" cy="84" rx="7" ry="4.5" fill="#FFB3CC"/><ellipse cx="131" cy="84" rx="7" ry="4.5" fill="#FFB3CC"/><path d="M84 84Q100 99 116 84" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${TIPS.slice(0, n).map(([x, y]) => HEART(x, y, 1.75, "h")).join("")}</svg>`;
+}
+const LEAF = `<svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="107" rx="67" ry="32" fill="rgba(20,64,95,.28)"/><path d="M70 100L115.3 77.4A64 32 0 1 1 86.6 69.1Z" fill="#5CC46B" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><path d="M62 98L16 92M66 95L46 76M62 104L24 116M78 102L124 104" stroke="#3FA452" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>`;
+// the number card in front of each friend: 1 to 5 hearts in a row
+function cardSVG(n) { const s = [1, 1, 1, 0.92, 0.78][n - 1], g = [24, 24, 24, 22.5, 18.4][n - 1]; return `<svg viewBox="0 0 104 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="2" y="5" width="100" height="36" rx="13" fill="#FFFFFF" stroke="${INK}" stroke-width="4"/>${Array.from({ length: n }, (_, i) => HEART(52 + (i - (n - 1) / 2) * g, 23, s)).join("")}</svg>`; }
+let toys = [], round = 0, pads = [], order = [], at = 0, total = 0, misses = 0, running = false, busy = false, timers = [], idle = null, axo = null, pool = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function anim(el, frames, opt) { return new Promise(res => { if (K.CALM || !el.animate) { res(); return; } const a = el.animate(frames, opt); a.onfinish = () => res(); a.oncancel = () => res(); }); }
+function splash(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "drop"; document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 200, vy = -130 - Math.random() * 130, t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; if (t > .95) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t}px,${y + vy * t + 260 * t * t}px)`; c.style.opacity = t > .7 ? (.95 - t) / .25 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+function ripple(x, y, w) {   // rings spreading on the water, in room coordinates
+  if (K.CALM) return;
+  for (const d of [0, 220]) { const r = document.createElement("div"); r.className = "ring"; Object.assign(r.style, { left: (x - w / 2) + "px", top: (y - w * .14) + "px", width: w + "px", height: w * .28 + "px", opacity: 0 }); document.getElementById("room").appendChild(r);
+    anim(r, [{ transform: "scale(.3)", opacity: .9 }, { transform: "scale(1.25)", opacity: 0 }], { duration: 900, delay: d, easing: "ease-out" }).then(() => r.remove()); }
+}
+function layout() {
+  const rm = document.getElementById("room"), W = rm.clientWidth, H = rm.clientHeight, n = pads.length, ah = Math.min(H * 0.34, 250, W * 0.6), aw = ah * 200 / 150;
+  if (axo) { Object.assign(axo.style, { width: aw + "px", height: ah + "px", left: (W - aw) / 2 + "px", top: "4px" }); axo.home = [W / 2, ah]; axo.w = aw; Object.assign(pool.style, { width: aw * .56 + "px", height: aw * .13 + "px", left: (W - aw * .56) / 2 + "px", top: (ah - aw * .065) + "px" }); }
+  const top0 = ah + 14, avail = H - top0 - 6;
+  let cols = n, rows = 1, w = 0;   // the arrangement that gives the biggest lily pads for small fingers
+  for (let c = 1; c <= n; c++) { const rr = Math.ceil(n / c), ww = Math.min((W - 12) / c - 8, avail / rr - 6, 220); if (ww > w + 1) { w = ww; cols = c; rows = rr; } }
+  w = Math.max(60, w); const gap = Math.max(2, Math.min(18, (avail - rows * w) / (rows + 1))), y0 = top0 + Math.max(0, (avail - rows * w - (rows - 1) * gap) / 2);
+  pads.forEach((s, i) => {
+    const r = Math.floor(i / cols), inRow = Math.min(cols, n - r * cols), k = i - r * cols, x = W / 2 + (k - (inRow - 1) / 2) * Math.min(W / inRow, w + 36);
+    Object.assign(s.el.style, { width: w + "px", height: w + "px", left: (x - w / 2) + "px", top: (y0 + r * (w + gap)) + "px" });
+  });
+}
+function nudge() { clearTimeout(idle); idle = setTimeout(() => { if (!running || busy) return; const s = order[at]; if (s) s.el.classList.add("hint"); }, 6000); }
+function deal() {
+  const list = shuffle(toys), n = Math.min(ROUNDS[round], list.length), nums = shuffle([1, 2, 3, 4, 5].slice(0, n)); at = 0;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  axo = document.createElement("div"); axo.className = "axo"; axo.innerHTML = '<div class="up"></div>'; rm.appendChild(axo);
+  pool = document.createElement("div"); pool.className = "pool"; rm.appendChild(pool);
+  pads = nums.map((k, i) => {
+    const t = list[i], b = document.createElement("button"); b.type = "button"; b.className = "pad";
+    b.innerHTML = `<span class="leaf">${LEAF}</span><img class="toy" alt="" draggable="false"><span class="card">${cardSVG(k)}</span>`;
+    b.querySelector("img").src = t.img.src; b.setAttribute("aria-label", K.t("padOf", K.toyName(t), k)); rm.appendChild(b);
+    const o = { el: b, toy: t, n: k, done: false }; b.onclick = () => pick(o); return o;
+  });
+  order = shuffle(pads); layout(); popUp();
+}
+async function popUp() {
+  busy = true; misses = 0; const s = order[at], up = axo.firstChild, me = axo;
+  up.innerHTML = axoSVG(s.n); up.style.transform = "translateY(105%)"; say("next"); ripple(axo.home[0], axo.home[1], axo.w * .9); K.sfx.pop();
+  await anim(up, [{ transform: "translateY(105%)" }, { transform: "translateY(-3%)", offset: .7 }, { transform: "translateY(5%)" }], { duration: 750, easing: "ease-out" });
+  if (!running || me !== axo) return;
+  up.style.transform = "translateY(5%)"; busy = false; nudge();
+}
+async function pick(s) {
+  if (!running || busy) return;
+  if (s.done) { K.sfx.pop(); s.el.classList.remove("yes"); void s.el.offsetWidth; s.el.classList.add("yes"); return; }   // friends with their hearts love to hop again
+  clearTimeout(idle); const want = order[at];
+  if (s !== want) {
+    misses++; s.el.classList.remove("nope"); void s.el.offsetWidth; s.el.classList.add("nope"); K.sfx.boing(); say("nope", K.toyName(s.toy));
+    if (misses >= 2) want.el.classList.add("glow");
+    nudge(); return;
+  }
+  busy = true; pads.forEach(o => o.el.classList.remove("glow", "hint", "nope"));
+  const me = axo, hs = [...axo.querySelectorAll(".h")], img = s.el.querySelector(".toy").getBoundingClientRect(), tx = img.left + img.width / 2, ty = img.top + img.height * .55;
+  await Promise.all(hs.map(async (h, i) => {   // the hearts fly over one by one, counted aloud by a rising scale
+    await wait(i * 230); if (!running || me !== axo) return;
+    const a = h.getBoundingClientRect(), z = a.width; h.style.visibility = "hidden"; K.sfx.note(NOTES[i]);
+    const f = document.createElement("div"); f.className = "fly"; f.style.width = f.style.height = z + "px"; f.innerHTML = `<svg viewBox="-12 -12 24 24">${HEART(0, 0, 1).replace(/stroke-width="[^"]*"/, 'stroke-width="2"')}</svg>`; document.body.appendChild(f);
+    await anim(f, [{ transform: `translate(${a.left}px,${a.top}px)` }, { transform: `translate(${(a.left + tx) / 2}px,${Math.min(a.top, ty) - 26}px) scale(1.25)`, offset: .45 }, { transform: `translate(${tx - z / 2}px,${ty - z / 2}px) scale(.7)` }], { duration: 620, easing: "ease-in-out", fill: "forwards" });
+    f.remove(); total++; document.getElementById("count").textContent = total;
+  }));
+  if (!running || me !== axo) return;
+  s.done = true; at++; s.el.classList.add("done", "yes"); K.sfx.chime(); splash(tx, img.bottom, 9); say("yay", K.toyName(s.toy), s.n);
+  const up = axo.firstChild; await wait(900); if (!running || me !== axo) return;
+  await anim(up, [{ transform: "translateY(5%)" }, { transform: "translateY(-4%)", offset: .3 }, { transform: "translateY(105%)" }], { duration: 480, easing: "ease-in" });
+  if (!running || me !== axo) return;
+  up.style.transform = "translateY(105%)"; ripple(axo.home[0], axo.home[1], axo.w * .9);
+  if (at >= order.length) {
+    say("party"); K.sfx.tada(); pads.forEach(o => { o.el.classList.remove("yes"); o.el.classList.add("party"); const r = o.el.getBoundingClientRect(); splash(r.left + r.width / 2, r.top + r.height * .7, 5); });
+    await wait(2300); if (!running) return;
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else { await wait(250); if (running && me === axo) popUp(); }
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // free play: every pond earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", total);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  const all = list.filter(t => t.img); toys = all.filter(t => t.look !== "axolotl"); if (toys.length < 5) toys = all;   // axolotls from the shop are the star in the water, not on the pads
+  if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; total = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+new ResizeObserver(() => { if (pads.length) layout(); }).observe(document.getElementById("room"));
+K.initBar(); K.onLang = () => {
+  if (running && !busy && order[at]) say("next");
+  pads.forEach(s => s.el.setAttribute("aria-label", K.t("padOf", K.toyName(s.toy), s.n)));
+  if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", total); }
+}; K.applyWords();
+let artRun = 0;
+function introArt(list) {
+  const me = ++artRun;
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#8FD8EA"; x.beginPath(); x.ellipse(200, 196, 194, 60, 0, 0, 7); x.fill();
+  const t = (list || []).find(o => o.img && o.look !== "axolotl");
+  const draw = (svg, X, Y, w, h, then) => { const im = new Image(); im.onload = () => { if (me !== artRun) return; x.drawImage(im, X, Y, w, h); then && then(); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `)); };
+  draw(axoSVG(3), 6, 34, 216, 162, () => { x.fillStyle = "#B9E9F3"; x.strokeStyle = "#fff"; x.lineWidth = 4; x.beginPath(); x.ellipse(114, 196, 62, 13, 0, 0, 7); x.fill(); x.stroke(); }); draw(LEAF, 214, 64, 176, 176, () => { if (t) x.drawImage(t.img, 252, 58, 102, 116); draw(cardSVG(3), 240, 172, 126, 56); });
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

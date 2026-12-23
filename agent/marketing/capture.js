@@ -169,6 +169,29 @@ const DIRECTORS = {
     }
     await hold(40);
   },
+  // Toy Axolotl Heart Pond: an axolotl pops up with 1 to 5 hearts; tap the lily pad with the same number (one wrong pad giggles in round 1)
+  async pond(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the lily pads above the Shorts overlay and the URL tag
+    await hold(24); await s.tap("#startBtn"); await hold(4);
+    for (let r = 0; r < 3; r++) {
+      const n = await s.page.evaluate(() => pads.length);
+      for (let k = 0; k < n; k++) {
+        if (k === 0 || r === 0) s.mark("pop");
+        await until(() => running && !busy); await hold(r === 0 ? 18 : 7);
+        const ix = await s.page.evaluate(() => ({ ok: pads.indexOf(order[at]), no: pads.findIndex(o => o !== order[at] && !o.done), n: order[at].n }));
+        if (r === 0 && k === 1 && ix.no >= 0) { await s.tap(`.pad >> nth=${ix.no}`); s.mark("oops"); await hold(32); }
+        await s.tap(`.pad >> nth=${ix.ok}`); await hold(6); s.mark("n" + ix.n);
+        const done = await s.page.evaluate(() => at); for (let i = 0; i < 90 && await s.page.evaluate(() => at) === done; i++) await fr();
+        if (k < n - 1) { await until(() => axo.firstChild.style.transform === "translateY(105%)", 80); }
+      }
+      await until(() => pads.every(o => o.el.classList.contains("party")), 90); s.mark("party");
+      const last = r === 2; await until(last ? () => !document.getElementById("over").hidden : () => pads.every(o => !o.done), 200);
+    }
+    await hold(40);
+  },
   // Toy Valentine Mailbox Hugs: tap the heart mailbox, a card flies out with a toy's picture; tap that friend for a hug (one wrong friend giggles in round 1)
   async hugs(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
