@@ -18,6 +18,8 @@ The shop's generator code lives inside the artifact under `agent/` as `.txt` fil
 - Put `catalog.json` and `journal.json` in `site/`. Put the `.py.txt` files in `gen/` with the `.txt` dropped.
 - Tools available in the cloud workspace without installs: numpy, scikit-image, scipy, Pillow. Package registries and Blender downloads are blocked, so build with `forge.py` (implicit shapes + marching cubes) and `revolve.py` (lathe profiles).
 
+- Quicker and complete: `python3 gen/restore_site.py repo/public site` rebuilds `site/` from the website copy (the claude.ai copy is full and lags behind). Added 2026-12-24.
+
 ## Page source
 - Both shop pages are generated from one source: `agent/shop_src.html.txt` (save as `site_src/shop.html`) and `agent/build_shop.py.txt` (save as `site_src/build_shop.py`). Run `python3 site_src/build_shop.py` from the workspace root after cloning the repo; it writes `site/index.html` (this artifact) and `repo/public/index.html` (the website). Never hand-edit either output.
 - The daily drop does not need to touch the page: it reads `catalog.json` and `journal.json`.

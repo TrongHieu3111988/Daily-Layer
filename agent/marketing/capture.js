@@ -147,6 +147,27 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Wiggle Pals Dance: tap the friend holding pieces in the head's colour; they click on and the pal dances (one wrong friend giggles in round 1)
+  async wiggle(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the friends above the Shorts overlay and the URL tag
+    await hold(24); await s.tap("#startBtn"); await hold(6);
+    for (let r = 0; r < 2; r++) {
+      const n = await s.page.evaluate(() => pals.length);
+      for (let k = 0; k < n; k++) {
+        await until(() => running && !busy && cur); if (r === 0 && k < 2) s.mark("want"); await hold(r === 0 ? 26 : 16);
+        const ix = await s.page.evaluate(() => ({ ok: pals.indexOf(order[filled]), no: pals.findIndex(o => o !== order[filled] && !o.done) }));
+        if (r === 0 && k === 1 && ix.no >= 0) { await s.tap(`.pal >> nth=${ix.no}`); s.mark("oops"); await hold(34); }
+        await s.tap(`.pal >> nth=${ix.ok}`); await until(() => cur && cur.el.querySelector(".pop"), 60);
+        await until(() => !cur || cur.el.classList.contains("jig"), 60); s.mark("dance");
+        await until(() => !cur, 90);
+      }
+      await until(() => dancers.length === pals.length && dancers[0].el.classList.contains("jig"), 60); s.mark("party");
+      if (r === 0) await until(() => round === 1, 200); else await hold(66);
+    }
+  },
   // Toy Lucky Door Signs: a friend walks up with a red sign; tap the house with the same colour (one wrong house giggles in round 1)
   async doors(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

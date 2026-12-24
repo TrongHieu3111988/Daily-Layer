@@ -1,0 +1,248 @@
+<title>Toy Wiggle Pals Dance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Wiggle Pals Dance: a wiggle pal arrives with only its head; tap the friend holding pieces of the same colour, they click on and it dances. */
+.stage{position:relative;background:radial-gradient(circle at 24% 20%,rgba(255,201,60,.35) 0 7px,transparent 8px) 0 0/84px 84px,radial-gradient(circle at 70% 68%,rgba(255,111,160,.28) 0 6px,transparent 7px) 0 0/84px 84px,linear-gradient(#E9E2FF,#F7F2FF 60%,#FFE3EE);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+:root[data-theme="dark"] .stage{background:linear-gradient(#2A2348,#3A2F5C 60%,#40294A)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#2A2348,#3A2F5C 60%,#40294A)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{margin:10px 14px 0;padding:8px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--ink);text-align:center;min-height:50px;display:flex;align-items:center;max-width:94%}
+.say:empty{visibility:hidden}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.floor{position:absolute;border-radius:50%;background:radial-gradient(#FFF7D6,#FFD98A 70%,#F5B95A);border:4px solid var(--outline)}
+.star1{position:absolute;pointer-events:none;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease}
+.star1 svg{width:100%;height:100%;display:block;overflow:visible}
+.star1.drop{animation:dropin .55s cubic-bezier(.3,1.5,.5,1)}
+.star1 .j{transform-box:view-box}
+.star1 .j1{transform-origin:100px 104px}.star1 .j2{transform-origin:100px 176px}.star1 .j3{transform-origin:100px 238px}
+.star1.jig{animation:bop .5s ease-in-out infinite}
+.star1.jig .j1{animation:sway 1s ease-in-out infinite}.star1.jig .j2{animation:sway 1s ease-in-out .15s infinite reverse}.star1.jig .j3{animation:sway 1s ease-in-out infinite;animation-duration:.5s}
+.star1 .pop{transform-box:fill-box;transform-origin:50% 0;animation:popin .4s cubic-bezier(.3,1.7,.5,1)}
+.pal{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.pal:active{transform:scale(.96)}
+.pal .shadow{position:absolute;left:12%;right:12%;bottom:0;height:9%;border-radius:50%;background:rgba(27,37,71,.16);pointer-events:none}
+.pal .toy{position:absolute;left:4%;right:4%;top:0;height:93%;pointer-events:none}
+.pal .toy img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.pal .hrt{position:absolute;right:-4%;bottom:-1%;width:46%;aspect-ratio:100/118;pointer-events:none;transition:transform .3s ease}
+.pal .hrt svg,.fly svg{width:100%;height:100%;display:block;overflow:visible}
+.pal.gave .hrt{transform:scale(0)}
+.pal.gave{opacity:.75}
+.pal.dance .toy{animation:dance 1.1s ease-in-out}
+.pal.nope .toy{animation:nope .55s ease-in-out}
+.pal.glow{animation:glowb 1s ease-in-out infinite}
+.pal.hint{animation:wig .8s ease-in-out infinite}
+.fly{position:fixed;z-index:45;pointer-events:none;left:0;top:0}
+.spark{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:44}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes nope{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes dance{0%,100%{transform:none}15%{transform:translateY(-14%) rotate(-10deg)}30%{transform:translateY(0) rotate(0) scale(1.06,.94)}45%{transform:translateY(-14%) rotate(10deg)}60%{transform:translateY(0) rotate(0) scale(1.06,.94)}80%{transform:translateY(-7%) rotate(-4deg)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 0 0 #FF6FA0)}50%{filter:drop-shadow(0 0 12px #FF6FA0) drop-shadow(0 0 5px #FF6FA0)}}
+@keyframes sway{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+@keyframes bop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
+@keyframes dropin{0%{transform:translateY(-130%)}100%{transform:none}}
+@keyframes popin{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.overlay{overflow:auto}
+@media (max-width:480px){.say{min-height:72px}}
+@media (max-height:560px){#introArt,.overlay .stars{display:none!important}.say{min-height:0;margin-top:4px;padding:4px 16px;font-size:17px}.round{padding-top:4px}}
+@media (prefers-reduced-motion:reduce){.star1.drop,.star1.jig,.star1.jig .j,.star1 .pop,.pal.hint,.pal.glow,.pal.dance .toy,.pal.nope .toy{animation:none}.pal.hint,.pal.glow{outline:4px solid #FF6FA0;border-radius:14px}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Wiggle Pals Dance</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C5 16 2 12.5 2 8.6 C2 5.6 4.4 3.4 7 3.4 C9 3.4 10.9 4.6 12 6.4 C13.1 4.6 15 3.4 17 3.4 C19.6 3.4 22 5.6 22 8.6 C22 12.5 19 16 12 21 Z" fill="#FF6FA0" stroke="#1B2547" stroke-width="2.2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="260" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Put the wiggle pal together!</h2>
+    <p data-t="introP">A wiggle pal lost its body! Look at the colour of its head and tap the toy friend holding the same colour. Click, click, click: now it can dance!</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's dance!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">What a dance party!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Wiggle Pals Dance", back: "Back", sound: "Sound on or off", introH: "Put the wiggle pal together!", introP: "A wiggle pal lost its body! Look at the colour of its head and tap the toy friend holding the same colour. Click, click, click: now it can dance!", start: "Let's dance!", again: "Play again", home: "More games",
+  next: "Who has pieces in this colour? Tap that friend!", yay: n => n + " has them! Click, click, click!", nope: n => n + " giggles: my pieces are a different colour!", party: "Everybody dance!", pal: n => n + " holding body pieces",
+  overH: "What a dance party!", overP: n => "You put " + n + " wiggle pals together. Happy Valentine's Day!" };
+K.words.vi = { title: "Vũ Hội Uốn Éo", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Cùng ghép bạn uốn éo!", introP: "Bạn uốn éo bị lạc mất thân rồi! Nhìn màu cái đầu rồi chạm vào bạn đồ chơi đang cầm mảnh cùng màu. Tách, tách, tách: thế là nhảy được rồi!", start: "Nhảy thôi!", again: "Chơi lại", home: "Trò khác",
+  next: "Ai có mảnh ghép màu này? Chạm vào bạn đó nhé!", yay: n => n + " có đây! Tách, tách, tách!", nope: n => n + " cười khúc khích: mảnh của tớ khác màu cơ!", party: "Cả nhà cùng nhảy nào!", pal: n => n + " cầm mảnh ghép",
+  overH: "Vũ hội vui quá!", overP: n => "Bé đã ghép được " + n + " bạn uốn éo. Chúc mừng Valentine!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547";
+const HP = "M50 92 C20 70 6 54 6 37 C6 22 18 12 31 12 C40 12 46 17 50 24 C54 17 60 12 69 12 C82 12 94 22 94 37 C94 54 80 70 50 92 Z";
+const KINDS = ["bear", "bunny", "kitty", "puppy"];
+// a pair of body pieces (tummy + feet) in a friend's paws
+function pieceSVG(col) { return `<svg viewBox="0 0 100 118" aria-hidden="true"><rect x="20" y="5" width="60" height="50" rx="18" fill="${col}" stroke="${INK}" stroke-width="6"/><g transform="translate(34 14) scale(.32)"><path d="${HP}" fill="#E8374A" stroke="#fff" stroke-width="8"/></g><circle cx="22" cy="92" r="15" fill="${col}" stroke="${INK}" stroke-width="6"/><circle cx="78" cy="92" r="15" fill="${col}" stroke="${INK}" stroke-width="6"/><rect x="26" y="62" width="48" height="40" rx="15" fill="${col}" stroke="${INK}" stroke-width="6"/></svg>`; }
+const SPARK = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27 C6 21 2 17 2 11 C2 6 6 3 10 3 C12.5 3 14 4.5 15 6.5 C16 4.5 17.5 3 20 3 C24 3 28 6 28 11 C28 17 24 21 15 27 Z" fill="#FF6FA0" stroke="${INK}" stroke-width="2.5"/></svg>`;
+// our own wiggle pal, like the shop's Valentine Wiggle Pals: head, tummy with a heart, feet, heart tail; "on" pieces are clicked in, the rest are dashed outlines
+function palSVG(kind, col, on, popI) {
+  const S = `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`, G = `fill="rgba(255,255,255,.55)" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"`;
+  const f = i => i < on ? `fill="${col}" ${S}` : G, pc = i => i === popI ? ' class="pop"' : "";
+  const ears = kind === "bear" ? `<circle cx="58" cy="22" r="19" fill="${col}" ${S}/><circle cx="142" cy="22" r="19" fill="${col}" ${S}/><circle cx="58" cy="22" r="9" fill="#FFD3DE"/><circle cx="142" cy="22" r="9" fill="#FFD3DE"/>`
+    : kind === "bunny" ? [[-1, 72], [1, 128]].map(([d, x]) => `<g transform="rotate(${d * 10} ${x} 10)"><ellipse cx="${x}" cy="-14" rx="16" ry="40" fill="${col}" ${S}/><ellipse cx="${x}" cy="-14" rx="7" ry="26" fill="#FFB6C9"/></g>`).join("")
+    : kind === "kitty" ? `<path d="M44 44L42 -4L86 16Z" fill="${col}" ${S}/><path d="M156 44L158 -4L114 16Z" fill="${col}" ${S}/><path d="M53 26L52 10L68 18Z" fill="#FFB6C9"/><path d="M147 26L148 10L132 18Z" fill="#FFB6C9"/>` : "";
+  const flop = kind === "puppy" ? `<ellipse cx="40" cy="48" rx="15" ry="32" transform="rotate(14 40 48)" fill="#7A4E33" ${S}/><ellipse cx="160" cy="48" rx="15" ry="32" transform="rotate(-14 160 48)" fill="#7A4E33" ${S}/>` : "";
+  const whisk = kind === "kitty" ? `<path d="M46 66L26 62M46 76L26 80M154 66L174 62M154 76L174 80" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` : "";
+  const tail = `<g class="j j3"><g${pc(2)}><g transform="translate(62 226) scale(.76)"><path d="${HP}" ${on > 2 ? `fill="#E8374A" stroke="${INK}" stroke-width="8" stroke-linejoin="round"` : G}/></g></g></g>`;
+  const feet = `<g class="j j2">${tail}<g${pc(1)}><circle cx="58" cy="224" r="19" ${f(1)}/><circle cx="142" cy="224" r="19" ${f(1)}/><rect x="66" y="172" width="68" height="62" rx="24" ${f(1)}/>${on > 1 ? `<circle cx="58" cy="224" r="8" fill="#FFD3DE"/><circle cx="142" cy="224" r="8" fill="#FFD3DE"/>` : ""}</g></g>`;
+  const tum = `<g class="j j1">${feet}<g${pc(0)}><path d="M62 128L38 142M138 128L162 142" stroke="${on > 0 ? INK : "none"}" stroke-width="28" stroke-linecap="round"/><path d="M62 128L38 142M138 128L162 142" stroke="${on > 0 ? col : "none"}" stroke-width="17" stroke-linecap="round"/><rect x="58" y="100" width="84" height="76" rx="28" ${f(0)}/>${on > 0 ? `<g transform="translate(79 118) scale(.42)"><path d="${HP}" fill="#E8374A" stroke="#fff" stroke-width="7"/></g>` : ""}</g></g>`;
+  return `<svg viewBox="0 -56 200 360" aria-hidden="true">${tum}<g>${ears}<ellipse cx="100" cy="58" rx="62" ry="52" fill="${col}" ${S}/>${flop}<ellipse cx="100" cy="76" rx="26" ry="19" fill="#fff"/>
+    <circle cx="76" cy="50" r="12" fill="#fff"/><circle cx="124" cy="50" r="12" fill="#fff"/><circle cx="77" cy="51" r="8.5" fill="${INK}"/><circle cx="123" cy="51" r="8.5" fill="${INK}"/><circle cx="80" cy="48" r="3" fill="#fff"/><circle cx="126" cy="48" r="3" fill="#fff"/>
+    <circle cx="55" cy="72" r="8" fill="#FF8FB0" opacity=".85"/><circle cx="145" cy="72" r="8" fill="#FF8FB0" opacity=".85"/>${whisk}
+    <ellipse cx="100" cy="68" rx="6.5" ry="4.5" fill="${kind === "bear" || kind === "puppy" ? INK : "#FF6FA0"}"/><path d="M88 77Q94 85 100 77Q106 85 112 77" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+let toys = [], round = 0, pals = [], order = [], kinds = [], dancers = [], cur = null, filled = 0, gave = 0, misses = 0, running = false, busy = false, timers = [], idle = null, floor = null;
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 400) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function say(k, ...a) { document.getElementById("say").textContent = K.t(k, ...a); }
+function rgb(h) { const n = parseInt(String(h).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function far(a, b) { const p = rgb(a), q = rgb(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 70; }
+// friends whose colours a child can tell apart (white and cream, or two browns, never in the same round)
+function pickSet(n) { const out = []; for (const t of shuffle(toys)) { if (out.every(o => far(o.colour, t.colour))) out.push(t); if (out.length === n) break; } return out; }
+function hearts(x, y, n) {
+  if (K.CALM) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "spark"; c.innerHTML = SPARK; document.body.appendChild(c);
+    const vx = (Math.random() - .5) * 160, vy = -120 - Math.random() * 120, t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; if (t > 1.2) { c.remove(); return; }
+      c.style.transform = `translate(${x + vx * t}px,${y + vy * t + 120 * t * t}px) scale(${1 - t * 0.4})`; c.style.opacity = t > .9 ? (1.2 - t) / .3 : 1; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}
+const PA = 360 / 200;   // a pal's height for its width
+function newPal(kind, colour) { const el = document.createElement("div"); el.className = "star1"; el.innerHTML = palSVG(kind, colour, 0); document.getElementById("room").appendChild(el); return { el, kind, colour }; }
+function layout() {
+  const rm = document.getElementById("room"), H = rm.clientHeight, side2 = rm.clientWidth > H * 1.5, W = side2 ? rm.clientWidth / 2 : rm.clientWidth, n = pals.length;
+  const cols = n <= 3 ? n : Math.ceil(n / 2), rows = n <= 3 ? 1 : 2, gap = 12;
+  const showH = side2 ? H - 10 : Math.max(150, H * (rows === 1 ? 0.56 : 0.46)), top = side2 ? 4 : showH + 14, avail = H - top - 8;
+  const fw = Math.min(W * 0.94, 520), fh = Math.min(fw * 0.2, showH * 0.28);
+  Object.assign(floor.style, { width: fw + "px", height: fh + "px", left: (W - fw) / 2 + "px", top: (showH - fh) + "px" });
+  // the new pal stands in the middle; finished dancers wait left and right of it
+  const mh = Math.min(showH - 24, 330), mw = mh / PA, dh = mh * 0.6, dw = Math.min(dh / PA, (fw / 2 - mw * 0.4) / 2.05);
+  if (cur) Object.assign(cur.el.style, { width: mw + "px", height: mh + "px", left: (W - mw) / 2 + "px", top: (showH - fh * 0.38 - mh) + "px", zIndex: 3 });
+  dancers.forEach((d, i) => {
+    const side = i % 2 ? 1 : -1, k = i >> 1, x = W / 2 + side * (mw * 0.42 + dw * (0.5 + k * 0.98)), mid = !cur && i === dancers.length - 1 && dancers.length % 2, w = mid ? mw * 0.8 : dw;
+    Object.assign(d.el.style, { width: w + "px", height: w * PA + "px", left: (mid ? W / 2 : x) - w / 2 + "px", top: (showH - fh * (mid ? 0.4 : 0.55) - w * PA) + "px", zIndex: 2 });
+  });
+  const w = Math.max(70, Math.min((W - 24) / cols - 14, (avail / rows - gap) / 1.1, 170)), h = w * 1.1;
+  pals.forEach((s, i) => {
+    const r = rows === 1 ? 0 : (i < cols ? 0 : 1), inRow = rows === 1 ? n : (r === 0 ? cols : n - cols), k = rows === 1 ? i : (r === 0 ? i : i - cols);
+    const y0 = top + Math.max(0, (avail - rows * (h + gap)) * 0.45), x = (k + 0.5) * W / inRow;
+    Object.assign(s.el.style, { width: w + "px", height: h + "px", left: (x + (side2 ? W : 0) - w / 2) + "px", top: (y0 + r * (h + gap)) + "px" });
+  });
+}
+function nextPal() {
+  cur = newPal(kinds[filled % 4], order[filled].toy.colour); say("next"); layout(); cur.el.classList.add("drop"); K.sfx.boing();   // words first: a two-line bubble makes the room shorter
+  busy = false; nudge();
+}
+function nudge() {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!running || busy) return; const s = order[filled]; if (s) s.el.classList.add("hint"); }, 6000);
+}
+function deal() {
+  const set = pickSet(Math.min(ROUNDS[round], toys.length)); busy = false; filled = 0; misses = 0;
+  document.getElementById("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const rm = document.getElementById("room"); rm.innerHTML = "";
+  floor = document.createElement("div"); floor.className = "floor"; rm.appendChild(floor); dancers = []; cur = null; kinds = shuffle(KINDS);
+  pals = set.map(t => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pal";
+    b.innerHTML = `<span class="shadow"></span><span class="toy"><img alt="" draggable="false"></span><span class="hrt">${pieceSVG(t.colour)}</span>`;
+    b.querySelector("img").src = t.img.src; rm.appendChild(b);
+    const o = { el: b, toy: t, done: false }; b.setAttribute("aria-label", K.t("pal", K.toyName(t))); b.onclick = () => give(o); return o;
+  });
+  order = shuffle(pals); nextPal();
+}
+async function give(s) {
+  if (!running || busy || s.done) return;
+  clearTimeout(idle);
+  const want = order[filled];
+  if (s !== want) {
+    misses++; s.el.classList.remove("nope"); void s.el.offsetWidth; s.el.classList.add("nope"); K.sfx.boing(); say("nope", K.toyName(s.toy));
+    if (misses >= 2) want.el.classList.add("glow");
+    nudge(); return;
+  }
+  busy = true; misses = 0; pals.forEach(o => o.el.classList.remove("glow", "hint"));
+  const hb = s.el.querySelector(".hrt").getBoundingClientRect(), box = cur.el.getBoundingClientRect(), seg = { width: box.width * 0.55, left: box.left + box.width * 0.225, top: box.top + box.height * 0.42 };
+  const f = document.createElement("div"); f.className = "fly"; f.style.width = hb.width + "px"; f.style.height = hb.height + "px"; f.innerHTML = pieceSVG(s.toy.colour); document.body.appendChild(f);
+  s.done = true; s.el.classList.add("gave", "dance"); K.sfx.pop();
+  await new Promise(res => {
+    if (K.CALM || !f.animate) { res(); return; }
+    const sc = seg.width / hb.width, tx = seg.left, ty = seg.top, mx = (hb.left + tx) / 2, my = Math.min(hb.top, ty) - 60;
+    f.animate([{ transform: `translate(${hb.left}px,${hb.top}px)` }, { transform: `translate(${mx}px,${my}px) scale(${(1 + sc) / 2}) rotate(-15deg)`, offset: .5 }, { transform: `translate(${tx}px,${ty}px) scale(${sc})` }], { duration: 650, easing: "ease-in-out", fill: "forwards" }).onfinish = res;
+  });
+  f.remove();
+  say("yay", K.toyName(s.toy));
+  for (let i = 1; i <= 3; i++) { cur.el.innerHTML = palSVG(cur.kind, cur.colour, i, i - 1); K.sfx.note([523, 659, 784][i - 1]); await wait(230); if (!running) return; }
+  filled++; gave++; document.getElementById("count").textContent = gave;
+  cur.el.classList.remove("drop"); cur.el.innerHTML = palSVG(cur.kind, cur.colour, 3); cur.el.classList.add("jig"); hearts(box.left + box.width / 2, box.top + box.height * 0.4, 7);
+  for (const n of [784, 659, 784, 1046]) { K.sfx.note(n); await wait(240); if (!running) return; }
+  cur.el.classList.remove("jig"); dancers.push(cur); cur = null; layout(); await wait(350); if (!running) return;
+  if (filled >= order.length) {
+    say("party"); K.sfx.tada(); dancers.forEach(d => d.el.classList.add("jig")); pals.forEach(o => { o.el.classList.remove("dance"); void o.el.offsetWidth; o.el.classList.add("dance"); });
+    hearts(innerWidth / 2, innerHeight * 0.3, 14);
+    for (const n of [523, 523, 659, 784, 659, 523, 587, 784, 1046]) { K.sfx.note(n); await wait(260); if (!running) return; }
+    if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+  } else nextPal();
+}
+function finish() {
+  running = false; clearTimeout(idle);
+  document.getElementById("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // no fail state: every dance earns all the stars
+  document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", gave);
+  document.getElementById("over").hidden = false; K.sfx.tada(); K.confetti(); document.getElementById("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && t.colour); if (toys.length < 3) return;
+  timers.forEach(clearTimeout); timers = [];
+  round = 0; gave = 0; running = true; document.getElementById("count").textContent = "0";
+  document.getElementById("intro").hidden = true; document.getElementById("over").hidden = true; deal();
+}
+new ResizeObserver(() => { if (pals.length && floor) layout(); }).observe(document.getElementById("room"));
+K.initBar(); K.onLang = () => {
+  if (running && !busy) say("next");
+  pals.forEach(s => s.el.setAttribute("aria-label", K.t("pal", K.toyName(s.toy))));
+  if (!document.getElementById("over").hidden) { document.getElementById("overH").textContent = K.t("overH"); document.getElementById("overP").textContent = K.t("overP", gave); }
+}; K.applyWords();
+function introArt(list) {
+  const c = document.getElementById("introArt"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = "#FFD98A"; x.beginPath(); x.ellipse(200, 236, 190, 22, 0, 0, 7); x.fill();
+  const ts = (list || []).filter(t => t.img), bright = ts.filter(t => { const c = rgb(t.colour); return Math.max(...c) - Math.min(...c) > 90; }), cols = bright.length > 2 ? bright.sort(() => Math.random() - .5).reduce((o, t) => o.every(c => far(c, t.colour)) ? o.concat(t.colour) : o, []).slice(0, 3) : ["#FF8FB8", "#FFC93C", "#5DB8FF"];
+  [["bunny", 60, 1], ["bear", 200, 0], ["kitty", 340, 2]].forEach(([k, cx, i]) => {
+    const im = new Image(), w = i ? 100 : 124; im.onload = () => x.drawImage(im, cx - w / 2, 236 - w * PA, w, w * PA);
+    if (!cols[i]) return;
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(palSVG(k, cols[i], i ? 3 : 0).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="360" '));
+  });
+}
+introArt();
+document.getElementById("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library().then(list => introArt(list));
+document.getElementById("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+document.getElementById("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

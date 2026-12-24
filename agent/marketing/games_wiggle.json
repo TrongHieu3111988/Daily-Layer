@@ -1,0 +1,33 @@
+{
+ "id": "wiggle",
+ "title": "Toy Wiggle Pals Dance",
+ "hook": "Help! It lost\nits body!",
+ "captions": {
+  "want": [
+   "Which colour?",
+   "And this one?"
+  ],
+  "oops": [
+   "Hee hee, not me!"
+  ],
+  "dance": [
+   "Dance time!",
+   "Wiggle wiggle!",
+   "Boogie!",
+   "Click click!",
+   "So wiggly!",
+   "Look at it go!",
+   "One more!"
+  ],
+  "party": [
+   "Dance party!",
+   "Everyone dance!"
+  ]
+ },
+ "yt_title": "Match the colour, then dance! Wiggle pals game for kids #Shorts",
+ "yt_desc": "Oh no, this wiggle pal lost its body! Look at the colour of its head and tap the toy friend holding the same colour. Click, click, click: tummy, feet and a heart for a tail, and now it can dance! A gentle colour-matching game easy enough for a 4-year-old, with no ads and no signing up, and the toys are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #ValentinesDay #Colors #Dance #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Wiggle Pals Dance",
+ "cap_y": 236
+}

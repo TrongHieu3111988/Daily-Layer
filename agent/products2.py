@@ -1980,3 +1980,117 @@ def valentine_wiggle_pals(step=0.3):   # keep the print mesh at 0.3: a 0.4 mm gr
 CATALOG2["valentine-wiggle-pals"] = (valentine_wiggle_pals, dict(title="Valentine Wiggle Pals (4 minis)", title_vi="Bộ 4 Bạn Uốn Éo Valentine", price=2.49,
     blurb="Four articulated Valentine animals that print in one piece each: a bear, a bunny, a kitty and a puppy with a heart on the tummy and a heart for a tail. Made for class exchanges: no supports, no assembly.",
     tags=["flexi", "print-in-place", "fidget", "valentine", "valentines-day", "class-exchange", "heart", "bear", "bunny", "cat", "dog", "kids"]))
+
+# ---------- Hop Pals (jumping spring toys, 2026-12-24) ----------
+# Three press-and-hop friends (frog, bunny, goat kid) printed lying on their side. Each is one piece: a foot bar, a C-shaped
+# spring leg and a body whose front paws stop the squeeze after HP_GAP mm. Lying down, every layer runs along the spring, so
+# it bends in its strongest direction. By curved-beam sums the full squeeze is about 9 N and 1 % strain in PLA (yield is ~2 %).
+# Plan view: x = forwards, y = up when the toy stands. Raised colour details are on the top face only, so no supports.
+HP_W, HP_R, HP_T, HP_CX, HP_GAP = 14.0, 11.0, 1.8, -4.0, 7.0
+HP_CY = HP_R + HP_T / 2
+HP_COL = {"frog": "#6DBB4E", "bunny": "#FBFBF8", "goat": "#F4E3C2"}
+HP_ACC = {"white": "#FFFFFF", "dark": "#2B2E3A", "red": "#D92F3F", "rose": "#F08FA6", "lime": "#B9E08A", "gold": "#E2B24A"}
+
+def _hp_spring(p):
+    ring = np.abs(circ2(p, (HP_CX, HP_CY), HP_R)) - HP_T / 2
+    return np.maximum(ring, p[..., 0] - HP_CX)
+
+def _hp_plan(p, kind):
+    top = 2 * HP_R + HP_T                               # the spring's upper end runs into the belly here
+    foot = np.minimum(rrect2(p, (5.0, 1.2), (10.5, 1.2), 1.1), circ2(p, (14.5, 2.3), 2.3))
+    paw = cap2(p, (10.0, top), (10.6, 2.4 + HP_GAP + 2.2), 2.2)      # front paws: touch the foot bar at full squeeze
+    belly = rrect2(p, (2.0, top + 1.4), (8.0, 2.4), 1.8)
+    if kind == "frog":
+        b = _smin(ell2(p, (1.5, 31.0), 16.5, 9.0), circ2(p, (9.0, 32.5), 8.6), 4)
+        b = _smin(b, circ2(p, (8.4, 41.0), 5.6), 2.0)
+    elif kind == "bunny":
+        b = _smin(ell2(p, (-2.0, 30.0), 13.0, 8.6), circ2(p, (9.0, 36.0), 9.4), 4)
+        b = np.minimum(b, circ2(p, (-15.2, 31.5), 4.6))
+        b = _smin(b, np.minimum(ell2(p, (3.6, 50.0), 3.7, 10.0, ang=0.32), ell2(p, (10.6, 51.5), 3.5, 9.6, ang=-0.02)), 1.0)
+    else:
+        b = _smin(ell2(p, (-2.0, 30.0), 13.5, 8.6), ell2(p, (10.0, 37.0), 9.0, 8.4), 4)
+        b = np.minimum(b, cap2(p, (-13.5, 34.0), (-17.2, 37.6), 2.4))                                # tail
+        b = _smin(b, ell2(p, (16.0, 34.5), 5.6, 4.6), 2.0)                                           # muzzle
+        b = _smin(b, cap2(p, (15.4, 30.4), (14.6, 27.0), 1.7), 1.0)                                  # beard
+        b = np.minimum(b, _hp_horn(p)); b = _smin(b, _hp_gear(p), 0.8)
+    return np.minimum.reduce([_hp_spring(p), foot, _smin(np.minimum(b, belly), paw, 1.5)])
+
+def _hp_horn(p): return np.minimum(cap2(p, (9.6, 43.5), (6.8, 49.0), 2.5), cap2(p, (6.8, 49.0), (1.8, 51.2), 1.9))
+def _hp_gear(p): return ell2(p, (0.4, 40.0), 6.2, 3.0, ang=-0.35)
+
+def _hp_heart(p, cx, cy, k): return _hb_heart(np.stack([(p[..., 0] - cx) / k, (p[..., 1] - cy) / k, p[..., 2]], -1), a=10.0, cy=-2.5) * k
+
+def _hp_eye(p, x, y, r):
+    glint = circ2(p, (x + 0.32 * r, y + 0.36 * r), 0.34 * r)
+    return np.maximum(circ2(p, (x, y), r), -glint)
+
+def _hp_smile(p, x, y, r): return np.maximum(np.abs(circ2(p, (x, y), r)) - 0.55, p[..., 1] - (y - 0.25 * r))
+
+def _hp_layers(p, kind):
+    """2D colour details {name: sdf}, first listed wins where they overlap"""
+    out = {}
+    if kind == "frog":
+        eye = _hp_eye(p, 9.0, 41.2, 2.6)
+        out["dark"] = np.minimum(eye, _hp_smile(p, 11.0, 34.0, 4.2)); out["white"] = np.maximum(circ2(p, (8.6, 41.0), 4.1), -circ2(p, (9.0, 41.2), 2.6))
+        out["rose"] = circ2(p, (4.6, 33.6), 1.8); out["red"] = _hp_heart(p, -2.6, 28.8, 0.36)
+        out["lime"] = np.minimum.reduce([circ2(p, (-9.0, 33.0), 1.8), circ2(p, (-4.2, 35.8), 1.3), circ2(p, (-10.6, 28.4), 1.2)])
+    elif kind == "bunny":
+        out["dark"] = np.minimum(_hp_eye(p, 10.2, 38.2, 2.2), _hp_smile(p, 13.4, 33.8, 2.3))
+        out["rose"] = np.minimum.reduce([circ2(p, (6.6, 33.8), 1.8), ell2(p, (16.0, 36.4), 1.3, 1.0), ell2(p, (3.4, 50.8), 1.6, 6.4, ang=0.32), ell2(p, (10.6, 52.2), 1.5, 6.0, ang=-0.02)])
+        out["red"] = _hp_heart(p, -4.4, 29.0, 0.36)
+    else:
+        out["dark"] = np.minimum.reduce([_hp_eye(p, 11.2, 39.0, 2.1), ell2(p, (19.0, 35.8), 1.1, 0.8), _hp_smile(p, 16.6, 33.8, 2.1)])
+        out["rose"] = np.minimum(circ2(p, (8.0, 35.2), 1.8), ell2(p, (0.0, 39.8), 3.7, 1.3, ang=-0.35))
+        out["gold"] = _hp_horn(p) + 0.75; out["red"] = _hp_heart(p, -4.4, 29.0, 0.36)
+    return out
+
+HP_Z0, HP_Z1 = HP_W - 0.8, HP_W + 0.8
+def _hp_body(p, kind, w=HP_W, c=0.9):                   # the outline, chamfered at 45 degrees on the bed and top edges
+    d = _hp_plan(p, kind); z = p[..., 2]
+    return np.maximum.reduce([d, -z, z - w, (d + c - z) * 0.7071 , (d + c - (w - z)) * 0.7071])
+
+def _hp_part(kind, part):
+    def f(P):
+        lay = _hp_layers(P, kind); lim = _hp_plan(P, kind) + 0.7 if kind != "goat" else _hp_plan(P, kind) + 0.6
+        taken = np.full(P.shape[:-1], 50.0); acc = {}
+        for nm, d in lay.items():
+            d = np.maximum(d, lim); acc[nm] = extrude(np.maximum(d, -taken), P, HP_Z0, HP_Z1); taken = np.minimum(taken, d)
+        if part == "all": return np.minimum(_hp_body(P, kind), extrude(taken, P, HP_Z0, HP_Z1))
+        if part == "body": return np.maximum(_hp_body(P, kind), -extrude(taken, P, HP_Z0, HP_Z1 + 1))
+        return acc[part] if part in acc else np.full(P.shape[:-1], 50.0)
+    return f
+
+def _hp_job(a):
+    kind, part, lo, hi, step = a
+    try: return mesh(_hp_part(kind, part), lo, hi, step)
+    except (ValueError, RuntimeError): return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)   # this colour is not on this friend
+
+def hop_pals(step=0.5):                                 # the preview uses the same grid; 0.34 made a 30 MB zip for no visible gain
+    from multiprocessing import get_context
+    step = min(step, 0.5)
+    lo, hi = (-21.0, 0.0, 0.0), (22.5, 62.5, HP_Z1 + 0.3)
+    prn, col, prev = [], {}, {}
+    def add(d, nm, v, f):
+        a, b = d.get(nm, (np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)))
+        d[nm] = (np.concatenate([a, v]).astype(np.float32), np.concatenate([b, f + len(a)]))
+    parts = ["all", "body"] + list(HP_ACC)
+    jobs = [(kind, part, lo, hi, step) for kind in HP_COL for part in parts]
+    with get_context("fork").Pool(4) as pool: res = dict(zip([j[:2] for j in jobs], pool.map(_hp_job, jobs, chunksize=1)))
+    for k, kind in enumerate(HP_COL):
+        v, f = res[kind, "all"]; off = np.array([(k - 1) * 48.0, -28.0, 0], np.float32)
+        prn.append((kind, v + off, f, HP_COL[kind]))
+        for part in parts[1:]:
+            pv, pf = res[kind, part]
+            if not len(pf): continue
+            nm = kind if part == "body" else part
+            add(col, nm, pv + off, pf)
+            add(prev, nm, np.stack([pv[:, 0] + (k - 1) * 48.0, -pv[:, 2], pv[:, 1]], -1), pf)      # stood up, faces to the viewer
+    cols = {**HP_COL, **HP_ACC}
+    return dict(parts=[(n, v, f, cols[n]) for n, (v, f) in prev.items()], print_parts=prn, expect_shells=3,
+                colour_3mf=[(n, v, f, cols[n]) for n, (v, f) in col.items()],
+                meta=dict(view=(12, -14), line="print-in-place",
+                          print_hint="Print lying on the side as placed, no supports, no assembly. 0.2 mm layers, 3 walls, 15% infill; PLA works, PETG is springier. Do not stand them up in the slicer: lying down, the layers run along the C-shaped spring leg, which keeps it strong. To hop: press the back down until the paws touch the foot, then let your finger slip off the tail end. Keep faces out of the way. New design, checked by calculation but not test-printed yet: print one first. One STL per friend for a single colour, plus a 3MF pre-split by colour for AMS. Not for children under 3."))
+
+CATALOG2["hop-pals-3"] = (hop_pals, dict(title="Hop Pals Jumping Toys (3 minis)", title_vi="Bộ 3 Bạn Nhảy Lò Xo", price=0,
+    blurb="Three little spring toys that hop when you press their backs: a frog, a bunny and a goat kid, each with a tiny red heart. One piece each, no supports, no assembly. Free, and quick to print for a whole class.",
+    tags=["jumping", "spring-toy", "frog", "bunny", "goat", "print-in-place", "valentine", "easter", "lunar-new-year", "class-exchange", "kids", "free"]))

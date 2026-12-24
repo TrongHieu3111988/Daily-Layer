@@ -3,6 +3,126 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "hop-pals-3",
+   "title": "Hop Pals Jumping Toys (3 minis)",
+   "title_vi": "B\u1ed9 3 B\u1ea1n Nh\u1ea3y L\u00f2 Xo",
+   "price": 0,
+   "blurb": "Three little spring toys that hop when you press their backs: a frog, a bunny and a goat kid, each with a tiny red heart. One piece each, no supports, no assembly. Free, and quick to print for a whole class.",
+   "tags": [
+    "jumping",
+    "spring-toy",
+    "frog",
+    "bunny",
+    "goat",
+    "print-in-place",
+    "valentine",
+    "easter",
+    "lunar-new-year",
+    "class-exchange",
+    "kids",
+    "free"
+   ],
+   "line": "print-in-place",
+   "print_hint": "Print lying on the side as placed, no supports, no assembly. 0.2 mm layers, 3 walls, 15% infill; PLA works, PETG is springier. Do not stand them up in the slicer: lying down, the layers run along the C-shaped spring leg, which keeps it strong. To hop: press the back down until the paws touch the foot, then let your finger slip off the tail end. Keep faces out of the way. New design, checked by calculation but not test-printed yet: print one first. One STL per friend for a single colour, plus a 3MF pre-split by colour for AMS. Not for children under 3.",
+   "parts": [
+    {
+     "name": "frog",
+     "triangles": 149736,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 10.36,
+     "size_mm": [
+      35.0,
+      46.6,
+      14.8
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "bunny",
+     "triangles": 189192,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 13.29,
+     "size_mm": [
+      38.2,
+      61.1,
+      14.8
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "goat",
+     "triangles": 185380,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 12.17,
+     "size_mm": [
+      41.2,
+      53.1,
+      14.8
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/hop-pals-3/web_frog.bin",
+     "color": "#6DBB4E",
+     "name": "frog"
+    },
+    {
+     "file": "products/hop-pals-3/web_white.bin",
+     "color": "#FFFFFF",
+     "name": "white"
+    },
+    {
+     "file": "products/hop-pals-3/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    },
+    {
+     "file": "products/hop-pals-3/web_red.bin",
+     "color": "#D92F3F",
+     "name": "red"
+    },
+    {
+     "file": "products/hop-pals-3/web_rose.bin",
+     "color": "#F08FA6",
+     "name": "rose"
+    },
+    {
+     "file": "products/hop-pals-3/web_lime.bin",
+     "color": "#B9E08A",
+     "name": "lime"
+    },
+    {
+     "file": "products/hop-pals-3/web_bunny.bin",
+     "color": "#FBFBF8",
+     "name": "bunny"
+    },
+    {
+     "file": "products/hop-pals-3/web_goat.bin",
+     "color": "#F4E3C2",
+     "name": "goat"
+    },
+    {
+     "file": "products/hop-pals-3/web_gold.bin",
+     "color": "#E2B24A",
+     "name": "gold"
+    }
+   ],
+   "download": "products/hop-pals-3/hop-pals-3_files.zip",
+   "cover": "products/hop-pals-3/cover.jpg",
+   "build_seconds": 21.8,
+   "download_bytes": 12473953,
+   "dropped": "2026-12-24"
+  },
+  {
    "slug": "valentine-wiggle-pals",
    "title": "Valentine Wiggle Pals (4 minis)",
    "title_vi": "B\u1ed9 4 B\u1ea1n U\u1ed1n \u00c9o Valentine",
@@ -4962,6 +5082,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-23 08:59",
- "featured": "valentine-wiggle-pals"
+ "updated": "2026-12-24 08:55",
+ "featured": "hop-pals-3"
 }

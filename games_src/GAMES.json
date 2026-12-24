@@ -185,6 +185,11 @@
    "id": "pond",
    "artifact": "https://claude.ai/artifact/85h5FfNZkkNUCAmJXd5pX5",
    "library": "2d"
+  },
+  {
+   "id": "wiggle",
+   "artifact": "https://claude.ai/artifact/RywLMBMoaaPd4nS6radYeq",
+   "library": "2d"
   }
  ]
 }
