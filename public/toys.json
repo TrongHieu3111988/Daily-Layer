@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-22 08:50",
- "featured": "sculpt-axolotl-heart",
+ "updated": "2026-12-26 08:51",
+ "featured": "sculpt-capybara",
  "toys": [
+  {
+   "slug": "sculpt-capybara",
+   "title": "Chibi Lucky Capybara",
+   "title_vi": "Capybara \u0110\u1ed9i Qu\u00fdt May M\u1eafn",
+   "price": 2.49,
+   "dropped": "2026-12-26",
+   "height_mm": 70.2,
+   "game": "products/sculpt-capybara/game.bin",
+   "cover": "products/sculpt-capybara/cover.jpg",
+   "icon": "products/sculpt-capybara/icon.png",
+   "colour": "#B88554",
+   "look": null,
+   "featured": true
+  },
   {
    "slug": "sculpt-axolotl-heart",
    "title": "Chibi Valentine Axolotl",
@@ -14,7 +28,7 @@
    "icon": "products/sculpt-axolotl-heart/icon.png",
    "colour": "#FBFBF8",
    "look": "axolotl",
-   "featured": true
+   "featured": false
   },
   {
    "slug": "sculpt-puppy-heart",

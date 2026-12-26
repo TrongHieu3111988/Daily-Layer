@@ -5,9 +5,9 @@ const S2 = require("./core2.js");
 const fs = require("fs"), path = require("path");
 
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
-              green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C" };
+              green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C", caramel: "#B88554" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream", lovelotl: "white" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream", lovelotl: "white", capybara: "caramel" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,32 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  capybara(s, k) {
+    // chibi capybara (our own design): barrel body, big boxy snout, small round ears, calm bead eyes,
+    // rosy cheeks, both paws resting on a cream tummy, and a lucky mandarin orange with a leaf on its head
+    k.blob([0, -0.36, 0], 0.37, "caramel");                                                      // body
+    k.blob([0, 0.03, 0.0], 0.31, "caramel");                                                     // head
+    k.mirror(sx => k.blob([0.09 * sx, 0.02, 0.1], 0.25, "caramel"));                             // wide cheeks
+    k.mirror(sx => { k.blob([0.25 * sx, 0.25, -0.05], 0.075, "caramel"); });                     // small round ears
+    k.mirror(sx => { const h = k.hit(0.265 * sx, 0.265); if (h) k.paint(h.p, 0.048, "brown"); });
+    // the boxy capybara snout: a wide rounded block, darker at the end
+    k.mirror(sx => k.line([0.075 * sx, -0.01, 0.24], [0.075 * sx, -0.03, 0.37], 0.135, 0.125, "caramel", 8));
+    k.mirror(sx => k.blob([0.06 * sx, 0.03, 0.38], 0.1, "caramel"));
+    { const pts = []; for (let x = -0.1; x <= 0.1001; x += 0.02) for (let y = 0.015; y <= 0.1; y += 0.02) if ((x / 0.115) ** 2 + ((y - 0.055) / 0.055) ** 2 < 1) pts.push([x, y]); k.stroke("paint", pts, 0.03, 1, { color: "brown" }); }   // dark nose pad
+    k.mirror(sx => { const h = k.hit(0.045 * sx, 0.062); if (h) k.paint(h.p, 0.026, "ink"); });   // nostrils
+    k.smile(k.arc(0, -0.022, 0.088, 0.062, Math.PI * 1.08, Math.PI * 1.92, 16), 0.029, 0.7);
+    // calm bead eyes with a white sparkle, set high and wide
+    k.mirror(sx => { const h = k.hit(0.165 * sx, 0.15); if (h) { k.blob([h.p[0], h.p[1], h.p[2] + 0.002], 0.047, "ink"); k.blob([h.p[0] + 0.012 * sx, h.p[1] + 0.02, h.p[2] + 0.036], 0.0135, "white"); } });
+    k.mirror(sx => { const h = k.hit(0.255 * sx, 0.03); if (h) k.paint(h.p, 0.058, "pink"); });  // rosy cheeks
+    // cream tummy, then arms with paws resting on it
+    { const pts = []; for (let x = -0.18; x <= 0.1801; x += 0.03) for (let y = -0.58; y <= -0.24; y += 0.03) if ((x / 0.19) ** 2 + ((y + 0.42) / 0.18) ** 2 < 1) pts.push([x, y]); k.stroke("paint", pts, 0.045, 1, { color: "cream" }); }
+    k.mirror(sx => { k.line([0.28 * sx, -0.2, 0.08], [0.17 * sx, -0.36, 0.31], 0.085, 0.07, "caramel", 10); k.blob([0.13 * sx, -0.375, 0.345], 0.062, "brown"); });
+    k.mirror(sx => { k.line([0.17 * sx, -0.62, 0.14], [0.2 * sx, -0.64, 0.3], 0.095, 0.085, "caramel", 6); k.paint([0.2 * sx, -0.63, 0.39], 0.06, "brown"); });   // feet
+    // the lucky mandarin: slightly squashed, sunk into the head so it prints as one piece, with a stem and one leaf
+    for (let a = 0; a < 12; a++) { const t = a / 12 * Math.PI * 2; k.blob([0.05 * Math.cos(t), 0.405, 0.05 * Math.sin(t)], 0.115, "orange"); }
+    k.blob([0, 0.53, 0], 0.045, "pine");
+    k.line([0.02, 0.52, 0.01], [0.13, 0.545, 0.05], 0.036, 0.046, "pine", 6); k.line([0.13, 0.545, 0.05], [0.2, 0.52, 0.075], 0.046, 0.03, "pine", 6);
+  },
   lovelotl(s, k) {
     // chibi Valentine axolotl (our own design): round white body, wide smiling head, three pink gill stalks each side
     // that end in little magenta hearts, rosy cheeks, a finned tail, and both arms hugging a big red heart

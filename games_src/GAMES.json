@@ -190,6 +190,11 @@
    "id": "wiggle",
    "artifact": "https://claude.ai/artifact/RywLMBMoaaPd4nS6radYeq",
    "library": "2d"
+  },
+  {
+   "id": "hop",
+   "artifact": "https://claude.ai/artifact/VQnn5zQGpz55XkSa4gRW2y",
+   "library": "2d"
   }
  ]
 }

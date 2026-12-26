@@ -3,6 +3,209 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "sculpt-capybara",
+   "title": "Chibi Lucky Capybara",
+   "price": 2.49,
+   "blurb": "Chibi capybara with a boxy snout, sleepy eyes, rosy cheeks and a lucky mandarin orange balanced on its head. A calm little desk buddy all year, and a good-luck gift for Lunar New Year; one solid piece, colour-split for AMS.",
+   "tags": [
+    "figure",
+    "cute",
+    "animal",
+    "kids",
+    "multicolor",
+    "capybara",
+    "mandarin",
+    "orange",
+    "lunar-new-year",
+    "lucky",
+    "gift"
+   ],
+   "line": "figure",
+   "print_hint": "Sculpted in Sculpt Studio. Painted OBJ/3MF (Bambu Studio maps the colours to your filaments on import), colour-split 3MF and single-colour STL; 0.12-0.16 mm layers.",
+   "parts": [
+    {
+     "name": "body",
+     "triangles": 174560,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 63.31,
+     "size_mm": [
+      41.0,
+      48.2,
+      70.2
+     ],
+     "min_z": 0.0
+    }
+   ],
+   "colour_parts": [
+    {
+     "name": "caramel",
+     "triangles": 163880,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 58.3,
+     "size_mm": [
+      41.0,
+      48.2,
+      55.7
+     ],
+     "min_z": -0.04
+    },
+    {
+     "name": "orange",
+     "triangles": 20800,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 3.11,
+     "size_mm": [
+      19.7,
+      19.8,
+      14.4
+     ],
+     "min_z": 52.46
+    },
+    {
+     "name": "pine",
+     "triangles": 5600,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 0.39,
+     "size_mm": [
+      16.3,
+      9.7,
+      6.8
+     ],
+     "min_z": 63.43
+    },
+    {
+     "name": "brown",
+     "triangles": 13144,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 7,
+     "volume_cm3": 0.63,
+     "size_mm": [
+      31.8,
+      27.9,
+      52.7
+     ],
+     "min_z": 0.67
+    },
+    {
+     "name": "pink",
+     "triangles": 1608,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 0.04,
+     "size_mm": [
+      30.7,
+      3.6,
+      4.4
+     ],
+     "min_z": 36.85
+    },
+    {
+     "name": "cream",
+     "triangles": 11308,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 0.51,
+     "size_mm": [
+      22.0,
+      6.1,
+      21.1
+     ],
+     "min_z": 4.34
+    },
+    {
+     "name": "ink",
+     "triangles": 5604,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 0.23,
+     "size_mm": [
+      24.1,
+      13.8,
+      16.5
+     ],
+     "min_z": 31.87
+    },
+    {
+     "name": "white",
+     "triangles": 660,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 2,
+     "volume_cm3": 0.01,
+     "size_mm": [
+      21.8,
+      2.0,
+      2.2
+     ],
+     "min_z": 45.7
+    }
+   ],
+   "watertight": true,
+   "smooth": true,
+   "web": [
+    {
+     "file": null,
+     "color": "#B88554",
+     "name": "caramel"
+    },
+    {
+     "file": null,
+     "color": "#F28C3A",
+     "name": "orange"
+    },
+    {
+     "file": null,
+     "color": "#2F8A57",
+     "name": "pine"
+    },
+    {
+     "file": null,
+     "color": "#7A4E33",
+     "name": "brown"
+    },
+    {
+     "file": null,
+     "color": "#F7A1B5",
+     "name": "pink"
+    },
+    {
+     "file": null,
+     "color": "#F4E9D4",
+     "name": "cream"
+    },
+    {
+     "file": null,
+     "color": "#24283A",
+     "name": "ink"
+    },
+    {
+     "file": null,
+     "color": "#FBFBF8",
+     "name": "white"
+    }
+   ],
+   "preview": "products/sculpt-capybara/preview_fc.bin",
+   "preview_face": true,
+   "download": "",
+   "cover": "products/sculpt-capybara/cover.jpg",
+   "build_seconds": 0,
+   "title_vi": "Capybara \u0110\u1ed9i Qu\u00fdt May M\u1eafn",
+   "download_bytes": 10074095,
+   "dropped": "2026-12-26"
+  },
+  {
    "slug": "hop-pals-3",
    "title": "Hop Pals Jumping Toys (3 minis)",
    "title_vi": "B\u1ed9 3 B\u1ea1n Nh\u1ea3y L\u00f2 Xo",
@@ -5082,6 +5285,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-24 08:55",
- "featured": "hop-pals-3"
+ "updated": "2026-12-26 08:51",
+ "featured": "sculpt-capybara"
 }

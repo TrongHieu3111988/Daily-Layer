@@ -1,0 +1,33 @@
+{
+ "id": "hop",
+ "title": "Toy Hop Race",
+ "hook": "Squash it...\nand let GO!",
+ "captions": {
+  "squash": [
+   "Squaaash...",
+   "Hold it down...",
+   "Ready..."
+  ],
+  "big": [
+   "BOING!",
+   "Big flip!",
+   "Wheee!"
+  ],
+  "hop": [
+   "Hop!",
+   "Boing!",
+   "Hop hop!",
+   "Count along!"
+  ],
+  "hug": [
+   "Hug time!",
+   "Another friend!"
+  ]
+ },
+ "yt_title": "Squash the spring and BOING! Hopping frog game for kids #Shorts",
+ "yt_desc": "Press down, squash the spring, let go: boing! The little frog hops from lily pad to lily pad, and a toy friend waits at the end with a big hug. Hold longer for a flip! Every hop is a number, so small kids count along. One finger, easy enough for a 4-year-old, no ads and no signing up, and the toy friends are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #KidsGames #Counting #Frog #Capybara #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Hop Race",
+ "cap_y": 236
+}

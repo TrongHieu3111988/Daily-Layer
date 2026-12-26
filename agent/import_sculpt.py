@@ -30,6 +30,7 @@ def read_stl(p):
     return uq.astype(np.float32), inv.reshape(-1, 3).astype(np.int64)
 
 BLURB = {
+    "capybara": "Chibi capybara with a boxy snout, sleepy eyes, rosy cheeks and a lucky mandarin orange balanced on its head. A calm little desk buddy all year, and a good-luck gift for Lunar New Year; one solid piece, colour-split for AMS.",
     "lovelotl": "Chibi Valentine axolotl hugging a big red heart: a white body, a wide smile, rosy cheeks and pink gills that end in little hearts. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
     "puppy": "Chibi Valentine puppy hugging a big red heart: long floppy brown ears, a patch round one eye, a button nose, a tiny pink tongue and a wagging tail. A sweet Valentine's Day gift or desk buddy; one solid piece, colour-split for AMS.",
     "chick": "Round little chick with a tuft, rosy cheeks and orange feet. Sculpted in Sculpt Studio and split by colour for AMS.",

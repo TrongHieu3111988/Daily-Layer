@@ -147,6 +147,25 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Hop Race: hold to squash the spring, let go to hop one pad; long holds flip; rounds 1 and 2, a hug at the end of each
+  async hop(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the pads above the Shorts overlay and the URL tag
+    await hold(24); await s.tap("#startBtn"); await hold(6);
+    for (let r = 0; r < 2; r++) {
+      const n = await s.page.evaluate(() => stops.length - 1);
+      for (let k = 0; k < n; k++) {
+        await until(() => running && !busy); await hold(k ? 3 : 18);
+        const big = r === 0 ? k === 0 || k === 2 : k === 1 || k === 3, bb = await (await s.page.$("#room")).boundingBox();
+        await s.page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height * 0.6); await s.page.mouse.down(); if (big) s.mark("squash"); await hold(big ? 26 : 8);
+        await s.page.mouse.up(); s.mark(big ? "big" : "hop");
+        if (k < n - 1) await until(() => !busy, 90); else { await until(() => pal.classList.contains("dance"), 90); s.mark("hug"); }
+      }
+      if (r === 0) await until(() => round === 1, 200); else await hold(62);
+    }
+  },
   // Toy Wiggle Pals Dance: tap the friend holding pieces in the head's colour; they click on and the pal dances (one wrong friend giggles in round 1)
   async wiggle(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
