@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26 08:51",
- "featured": "sculpt-capybara",
+ "updated": "2026-12-27 08:55",
+ "featured": "wiggle-capybaras",
  "toys": [
   {
    "slug": "sculpt-capybara",
@@ -14,7 +14,7 @@
    "icon": "products/sculpt-capybara/icon.png",
    "colour": "#B88554",
    "look": null,
-   "featured": true
+   "featured": false
   },
   {
    "slug": "sculpt-axolotl-heart",

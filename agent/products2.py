@@ -2094,3 +2094,139 @@ def hop_pals(step=0.5):                                 # the preview uses the s
 CATALOG2["hop-pals-3"] = (hop_pals, dict(title="Hop Pals Jumping Toys (3 minis)", title_vi="Bộ 3 Bạn Nhảy Lò Xo", price=0,
     blurb="Three little spring toys that hop when you press their backs: a frog, a bunny and a goat kid, each with a tiny red heart. One piece each, no supports, no assembly. Free, and quick to print for a whole class.",
     tags=["jumping", "spring-toy", "frog", "bunny", "goat", "print-in-place", "valentine", "easter", "lunar-new-year", "class-exchange", "kids", "free"]))
+
+# ---------- Wiggle Capybaras, big one and baby (print-in-place, 2026-12-27) ----------
+# Two chubby face-up capybaras with a mandarin on the head, on the same captured bicone pins as the Rainbow Wiggle Snake
+# (45-degree overhangs, 0.55 mm clearance). Boxy heads with a wide muzzle, cream belly patches, flat paws: no supports.
+# head = half-width, half-length; J = joints along x (head centre x = 0, ears towards -x); W = body half-width per segment.
+WC = {
+    "big":  dict(head=(17.0, 15.0), k=1.0, J=[21.5, 41.0, 59.0, 77.0], W=[12.4, 13.2, 12.6, 11.6], tip=17.5, man=8.8, y=-24.0),
+    "baby": dict(head=(12.8, 11.6), k=0.76, J=[18.0, 36.5], W=[9.6, 9.4], tip=15.0, man=6.9, y=20.0)}
+WC_COL = {"big": "#B07C4C", "baby": "#CB9C6A"}
+WC_ACC = {"orange": "#F28A22", "green": "#3E9B4F", "brown": "#6E4630", "tan": "#D9B48A", "cream": "#F6E7CC", "dark": "#2B2E3A", "rose": "#EE8D9A"}
+
+def _wc_head2(q, c): return rrect2(q, (0, 0), c["head"], 0.62 * c["head"][1])
+
+def _wc_parts(p, kind, i):
+    """(solids added to segment i, accent solids {colour: region}); every accent region is cut from the finished segment"""
+    c = WC[kind]; k = c["k"]; hw, hl = c["head"]; q = _vp_uv(p); add, acc = [], {}
+    def put(nm, s): acc[nm] = s if nm not in acc else np.minimum(acc[nm], s)
+    def layers(ls, z0, z1):
+        taken = None
+        for nm, d in ls:
+            dd = d if taken is None else np.maximum(d, -taken)
+            add.append(extrude(d, p, z0 - 0.4, z1)); put(nm, np.maximum(dd, z0 - p[..., 2]))
+            taken = d if taken is None else np.minimum(taken, d)
+    if i == 0:
+        ears = np.minimum(circ2(q, (hw - 2.6 * k, hl - 0.6 * k), 4.6 * k), circ2(q, (-hw + 2.6 * k, hl - 0.6 * k), 4.6 * k))
+        inn = np.minimum(circ2(q, (hw - 2.0 * k, hl + 0.2 * k), 2.4 * k), circ2(q, (-hw + 2.0 * k, hl + 0.2 * k), 2.4 * k))
+        add.append(_hc_ext(ears, p, h=7.0, r=1.6)); head = _wc_head2(q, c)
+        layers([("brown", np.maximum(inn, -(head - 0.6)))], 6.4, 7.8)
+        m = c["man"]; mc = (0, hl + m * 0.72)                       # mandarin: a round fruit a little taller than the ears
+        man = ell2(q, mc, m * 1.12, m)
+        add.append(_hc_ext(man, p, h=9.0, r=2.6))
+        def leaf(cx, cy, ang, L, W):                                # a pointed leaf: two circles crossing
+            R = (L * L + W * W) / (2 * W); u = (q[..., 0] - cx) * np.cos(ang) + (q[..., 1] - cy) * np.sin(ang); v = -(q[..., 0] - cx) * np.sin(ang) + (q[..., 1] - cy) * np.cos(ang)
+            return np.maximum(np.hypot(u, v - (R - W)) - R, np.hypot(u, v + (R - W)) - R)
+        lf = np.minimum(leaf(m * 0.42, mc[1] + m * 0.34, 0.35, m * 0.5, m * 0.23), leaf(-m * 0.34, mc[1] + m * 0.30, 2.75, m * 0.40, m * 0.19))
+        layers([("green", lf)], 8.0, 10.2)
+        put("orange", np.maximum.reduce([man - 0.05, -head, -acc["green"]]))
+        eyes = np.minimum(ell2(q, (9.0 * k, 4.0 * k), 2.0 * k, 2.4 * k), ell2(q, (-9.0 * k, 4.0 * k), 2.0 * k, 2.4 * k))
+        eyes = np.maximum(eyes, -np.minimum(circ2(q, (9.7 * k, 5.0 * k), 0.75 * max(k, 0.85)), circ2(q, (-8.3 * k, 5.0 * k), 0.75 * max(k, 0.85))))
+        nost = np.minimum(ell2(q, (2.5 * k, -0.9 * k), 1.25 * k, 0.85 * k, ang=0.5), ell2(q, (-2.5 * k, -0.9 * k), 1.25 * k, 0.85 * k, ang=-0.5))
+        t = max(0.55, 0.62 * k)
+        smile = np.minimum(*[np.maximum(np.abs(circ2(q, (s * 1.9 * k, -4.9 * k), 1.9 * k)) - t, q[..., 1] + 4.9 * k) for s in (1, -1)])
+        smile = np.minimum(smile, cap2(q, (0, -3.2 * k), (0, -4.9 * k), t))
+        rose = np.minimum(circ2(q, (11.9 * k, -2.0 * k), 2.0 * k), circ2(q, (-11.9 * k, -2.0 * k), 2.0 * k))
+        muzzle = rrect2(q, (0, -3.6 * k), (8.4 * k, 5.6 * k), 4.6 * k)
+        inset = head + 1.6
+        layers([(nm, np.maximum(d, inset)) for nm, d in (("dark", np.minimum.reduce([eyes, nost, smile])), ("tan", muzzle), ("rose", rose))], VP_D0, VP_D1)
+    else:
+        J = c["J"]; n = len(J); x0 = J[i - 1]; w = c["W"][i - 1]
+        x1 = J[i] if i < n else x0 + c["tip"]
+        mid = x0 + 9.9 if i < n else x0 + 10.4
+        if i == 1 or i == n:                                        # flat paws with dark brown mitts
+            for s in (1, -1):
+                a = (x0 + 7.0, s * (w - 3.0)); b = (x0 + 9.5, s * (w + 3.4 * k)) if i == 1 else (x0 + 12.0, s * (w + 1.8 * k))
+                leg = cap2(p, a, b, 3.6 * max(k, 0.85)); add.append(_hc_ext(leg, p, h=6.8, r=1.6))
+                put("brown", np.maximum(leg - 0.05, w + 1.4 * k - np.abs(p[..., 1])))
+        ins = 0.0 if i < n else 0.6
+        patch = ell2(p, (mid, 0), 2.9 + ins, 0.56 * w)              # belly patch between the joint discs
+        layers([("cream", patch)], VP_D0, VP_D1 - 0.5)
+    return add, acc
+
+def _wc_seg(p, kind, i):
+    c = WC[kind]; J = c["J"]; n = len(J)
+    x0 = J[i - 1] if i > 0 else -60.0
+    x1 = J[i] if i < n else J[-1] + c["tip"]
+    if i == 0: plan = np.minimum(_wc_head2(_vp_uv(p), c), rrect2(p, (x1 - 5.0, 0), (5.0, 5.4), 1.0))
+    elif i < n: plan = np.minimum(rrect2(p, ((x0 + 1.5 + x1 - 5.0) / 2, 0), ((x1 - x0 - 6.5) / 2, c["W"][i - 1]), 5.0), rrect2(p, (x1 - 5.0, 0), (5.0, 5.4), 1.0))
+    else: plan = rrect2(p, ((x0 + 1.5 + x1) / 2, 0), ((x1 - x0 - 1.5) / 2, c["W"][i - 1]), 6.6)
+    plan = np.maximum(plan, np.maximum(x0 - p[..., 0], p[..., 0] - x1))
+    s = _hc_ext(plan, p)
+    s = np.minimum(s, np.minimum.reduce(_wc_parts(p, kind, i)[0]))
+    if i < n:
+        s = np.minimum(s, _hc_ext(circ2(p, (x1, 0), SNK_WRAP), p))
+        cav = np.minimum(_wf_pin(p, x1) - SNK_CLR, circ2(p, (x1, 0), 2.0 + SNK_CLR))
+        slot = np.abs(np.arctan2(p[..., 1], p[..., 0] - x1)) - np.radians(50)
+        s = diff(s, cav, slot)
+    if i > 0:
+        s = diff(s, circ2(p, (x0, 0), SNK_WRAP + SNK_CLR))
+        pin = np.maximum(_wf_pin(p, x0), _hc_ext(circ2(p, (x0, 0), 6.0), p))
+        s = union(s, pin, extrude(rrect2(p, (x0 + 3.8, 0), (3.8, 1.6), 0.5), p, 2.4, 6.6))
+    return s
+
+def _wc_range(kind, i):
+    J = WC[kind]["J"]; n = len(J)
+    return (J[i - 1] - 7.0) if i > 0 else -34.0, (J[i] + 7.5) if i < n else J[-1] + WC[kind]["tip"] + 1.5
+
+def _wc_sdf(kind, segs, part=None):
+    def f(P):
+        sh = P.shape[:-1]; Q = P.reshape(-1, 3); out = np.full(len(Q), 50.0)
+        for i in segs:
+            a, b = _wc_range(kind, i); m = (Q[:, 0] > a - 0.5) & (Q[:, 0] < b + 0.5)
+            if not m.any(): continue
+            s = _wc_seg(Q[m], kind, i)
+            if part is not None:
+                acc = _wc_parts(Q[m], kind, i)[1]
+                if part == "body": s = diff(s, *acc.values())
+                else: s = np.maximum(s, acc[part]) if part in acc else np.full(len(s), 50.0)
+            out[m] = np.minimum(out[m], s)
+        return out.reshape(sh)
+    return f
+
+def _wc_job(a):
+    """One mesh: the whole print (part None), one colour of it, or one posed segment colour for the shop preview."""
+    kind, seg, part, step = a; c = WC[kind]; n = len(c["J"]) + 1
+    lo, hi = (-34.0, -23.0, 0.0), (c["J"][-1] + c["tip"] + 1.0, 23.0, VP_D1 + 0.6)
+    if seg is None: return _vp_mesh(_wc_sdf(kind, range(n), part), lo, hi, step)
+    r = _wc_range(kind, seg); v, f = _vp_mesh(_wc_sdf(kind, [seg], part), (r[0] - 1, lo[1], 0), (r[1] + 1, hi[1], hi[2]), step)
+    T = np.eye(3); bend = [0, 14, -20, -16, 22] if kind == "big" else [0, -18, 26]
+    for i in range(1, seg + 1):
+        jx = c["J"][i - 1]; cs, sn = np.cos(np.radians(bend[i])), np.sin(np.radians(bend[i]))
+        T = T @ np.array([[cs, -sn, jx - cs * jx], [sn, cs, -sn * jx], [0, 0, 1]])
+    if len(f):
+        xy = np.c_[v[:, :2], np.ones(len(v))] @ T.T; v = np.c_[xy[:, :2], v[:, 2]]
+    return v, f
+
+def wiggle_capybaras(step=0.3):                        # keep 0.3: coarser grids bridge the 0.55 mm joint gaps
+    from multiprocessing import get_context
+    prn = step <= 0.3; parts = ["body"] + list(WC_ACC)
+    if prn: jobs = [(k, None, pt, step) for k in WC for pt in [None] + parts]
+    else: jobs = [(k, i, pt, 0.5) for k in WC for i in range(len(WC[k]["J"]) + 1) for pt in parts]
+    with get_context("fork").Pool(4) as pool: res = pool.map(_wc_job, jobs, chunksize=1)
+    cols = {**WC_COL, **WC_ACC}; d, prints = {}, []
+    for (kind, seg, pt, _), (v, f) in zip(jobs, res):
+        if not len(f): continue
+        off = np.array([-30.0 if kind == "big" else (-30.0 if prn else 2.0), WC[kind]["y"], 0], np.float32); v = (v + off).astype(np.float32)
+        if pt is None: prints.append((kind, v, f, WC_COL[kind])); continue
+        nm = kind if pt == "body" else pt
+        a, b = d.get(nm, (np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64))); d[nm] = (np.concatenate([a, v]), np.concatenate([b, f + len(a)]))
+    col = [(nm, v, f, cols[nm]) for nm, (v, f) in d.items()]
+    return dict(parts=col, print_parts=prints, expect_shells=sum(len(c["J"]) + 1 for c in WC.values()), colour_3mf=col,
+                meta=dict(view=(62, -90), line="print-in-place",
+                          print_hint="A big capybara and its baby on one plate (or print one at a time). Print-in-place, flat on the bed, no supports, no assembly: 8 segments on 6 captured pins, 45-degree overhangs only, 0.55 mm clearance. 0.2 mm layers, 2 walls, PLA. One STL per capybara for a single colour each, plus a 3MF pre-split by colour for AMS. Flex each joint gently after printing. New design, checked by computer but not test-printed yet: print the baby first. Contains small parts: not for children under 3."))
+
+CATALOG2["wiggle-capybaras"] = (wiggle_capybaras, dict(title="Wiggle Capybara and Baby (2 pack)", title_vi="Bộ Đôi Capybara Uốn Éo", price=1.99,
+    blurb="A chubby articulated capybara and its baby, each with a lucky mandarin on its head. They print in one piece and wiggle straight off the bed: no supports, no assembly.",
+    tags=["flexi", "print-in-place", "fidget", "capybara", "mandarin", "lunar-new-year", "class-exchange", "kids"]))

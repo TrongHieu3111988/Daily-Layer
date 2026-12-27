@@ -195,6 +195,11 @@
    "id": "hop",
    "artifact": "https://claude.ai/artifact/VQnn5zQGpz55XkSa4gRW2y",
    "library": "2d"
+  },
+  {
+   "id": "balance",
+   "artifact": "https://claude.ai/artifact/X7PajEfY1DjrJKj3WSau16",
+   "library": "2d"
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+ "id": "balance",
+ "title": "Toy Mandarin Balance",
+ "hook": "How many can he\nBALANCE?",
+ "captions": {
+  "plop": [
+   "Plop!",
+   "Don't wobble!",
+   "One more!",
+   "Steady..."
+  ],
+  "oops": [
+   "Hee hee! Not me!"
+  ],
+  "count": [
+   "Count with me!",
+   "1, 2, 3, 4!"
+  ],
+  "ahh": [
+   "Ahhh... bath time",
+   "So happy!"
+  ]
+ },
+ "yt_title": "Capybara balances mandarins on its head! Counting game for kids #Shorts",
+ "yt_desc": "A sleepy capybara sits in a warm bath. See whose turn it is, tap that toy friend and plop: a mandarin lands on the capybara's head! The stack wobbles but never falls, then you count the mandarins together. One finger, easy enough for a 4-year-old, no ads and no signing up, and the toy friends are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #Capybara #KidsGames #Counting #Mandarin #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Mandarin Balance",
+ "cap_y": 236
+}

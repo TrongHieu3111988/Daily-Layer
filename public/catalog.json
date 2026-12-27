@@ -3,6 +3,108 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "wiggle-capybaras",
+   "title": "Wiggle Capybara and Baby (2 pack)",
+   "title_vi": "B\u1ed9 \u0110\u00f4i Capybara U\u1ed1n \u00c9o",
+   "price": 1.99,
+   "blurb": "A chubby articulated capybara and its baby, each with a lucky mandarin on its head. They print in one piece and wiggle straight off the bed: no supports, no assembly.",
+   "tags": [
+    "flexi",
+    "print-in-place",
+    "fidget",
+    "capybara",
+    "mandarin",
+    "lunar-new-year",
+    "class-exchange",
+    "kids"
+   ],
+   "line": "print-in-place",
+   "print_hint": "A big capybara and its baby on one plate (or print one at a time). Print-in-place, flat on the bed, no supports, no assembly: 8 segments on 6 captured pins, 45-degree overhangs only, 0.55 mm clearance. 0.2 mm layers, 2 walls, PLA. One STL per capybara for a single colour each, plus a 3MF pre-split by colour for AMS. Flex each joint gently after printing. New design, checked by computer but not test-printed yet: print the baby first. Contains small parts: not for children under 3.",
+   "parts": [
+    {
+     "name": "big",
+     "triangles": 1134332,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 5,
+     "volume_cm3": 26.64,
+     "size_mm": [
+      124.6,
+      38.8,
+      10.9
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "baby",
+     "triangles": 592900,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 3,
+     "volume_cm3": 13.08,
+     "size_mm": [
+      75.0,
+      30.5,
+      10.9
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/wiggle-capybaras/web_big.bin",
+     "color": "#B07C4C",
+     "name": "big"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_orange.bin",
+     "color": "#F28A22",
+     "name": "orange"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_green.bin",
+     "color": "#3E9B4F",
+     "name": "green"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_brown.bin",
+     "color": "#6E4630",
+     "name": "brown"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_tan.bin",
+     "color": "#D9B48A",
+     "name": "tan"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_rose.bin",
+     "color": "#EE8D9A",
+     "name": "rose"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_cream.bin",
+     "color": "#F6E7CC",
+     "name": "cream"
+    },
+    {
+     "file": "products/wiggle-capybaras/web_baby.bin",
+     "color": "#CB9C6A",
+     "name": "baby"
+    }
+   ],
+   "download": "",
+   "cover": "products/wiggle-capybaras/cover.jpg",
+   "build_seconds": 109.4,
+   "download_bytes": 49431566,
+   "dropped": "2026-12-27"
+  },
+  {
    "slug": "sculpt-capybara",
    "title": "Chibi Lucky Capybara",
    "price": 2.49,
@@ -5285,6 +5387,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-26 08:51",
- "featured": "sculpt-capybara"
+ "updated": "2026-12-27 08:55",
+ "featured": "wiggle-capybaras"
 }

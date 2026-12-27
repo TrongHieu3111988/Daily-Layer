@@ -147,6 +147,28 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Mandarin Balance: tap the friend in the picture, its mandarin lands on the capybara's stack (one wrong friend giggles); rounds 1 and 2
+  async balance(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the friends above the Shorts overlay and the URL tag
+    await s.page.clock.pauseAt(await s.page.evaluate(() => Date.now() + 200));   // real time must not leak into the fake clock, or the bath scene is cut short
+    await hold(24); await s.tap("#startBtn"); await hold(6);
+    for (let r = 0; r < 2; r++) {
+      await until(() => running && !busy && filled === 0); await hold(r === 0 ? 26 : 16);
+      const n = await s.page.evaluate(() => pals.length);
+      for (let k = 0; k < n; k++) {
+        await until(() => running && !busy); await hold(k ? 9 : 4);
+        const ix = await s.page.evaluate(() => ({ ok: pals.indexOf(order[filled]), no: pals.findIndex(o => o !== order[filled] && !o.done) }));
+        if (r === 0 && k === 1 && ix.no >= 0) { await s.tap(`.pal >> nth=${ix.no}`); s.mark("oops"); await hold(32); }
+        await s.tap(`.pal >> nth=${ix.ok}`); await until(() => busy && stack.length && !stack.at(-1).free, 60); s.mark("plop");
+      }
+      await until(() => document.getElementById("say").textContent === K.t("count"), 90); s.mark("count");
+      await until(() => floating, 160); s.mark("ahh"); await hold(r === 0 ? 40 : 64);
+      if (r === 0) await until(() => round === 1, 200);
+    }
+  },
   // Toy Hop Race: hold to squash the spring, let go to hop one pad; long holds flip; rounds 1 and 2, a hug at the end of each
   async hop(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

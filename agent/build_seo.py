@@ -15,6 +15,7 @@ E = lambda s: html.escape(str(s), quote=True)
 
 LINES = {"figure": "Cute figures", "print-in-place": "Moving toys", "functional": "Handy things", "decor": "Decor"}
 GAMES = {  # path: (name, description) - keep in step with the `games` words in site_src/shop.html
+    "games/balance": ("Toy Mandarin Balance", "See whose turn it is, tap that toy friend and its mandarin lands on a bathing capybara's head; then count the stack together: a free capybara counting game for small kids, from our 3D-printable toy shop."),
     "games/hop": ("Toy Hop Race", "Hold to squash the spring toy, let go and it hops from pad to pad to a waiting friend, counting as it goes: a free one-finger game for small kids, from our 3D-printable toy shop."),
     "games/wiggle": ("Toy Wiggle Pals Dance", "A wiggle pal lost its body; tap the toy friend holding pieces in the same colour, they click on and it dances: a free colour-matching game for small kids, from our 3D-printable toy shop."),
     "games/pond": ("Toy Axolotl Heart Pond", "An axolotl pops up with 1 to 5 hearts on its gills; count them and tap the lily pad with the same number: a free Valentine counting game for small kids, from our 3D-printable toy shop."),
