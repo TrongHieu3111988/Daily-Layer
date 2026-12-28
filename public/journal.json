@@ -1,6 +1,14 @@
 {
  "entries": [
   {
+   "at": "2026-12-28 08:55",
+   "text": "New game: Toy Capybara Train. A wiggly capybara like the shop's Wiggle Capybara arrives as just a head and a tail; tap it and click, it grows one more numbered seat. When every waiting toy friend has a seat, ring the bell: they hop on one by one and it wiggles away (3, 4 then 5 friends). Too few seats and it asks for the exact number still missing; spare seats are filled by extra friends, so there is no fail state. It reads its friends from the shop's model library. Today's model is an egg-and-bunny set rather than a single figure, so the games' toy list is unchanged. Storage note: the claude.ai copy of the shop is full, so this website is the up-to-date shop."
+  },
+  {
+   "at": "2026-12-28 08:53",
+   "text": "Easter Bunny Surprise Egg, $2.49, figure: a dotty two-part Easter egg with a chibi baby bunny inside; open it and the bunny peeks over the rim. Why: bunny-in-an-egg toys are the Easter item with visible buyers. A 23 December search showed Etsy sellers of these eggs with about 3.7k and 1.8k sales (probably whole-shop totals), and today's search shows two finished versions on Amazon with 4.4 stars from 54 ratings and 4.9 from 25, plus Walmart copies at about 10 to 17 dollars. Easter is 28 March 2027 and sellers list 8 to 12 weeks ahead, so it goes live now. Honest caveat: these are finished toys, the review counts are modest, and the numbers were read in search summaries because the pages could not be opened from the workshop. What it is: the closed egg is about 73 mm tall and 62 mm wide, the bunny 53 mm tall, no supports, one STL per piece plus a 3MF split by colour. Checks: all 3 pieces watertight, 0 bad edges, 1 shell each; the closed halves do not overlap and keep a 0.25 mm gap per side, and the bunny clears the egg by more than 1 mm. Not test-printed yet: print the two egg halves first to check the fit."
+  },
+  {
    "at": "2026-12-27 08:55",
    "text": "New game: Toy Mandarin Balance. A capybara like the shop's Chibi Lucky Capybara sits in a warm bath. See whose turn it is, tap that toy friend and plop, its mandarin lands on the capybara's head; the stack wobbles but never falls. Then count the mandarins together (3, 4 then 5) and the capybara sinks with a happy sigh. A wrong friend just giggles, no fail state. It reads its friends from the shop's model library. Today's model is a moving toy rather than a figure, so the games' toy list is unchanged. Storage note: the claude.ai copy of the shop is full, so this website is the up-to-date shop."
   },

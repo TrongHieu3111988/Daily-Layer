@@ -15,6 +15,7 @@ E = lambda s: html.escape(str(s), quote=True)
 
 LINES = {"figure": "Cute figures", "print-in-place": "Moving toys", "functional": "Handy things", "decor": "Decor"}
 GAMES = {  # path: (name, description) - keep in step with the `games` words in site_src/shop.html
+    "games/ride": ("Toy Capybara Train", "Tap a wiggly capybara to add numbered seats, ring the bell when every toy friend has one and they all ride off: a free capybara counting game for small kids, from our 3D-printable toy shop."),
     "games/balance": ("Toy Mandarin Balance", "See whose turn it is, tap that toy friend and its mandarin lands on a bathing capybara's head; then count the stack together: a free capybara counting game for small kids, from our 3D-printable toy shop."),
     "games/hop": ("Toy Hop Race", "Hold to squash the spring toy, let go and it hops from pad to pad to a waiting friend, counting as it goes: a free one-finger game for small kids, from our 3D-printable toy shop."),
     "games/wiggle": ("Toy Wiggle Pals Dance", "A wiggle pal lost its body; tap the toy friend holding pieces in the same colour, they click on and it dances: a free colour-matching game for small kids, from our 3D-printable toy shop."),
@@ -63,7 +64,7 @@ HOME_DESC = ("Free games where kids draw and sculpt their own toys, plus a new 3
 CSS = """
 .crumbs{font-size:14px;color:var(--muted);margin:0 0 10px}.crumbs a{color:var(--muted)}
 .hero{display:grid;gap:22px}@media (min-width:720px){.hero{grid-template-columns:1fr 1fr;align-items:start}}
-.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:var(--sky);display:block}
+.hero img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;background:var(--sky);display:block}
 .price{font-family:var(--f-display);font-weight:800;font-size:28px;margin:6px 0 14px}
 .cta{display:inline-block;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:18px;padding:12px 20px;border-radius:16px;text-decoration:none;margin:0 8px 8px 0}
 .cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
@@ -71,7 +72,7 @@ dl.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;padding:0;list-style:none}.tags li{background:var(--sky);border-radius:99px;padding:2px 10px;font-size:13.5px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:12px}
 .card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--sky)}.card span{display:block;padding:8px 10px;font-weight:700;font-size:14.5px;line-height:1.3}
+.card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;background:var(--sky)}.card span{display:block;padding:8px 10px;font-weight:700;font-size:14.5px;line-height:1.3}
 .card small{display:block;padding:0 10px 10px;color:var(--muted)}
 """
 

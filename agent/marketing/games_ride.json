@@ -1,0 +1,36 @@
+{
+ "id": "ride",
+ "title": "Toy Capybara Train",
+ "hook": "How LONG can this\ncapybara get?",
+ "captions": {
+  "seat": [
+   "Click! 1 seat",
+   "2 seats!",
+   "3 seats!",
+   "1...",
+   "2...",
+   "3...",
+   "4 seats!"
+  ],
+  "oops": [
+   "One more seat!"
+  ],
+  "extra": [
+   "One extra seat?"
+  ],
+  "aboard": [
+   "All aboard!",
+   "Hop on, everyone!"
+  ],
+  "ride": [
+   "Wiggle, wiggle!",
+   "Bye bye, train!"
+  ]
+ },
+ "yt_title": "This capybara is a TRAIN! Counting game for kids #Shorts",
+ "yt_desc": "Tap the wiggly capybara and click, it grows one more seat! Count the seats, ring the bell when every toy friend has one, and off they wiggle. Too few seats? It just asks for one more. Too many? More friends hop on. One finger, easy enough for a 4-year-old, no ads and no signing up, and the toy friends are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #Capybara #KidsGames #Counting #Train #Toddler #Preschool #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Capybara Train",
+ "cap_y": 236
+}

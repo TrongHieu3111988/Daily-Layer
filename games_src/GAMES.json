@@ -200,6 +200,11 @@
    "id": "balance",
    "artifact": "https://claude.ai/artifact/X7PajEfY1DjrJKj3WSau16",
    "library": "2d"
+  },
+  {
+   "id": "ride",
+   "artifact": "https://claude.ai/artifact/UPpZCvhQnwyb9LaiY7iUPe",
+   "library": "2d"
   }
  ]
 }

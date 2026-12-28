@@ -147,6 +147,25 @@ const DIRECTORS = {
     }
     await until(() => !document.getElementById("over").hidden, 200); await hold(50);
   },
+  // Toy Capybara Train: tap the capybara to add seats, ring too early once ("more seats, please"), then ride; rounds 1 and 2 (one spare seat for an extra friend)
+  async ride(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:158px}" });   // keep the bell above the Shorts overlay and the URL tag
+    await s.page.clock.pauseAt(await s.page.evaluate(() => Date.now() + 200));
+    await hold(20); await s.tap("#startBtn"); await hold(4);
+    for (let r = 0; r < 2; r++) {
+      await until(() => running && !busy && seats() === 0, 120); await hold(r === 0 ? 14 : 8);
+      const n = await s.page.evaluate(() => pals.length);
+      for (let i = 0; i < n + r; i++) {
+        if (r === 0 && i === n - 1) { await s.tap("#bell"); s.mark("oops"); await hold(34); }
+        await s.tap("#pull"); s.mark(i === n ? "extra" : "seat"); await hold(i === n ? 26 : 17);
+      }
+      await hold(6); await s.tap("#bell"); s.mark("aboard");
+      await until(() => trip && trip.out, 260); s.mark("ride"); await until(() => !trip || !trip.out, 90);
+    }
+  },
   // Toy Mandarin Balance: tap the friend in the picture, its mandarin lands on the capybara's stack (one wrong friend giggles); rounds 1 and 2
   async balance(s) {
     const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };

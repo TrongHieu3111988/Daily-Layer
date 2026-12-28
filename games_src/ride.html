@@ -1,0 +1,218 @@
+<title>Toy Capybara Train</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Capybara Train: tap the wiggly capybara to click on one more seat, ring the bell when every waiting friend has one, and off they ride. */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(#CDEBFF,#FFF1D6)}
+:root[data-theme="dark"] .stage{background:linear-gradient(#1C2556,#4A2F5E)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#1C2556,#4A2F5E)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{position:relative;z-index:8;margin:8px 14px 0;padding:6px 18px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--ink);text-align:center;min-height:62px;display:flex;align-items:center;gap:10px;max-width:94%}
+.say img{width:48px;height:48px;object-fit:contain;flex:none}
+.room{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
+.room svg,.room img{pointer-events:none;-webkit-user-drag:none;display:block}
+.hill{position:absolute;border-radius:50% 50% 0 0;border-top:4px solid var(--outline);z-index:0}
+.ground{position:absolute;left:-4%;width:108%;background:linear-gradient(#A5DD8C,#7CC56B);border-top:4px solid var(--outline);z-index:1}
+.plat{position:absolute;background:#FFE3B8;border:3px solid var(--outline);border-radius:24px;z-index:2}
+.garland{position:absolute;left:0;top:4px;width:100%;height:54px;z-index:1}
+
+.pc,.rider{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+.pc{z-index:4;height:190px}.pc.h{z-index:5}
+.pc svg{width:100%;height:100%;overflow:visible}
+.pc b{position:absolute;left:0;width:100%;top:113px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:46px;line-height:1;color:#fff;-webkit-text-stroke:9px #1B2547;paint-order:stroke fill;transition:transform .2s}
+.pc.num b{transform:scale(1.45)}
+.pc .plus{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+.pc.quiet .plus{display:none}
+.rider{width:118px;height:118px;object-fit:contain;object-position:50% 100%;z-index:6}
+#pull{position:absolute;z-index:7;border:0;background:none;padding:0;border-radius:30px;touch-action:manipulation}
+#pull.hint{animation:halo .9s ease-in-out infinite}
+.pal{position:absolute;z-index:3;padding:0;border:0;background:none;border-radius:22px;touch-action:manipulation}
+.pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.pal.gone{visibility:hidden}
+.pal.hop img{animation:cheer .5s ease-in-out 2}
+#bell{position:absolute;z-index:7;touch-action:manipulation;font-size:22px;padding:10px 20px;white-space:nowrap}
+#bell svg{width:30px;height:30px}
+#bell.hint{animation:glow .9s ease-in-out infinite}
+#bell:disabled{opacity:.55}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.18)}}
+@keyframes cheer{0%,100%{transform:none}50%{transform:translateY(-14%)}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 4px rgba(255,201,60,.25)}50%{box-shadow:0 0 0 9px rgba(255,201,60,.95)}}
+@keyframes glow{0%,100%{transform:none}50%{transform:scale(1.08);box-shadow:0 0 0 8px #FFC93C}}
+.overlay{overflow:auto}
+@media (max-width:480px){.bar h1{white-space:normal;font-size:17px;line-height:1}}
+@media (max-height:560px){#introArt,.overlay .stars{display:none!important}.say{min-height:0;margin-top:4px;padding:3px 14px;font-size:17px}.say img{width:32px;height:32px}.round{padding-top:4px}.garland{display:none}}
+@media (prefers-reduced-motion:reduce){.pc .plus,.pal.hop img,#pull.hint,#bell.hint{animation:none!important}#pull.hint{box-shadow:0 0 0 6px #FFC93C}#bell.hint{outline:5px solid #FFC93C}.pc b{transition:none}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Capybara Train</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="5" fill="#B98552" stroke="#1B2547" stroke-width="2"/><rect x="7" y="4" width="10" height="6" rx="3" fill="#FF6B57" stroke="#1B2547" stroke-width="2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="230" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">A seat for everyone!</h2>
+    <p data-t="introP">Tap the capybara and click, it grows one more seat! When every friend has a seat, ring the bell and ride.</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">All aboard!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">What a long capybara!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Capybara Train", back: "Back", sound: "Sound on or off", introH: "A seat for everyone!", introP: "Tap the capybara and click, it grows one more seat! When every friend has a seat, ring the bell and ride.", start: "All aboard!", again: "Play again", home: "More games",
+  need: n => n + " friends want a ride!", seats: n => n === 1 ? "1 seat!" : n + " seats!", more: n => n === 1 ? "1 more seat, please!" : n + " more seats, please!", max: "So long! Ring the bell!", friend: n => "A seat for " + n + "!", hop: "Hop on, everyone!", extra: "Room for more friends!", bye: n => n + " friends! Wiggle, wiggle!",
+  bell: "Go!", pull: "Add one more seat", overH: "What a long capybara!", overP: n => n + " toy friends had a ride. The capybara loved it!" };
+K.words.vi = { title: "Tàu Capybara", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Ai cũng có chỗ ngồi!", introP: "Chạm vào capybara, tách, thêm một chỗ ngồi! Khi bạn nào cũng có chỗ thì rung chuông và lên đường.", start: "Lên tàu nào!", again: "Chơi lại", home: "Trò khác",
+  need: n => n + " bạn muốn đi tàu!", seats: n => n + " chỗ ngồi!", more: n => "Thêm " + n + " chỗ nữa nhé!", max: "Dài quá rồi! Rung chuông thôi!", friend: n => "Một chỗ cho " + n + " nhé!", hop: "Mời cả nhà lên tàu!", extra: "Còn chỗ cho bạn khác nữa!", bye: n => n + " bạn! Uốn éo, uốn éo!",
+  bell: "Đi thôi!", pull: "Thêm một chỗ ngồi", overH: "Capybara dài ơi là dài!", overP: n => n + " bạn đồ chơi đã được đi tàu. Capybara vui lắm!" };
+
+const ROUNDS = [3, 4, 5], MAX = 6, INK = "#1B2547", NOTES = [523, 587, 659, 698, 784, 880], CUSH = ["#FF6B57", "#FFC93C", "#3FBF7F", "#5DB8FF", "#8C6BF2", "#FF8FB8"];
+const S = `stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`, FUR = "#B98552", FUR2 = "#A87446";
+const leg = x => `<rect x="${x}" y="-26" width="22" height="28" rx="10" fill="${FUR2}" ${S}/>`;
+const joint = x => `<circle cx="${x}" cy="-46" r="13" fill="#D9B48A" ${S}/>`;
+// our own wiggly capybara, like the shop's Wiggle Capybara, seen from the side; 100 units = one seat, y = 0 is the ground
+const HEAD = `<svg viewBox="0 -180 130 190" aria-hidden="true">${leg(84)}<rect x="62" y="-80" width="66" height="64" rx="24" fill="${FUR}" ${S}/><circle cx="97" cy="-116" r="11" fill="${FUR2}" ${S}/><path d="M22 -122H86C104 -122 113 -106 113 -84C113 -56 98 -40 70 -40H26C10 -40 4 -50 5 -66L8 -106C9 -116 13 -122 22 -122Z" fill="${FUR}" ${S}/><path d="M22 -118H32C40 -112 44 -98 44 -82C44 -62 40 -48 30 -44H26C13 -44 8 -52 9 -66L12 -106C13 -114 16 -118 22 -118Z" fill="#D9B48A"/><ellipse cx="19" cy="-103" rx="6" ry="5" fill="${INK}"/><path d="M10 -66Q22 -54 36 -63" fill="none" ${S}/><circle cx="66" cy="-97" r="8" fill="${INK}"/><circle cx="63" cy="-100" r="3" fill="#fff"/><circle cx="74" cy="-72" r="9" fill="#FF8FA3" opacity=".8"/><g><ellipse cx="60" cy="-140" rx="21" ry="18" fill="#FF9B3D" ${S}/><path d="M60 -156C62 -170 74 -172 82 -168C78 -158 70 -154 60 -156Z" fill="#3FBF7F" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></svg>`;
+const SEG = c => `<svg viewBox="0 -180 100 190" aria-hidden="true">${leg(16)}${leg(62)}<rect x="3" y="-78" width="94" height="62" rx="26" fill="${FUR}" ${S}/><rect x="16" y="-90" width="68" height="22" rx="11" fill="${c}" ${S}/>${joint(0)}</svg>`;
+const TAIL = `<svg viewBox="0 -180 70 190" aria-hidden="true">${leg(20)}<path d="M4 -70C30 -84 66 -74 66 -46C66 -22 50 -16 30 -16H4Z" fill="${FUR}" ${S}/>${joint(0)}<g class="plus"><circle cx="40" cy="-108" r="24" fill="#FFC93C" ${S}/><path d="M40 -120V-96M28 -108H52" ${S}/></g></svg>`;
+const BELL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17c2-2 2-4 2-7a5 5 0 0110 0c0 3 0 5 2 7z" fill="#FFC93C" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="19.500" r="2.300" fill="${INK}"/></svg>`;
+const LANTERNS = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="54" viewBox="0 0 400 54"><path d="M0 4Q100 22 200 6T400 4" fill="none" stroke="${INK}" stroke-width="3"/>${[40, 120, 200, 280, 360].map((x, i) => `<g transform="translate(${x} ${[18, 22, 16, 9, 12][i]})"><ellipse cy="10" rx="13" ry="10" fill="#FF6B57" stroke="${INK}" stroke-width="3"/><rect x="-6" y="-3" width="12" height="4" fill="#FFC93C"/><path d="M0 21v8" stroke="#FFC93C" stroke-width="4"/></g>`).join("")}</svg>`;
+
+let toys = [], used = new Set(), pals = [], extras = [], pieces = [], riders = [], round = 0, total = 0, running = false, busy = true, idle = null, timers = [], raf = 0, last = 0, G = {}, k = .7, off = 0, trip = null, amp = 0, pull = null, bell = null, deco = {};
+const $ = id => document.getElementById(id), room = $("room");
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 500) : ms)));
+// how much empty air a toy's picture has under its feet, so every friend stands on the ground
+function foot(t) { if (t.foot === undefined) { t.foot = 0; try { const c = document.createElement("canvas"), n = 80; c.width = c.height = n; const x = c.getContext("2d"); x.drawImage(t.img, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let y = n - 1; while (y > 0) { let any = false; for (let i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 60) { any = true; break; } if (any) break; y--; } t.foot = (n - 1 - y) / n; } catch (e) {} } return t.foot; }
+const seats = () => pieces.length - 2, limit = () => Math.min(MAX, ROUNDS[round] + 2);
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function el(cls, html, tag = "div") { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; room.appendChild(e); return e; }
+function say(text, toy) { const s = $("say"); s.textContent = ""; if (toy) { const i = document.createElement("img"); i.src = toy.img.src; i.alt = ""; s.appendChild(i); } const t = document.createElement("span"); t.textContent = text; s.appendChild(t); }
+// tall screens: the train above, friends waiting on a platform below; short wide screens: the platform beside the train
+function layout() {
+  const W = room.clientWidth, H = room.clientHeight, n = pals.length; if (!W || !n) return;
+  const wide = W > H * 1.25, tw = wide ? W * 0.62 : W, bh = 54, cols = Math.min(3, n), rows = Math.ceil(n / cols);
+  const line = wide ? H * 0.88 : H * 0.44, px = wide ? tw + 4 : 12, pw = wide ? W - tw - 14 : W - 24, y0 = wide ? 6 : line + 22, room0 = (wide ? H - 6 : H - 10) - y0 - bh - 14;
+  const cell = Math.min(pw / cols, room0 / rows, 150), ps = cell * 0.94, ph = Math.min(room0, rows * cell + 26), py = y0 + (room0 - ph) * (wide ? 1 : 0.4);
+  G = { W, H, tw, line, wide };
+  Object.assign(deco.ground.style, { top: line - 6 + "px", height: H - line + 12 + "px" });
+  Object.assign(deco.h1.style, { left: "-12%", width: "70%", height: H * 0.2 + "px", top: line - H * 0.15 + "px" }); Object.assign(deco.h2.style, { left: "48%", width: "70%", height: H * 0.26 + "px", top: line - H * 0.2 + "px" });
+  Object.assign(deco.plat.style, { left: px + "px", top: py + "px", width: pw + "px", height: ph + "px" });
+  pals.forEach((p, i) => { const r = (i / cols) | 0, inRow = Math.min(cols, n - r * cols), c = i - r * cols, x = px + pw / 2 + (c - (inRow - 1) / 2) * Math.min(cell * 1.08, pw / cols), y = py + (ph - rows * cell) / 2 + r * cell + (cell - ps) / 2; p.x = x; p.y = y; p.s = ps; Object.assign(p.el.style, { left: x - ps / 2 + "px", top: y + "px", width: ps + "px", height: ps + "px" }); });
+  Object.assign(bell.style, { left: px + pw / 2 + "px", top: py + ph + 8 + "px", height: bh - 6 + "px", translate: "-50% 0" });
+}
+function size() { return Math.min(G.tw * 0.95 / (2 + seats()) / 100, G.line / (G.wide ? 200 : 240), 0.96); }
+function home() { return (G.tw - (200 + 100 * seats()) * k) / 2; }
+function tick(now) {
+  raf = 0; if (!running) return; const dt = Math.min(60, now - (last || now)); last = now; const e = K.CALM ? 1 : 1 - Math.exp(-dt / 110);
+  k += (size() - k) * e;
+  if (trip) { const t = Math.min(1, Math.max(0, now - trip.t0) / trip.dur), s = trip.out ? t * t : 1 - (1 - t) * (1 - t); off = trip.a + (trip.b - trip.a) * s; if (t >= 1) { const f = trip.done; trip = null; f(); } }
+  amp += ((trip ? 8 : 1.4) - amp) * e; let u = 0;
+  pieces.forEach((p, i) => {
+    const tx = u; u += p.w; p.u = p.u === undefined ? tx : p.u + (tx - p.u) * e;
+    p.bob = K.CALM ? 0 : Math.sin(now / 210 - i * 0.95) * amp * k;
+    const age = K.CALM ? 1 : Math.min(1, (now - p.born) / 420), g = p.pop ? 1 + Math.sin(age * Math.PI * 2.5) * 0.22 * (1 - age) - (1 - age) * (1 - age) * 0.7 : 1;   // a new seat springs into place
+    p.x = home() + off + p.u * k; const w = p.w * k;
+    p.el.style.transform = `translate(${p.x + w * (1 - g) / 2}px,${G.line + p.bob - 180 * k * g}px) scale(${k * g})`;
+  });
+  for (const r of riders) { const s = pieces[r.seat + 1], tx = s.x - 9 * k, ty = G.line + s.bob - (78 + 106 - r.foot) * k;
+    const t = Math.min(1, Math.max(0, now - r.t0) / r.dur), h = r.s0 / 118 + (k - r.s0 / 118) * t, x = r.x0 + (tx - r.x0) * t, y = r.y0 + (ty - r.y0) * t - Math.sin(Math.PI * t) * 60 * (K.CALM ? 0 : 1);
+    r.el.style.transform = `translate(${x}px,${Math.max(-20, y)}px) scale(${h})`; if (t >= 1 && r.land) { const f = r.land; r.land = null; f(); } }
+  if (!trip) Object.assign(pull.style, { left: Math.max(0, home()) + "px", top: Math.max(0, G.line - 172 * k) + "px", width: (200 + 100 * seats()) * k + "px", height: 180 * k + "px" });
+  raf = requestAnimationFrame(tick);
+}
+function clearHint() { clearTimeout(idle); pull && pull.classList.remove("hint"); bell && bell.classList.remove("hint"); }
+function nudge(ms = 6000) { clearTimeout(idle); idle = setTimeout(() => { if (running && !busy) (seats() < pals.length ? pull : bell).classList.add("hint"); }, ms); }
+function pick(n) {   // the newest toy first, then toys not met yet; twins (two axolotls, two pandas) never share a platform
+  const kind = t => t.look || t.slug.replace(/^sculpt-|-heart$/g, ""), out = [], add = t => { if (out.length < n && !out.includes(t) && !out.some(o => kind(o) === kind(t))) out.push(t); };
+  if (!total) add(toys[0]); shuffle(toys.filter(t => !used.has(t.slug))).forEach(add); shuffle(toys).forEach(add); return out;
+}
+function piece(type, i) { const e = el("pc" + (type === "head" ? " h" : ""), type === "head" ? HEAD : type === "tail" ? TAIL : SEG(CUSH[i % 6]) + `<b>${i + 1}</b>`), w = { head: 130, seg: 100, tail: 70 }[type]; e.style.width = w + "px"; return { el: e, w, born: performance.now(), pop: type === "seg" }; }
+function go(a, b, dur, out) { return new Promise(done => { trip = { a, b, dur: K.CALM ? 300 : dur, out, t0: performance.now(), done }; }); }
+async function deal() {
+  clearHint(); busy = true; room.innerHTML = ""; riders = []; trip = null;
+  $("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  deco = { garland: el("garland"), h1: el("hill"), h2: el("hill"), ground: el("ground"), plat: el("plat") }; deco.garland.style.background = `url("data:image/svg+xml,${encodeURIComponent(LANTERNS)}") 50% 0/400px 54px repeat-x`; deco.h1.style.background = "#BFE8A8"; deco.h2.style.background = "#AEDF98";
+  const n = ROUNDS[round], set = pick(limit()); set.slice(0, n).forEach(t => used.add(t.slug)); extras = set.slice(n);
+  pals = shuffle(set.slice(0, n)).map(toy => { const b = el("pal", "", "button"), im = document.createElement("img"); b.type = "button"; im.src = toy.img.src; im.alt = ""; im.draggable = false; im.style.objectPosition = "50% 50%"; im.style.marginTop = foot(toy) * 100 + "%"; b.append(im); b.setAttribute("aria-label", K.toyName(toy)); const p = { toy, el: b }; b.onclick = () => ask(p); return p; });
+  bell = el("btn coral", BELL + `<span data-t="bell">${K.t("bell")}</span>`, "button"); bell.type = "button"; bell.id = "bell"; bell.onclick = ring;
+  pull = el("", "", "button"); pull.type = "button"; pull.id = "pull"; pull.setAttribute("aria-label", K.t("pull")); pull.onclick = grow;
+  pieces = [piece("head"), piece("tail")]; layout(); k = size(); say(K.t("need", n)); last = 0; if (!raf) raf = requestAnimationFrame(tick);
+  const me = round; off = G.W; await go(G.W, 0, 1100, false); if (!running || round !== me) return;
+  busy = false; nudge(total ? 5000 : 2500);
+}
+function ask(p) { if (!running || busy) return; p.el.classList.remove("hop"); void p.el.offsetWidth; p.el.classList.add("hop"); K.sfx.boing(); say(K.t("friend", K.toyName(p.toy)), p.toy); }
+function grow() {   // one tap, one more seat, counted aloud
+  if (!running || busy) return; clearHint();
+  if (seats() >= limit()) { K.sfx.boing(); say(K.t("max")); nudge(300); return; }
+  const i = seats(), s = piece("seg", i); s.u = pieces.at(-1).u; pieces.splice(i + 1, 0, s); if (seats() >= limit()) pieces.at(-1).el.classList.add("quiet");
+  K.sfx.pop(); K.sfx.note(NOTES[i]); say(K.t("seats", i + 1)); s.el.classList.add("num"); setTimeout(() => s.el.classList.remove("num"), 380); nudge(seats() >= pals.length ? 3000 : 6000);
+}
+function board(toy, i, x0, y0, s0) {
+  return new Promise(land => { const im = document.createElement("img"); im.className = "rider"; im.src = toy.img.src; im.alt = ""; im.draggable = false; room.appendChild(im); riders.push({ el: im, foot: foot(toy) * 118, seat: i, x0, y0, s0, t0: performance.now(), dur: K.CALM ? 200 : 460, land }); });
+}
+async function ring() {
+  if (!running || busy) return; clearHint(); const n = pals.length, me = round, have = seats();
+  if (have < n) { K.sfx.boing(); pals.slice(have).forEach(p => { p.el.classList.remove("hop"); void p.el.offsetWidth; p.el.classList.add("hop"); }); say(K.t("more", n - have)); nudge(700); return; }
+  busy = true; bell.disabled = true; pieces.at(-1).el.classList.add("quiet"); K.sfx.chime(); say(K.t("hop")); await wait(350);
+  for (let i = 0; i < have; i++) {
+    if (!running || round !== me) return; const p = pals[i];
+    if (i === n) { say(K.t("extra")); await wait(450); if (!running || round !== me) return; }
+    if (p) p.el.classList.add("gone");
+    await (p ? board(p.toy, i, p.x - p.s / 2, p.y + foot(p.toy) * p.s, p.s) : board(extras[i - n], i, G.W, G.line - 20, 90)); if (!running || round !== me) return;
+    total++; $("count").textContent = total; K.sfx.thud(); K.sfx.note(NOTES[i]); pieces[i + 1].el.classList.add("num"); await wait(200); pieces[i + 1] && pieces[i + 1].el.classList.remove("num");
+  }
+  if (!running || round !== me) return; say(K.t("bye", have)); K.sfx.tada(); await wait(500); if (!running || round !== me) return;
+  await go(0, -(G.W + 60), 2300, true); if (!running || round !== me) return;
+  if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+}
+function finish() {
+  running = false; clearHint();
+  $("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // no fail state: every ride earns all the stars
+  $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total);
+  $("over").hidden = false; K.sfx.tada(); K.confetti(); $("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img && !/capybara/.test(t.slug)); if (toys.length < MAX) return;   // the capybara is the train, so its own toy does not queue
+  timers.forEach(clearTimeout); timers = []; used = new Set(); round = 0; total = 0; running = true; $("count").textContent = "0";
+  $("intro").hidden = true; $("over").hidden = true; deal();
+}
+new ResizeObserver(() => { if (bell) layout(); }).observe(room);
+K.initBar(); K.onLang = () => {
+  pull && pull.setAttribute("aria-label", K.t("pull")); pals.forEach(p => p.el.setAttribute("aria-label", K.toyName(p.toy)));
+  if (running && !busy) say(seats() ? K.t("seats", seats()) : K.t("need", pals.length));
+  if (!$("over").hidden) { $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total); }
+}; K.applyWords();
+(function introArt() {
+  const c = $("introArt"), x = c.getContext("2d"), draw = (svg, X, Y, w, W) => new Promise(r => { const im = new Image(); im.onload = () => { x.drawImage(im, X, Y, w, w * 190 / W); r(); }; im.onerror = r; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="190" `)); });
+  x.fillStyle = "#CDEBFF"; x.beginPath(); x.roundRect ? x.roundRect(0, 0, 400, 230, 26) : x.rect(0, 0, 400, 230); x.fill(); x.save(); x.clip(); x.fillStyle = "#A5DD8C"; x.fillRect(0, 186, 400, 50);
+  (async () => { const s = .92, y = 28; await draw(TAIL, 14 + 304 * s, y, 70 * s, 70); for (let i = 1; i >= 0; i--) await draw(SEG(CUSH[i]), 14 + (118 + 96 * i) * s, y, 100 * s, 100); await draw(HEAD, 14, y, 130 * s, 130); x.restore(); })();
+})();
+$("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+K.library();
+$("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+$("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

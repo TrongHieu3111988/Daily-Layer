@@ -2230,3 +2230,108 @@ def wiggle_capybaras(step=0.3):                        # keep 0.3: coarser grids
 CATALOG2["wiggle-capybaras"] = (wiggle_capybaras, dict(title="Wiggle Capybara and Baby (2 pack)", title_vi="Bộ Đôi Capybara Uốn Éo", price=1.99,
     blurb="A chubby articulated capybara and its baby, each with a lucky mandarin on its head. They print in one piece and wiggle straight off the bed: no supports, no assembly.",
     tags=["flexi", "print-in-place", "fidget", "capybara", "mandarin", "lunar-new-year", "class-exchange", "kids"]))
+
+# ---------- Easter Bunny Surprise Egg (figure, 2026-12-28) ----------
+# Two egg halves with a raised zigzag and dots, and a loose chibi baby bunny that fits inside. The seam sits low, so the
+# bunny's face peeks over the rim when the egg is open. Lip fit with 0.25 mm per side; every inner step is a 45-degree cone.
+BE_SEAM, BE_LIPH, BE_LO, BE_LI, BE_CLR = -10.0, 4.5, 26.2, 24.2, 0.25
+BE_COL = {"egg_bottom": "#8FD3C8", "egg_top": "#F7B7CF", "bunny": "#F3E3CF", "deco": "#FFF6E6", "pink": "#F08CA8", "white": "#FFFFFF", "dark": "#2B2E3A"}
+
+def _be_deco2(p):
+    """the pattern as 2D distances on the egg's skin: a zigzag round the belly and rows of dots"""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]; r = np.hypot(x, y); th = np.arctan2(y, x) + np.pi / 2
+    def saw(n): return np.abs(((th * n / (2 * np.pi)) % 1.0) * 2 - 1)
+    d = 0.8 * np.abs(z - (2.6 + 6.0 * (saw(10) - 0.5))) - 1.5
+    for z0, n, rd, sh in [(16.0, 10, 2.9, 0.0), (26.0, 7, 2.5, 0.5), (-21.5, 10, 2.9, 0.0)]:
+        a = (((th * n / (2 * np.pi) + sh) + 0.5) % 1.0 - 0.5) * 2 * np.pi / n
+        d = np.minimum(d, np.hypot(a * r, (z - z0) * 1.1) - rd)
+    return d
+
+def _be_deco(p):
+    big = ellipsoid(p, np.zeros(3), (EG_R + 0.8,) * 2 + (EG_H + 0.8,)); small = ellipsoid(p, np.zeros(3), (EG_R - 0.9,) * 2 + (EG_H - 0.9,))
+    return np.maximum(np.maximum(big, -small), _be_deco2(p))
+
+def _be_bottom(p):
+    z = p[..., 2]; rr = np.hypot(p[..., 0], p[..., 1])
+    cav = np.maximum(np.maximum(_egg_in(p), EG_FLAT + EG_W - z), (rr - BE_LI + np.minimum(z - BE_SEAM, 0.0)) * 0.707)
+    s = np.maximum(np.maximum(np.maximum(_egg_out(p), z - BE_SEAM), EG_FLAT - z), -cav)
+    tube = np.maximum(np.maximum(rr - BE_LO, BE_LI - rr), np.maximum(BE_SEAM - 0.6 - z, z - BE_SEAM - BE_LIPH))
+    tube = np.maximum(tube, (rr - BE_LO + z - (BE_SEAM + BE_LIPH) + 0.7) * 0.707)     # lead-in chamfer on the lip
+    return np.minimum(s, tube)
+
+def _be_top(p):
+    z = p[..., 2]; rr = np.hypot(p[..., 0], p[..., 1])
+    zt = BE_SEAM + BE_LIPH + 0.4
+    cav = np.where(z < zt, np.maximum(rr - BE_LO - BE_CLR, _egg_in(p)), _egg_in(p))
+    return np.maximum(np.maximum(_egg_out(p), BE_SEAM - z), -cav)
+
+def _be_bottom_all(p): return np.minimum(_be_bottom(p), np.maximum(np.maximum(_be_deco(p), p[..., 2] - BE_SEAM), EG_FLAT - p[..., 2]))
+def _be_top_all(p): return np.minimum(_be_top(p), np.maximum(_be_deco(p), BE_SEAM - p[..., 2]))
+
+def _be_ear(p, s, k=1.0):
+    q = p * np.array([1.0, 1.5, 1.0]); return cyl_cap(q, (s * 5.0, 2.0, 35.0), (s * 7.6, 3.5, 49.0), 4.3 * k)
+
+def cyl_cap(p, a, b, r):
+    a, b = np.asarray(a, float), np.asarray(b, float); ba = b - a
+    t = np.clip(((p - a) @ ba) / (ba @ ba), 0, 1); return np.linalg.norm(p - a - t[..., None] * ba, axis=-1) - r
+
+def _be_bunny(p, part=None):
+    E = lambda c, r: ellipsoid(p, np.array(c, float), r); z = p[..., 2]; C = np.minimum
+    d = sunion(E((0, 1, 10.5), (11.5, 10, 12)), E((0, -0.5, 27), (13.4, 11.6, 11)), 3.0)
+    for s in (1, -1):
+        d = sunion(d, _be_ear(p, s), 1.5)
+        d = sunion(d, E((s * 6.2, -7.5, 2.8), (4.6, 7.0, 3.8)), 1.2)
+        d = sunion(d, E((s * 7.4, -6.6, 13.0), (3.2, 4.6, 4.6)), 1.2)
+        d = sunion(d, E((s * 2.5, -10.6, 23.6), (3.5, 3.0, 2.9)), 0.8)
+    tail = E((0, 11.6, 7), (4.8, 4.4, 4.8))
+    eyes = C(E((5.9, -10.0, 29.6), (2.1, 1.7, 2.6)), E((-5.9, -10.0, 29.6), (2.1, 1.7, 2.6)))
+    nose = E((0, -12.9, 26.0), (2.0, 1.5, 1.4))
+    d = np.maximum(np.minimum.reduce([sunion(d, tail, 0.8), eyes, nose]), -z)
+    if part is None: return d
+    glint = C(E((5.2, -11.6, 30.7), (0.75,) * 3), E((-6.6, -11.6, 30.7), (0.75,) * 3))
+    acc = {"dark": np.maximum(eyes - 0.02, -glint)}
+    pk = nose - 0.02
+    for s in (1, -1):
+        q = np.stack([p[..., 0], np.zeros_like(z), z], -1)
+        pk = C(pk, np.maximum(cyl_cap(q, (s * 5.7, 0, 39.0), (s * 7.5, 0, 48.4), 2.1), np.maximum(p[..., 1] - 0.6, -3.0 - p[..., 1])))   # inner ears, front side only
+        pk = C(pk, np.maximum(E((s * 9.7, -7.6, 25.0), (2.5, 2.8, 1.9)), -eyes))                   # cheeks
+        pk = C(pk, E((s * 6.2, -14.6, 3.0), (2.1, 1.5, 1.7)))                                    # toes
+    acc["pink"] = pk
+    wh = np.minimum.reduce([tail - 0.3, glint] + [E((s * 2.5, -10.9, 23.6), (3.6, 3.0, 3.0)) for s in (1, -1)] + [np.maximum(E((0, -8.4, 10.5), (6.0, 3.0, 7.6)), p[..., 1] + 5)])
+    acc["white"] = wh
+    if part == "bunny": return np.maximum(d, -np.minimum.reduce(list(acc.values())))
+    r = acc[part]
+    for k in acc:                                                                                  # first listed wins
+        if k == part: break
+        r = np.maximum(r, -acc[k])
+    return np.maximum(d, r)
+
+def _be_job(a):
+    from forge import mesh as M
+    kind, st = a; S = EG_FLAT; hb = ((-32, -32, S), (32, 32, BE_SEAM + BE_LIPH + 0.5)); ht = ((-32, -32, BE_SEAM), (32, 32, 41.5)); by = ((-16, -17, 0), (16, 17, 54))
+    seamb = lambda p: np.maximum(np.maximum(_be_deco(p), p[..., 2] - BE_SEAM), EG_FLAT - p[..., 2]); seamt = lambda p: np.maximum(_be_deco(p), BE_SEAM - p[..., 2])
+    fn, (lo, hi), k = {"P_bottom": (_be_bottom_all, hb, 1), "P_top": (_be_top_all, ht, 1), "P_bunny": (_be_bunny, by, .62),
+        "egg_bottom": (lambda p: np.maximum(_be_bottom(p), -seamb(p)), hb, 1), "deco_b": (seamb, hb, 1),
+        "egg_top": (lambda p: np.maximum(_be_top(p), -seamt(p)), ht, 1), "deco_t": (seamt, ht, 1),
+        **{c: ((lambda p, c=c: _be_bunny(p, c)), by, .62) for c in ("bunny", "dark", "pink", "white")}}[kind]
+    return M(fn, lo, hi, st * k)
+
+def bunny_egg(step=0.6):
+    from multiprocessing import get_context
+    prn = step <= 0.6; step = step if prn else 0.72; cols = ["egg_bottom", "deco_b", "egg_top", "deco_t", "bunny", "dark", "pink", "white"]
+    jobs = [(k, step) for k in ((["P_bottom", "P_top", "P_bunny"] if prn else []) + cols)]
+    with get_context("fork").Pool(4) as pool: R = dict(zip([j[0] for j in jobs], pool.map(_be_job, jobs, chunksize=1)))
+    mv = lambda v, x, y, z: (v + np.array([x, y, z], np.float32)).astype(np.float32)
+    bed = {"bottom": (-35, 20, -EG_FLAT), "top": (35, 20, -BE_SEAM), "bunny": (0, -30, 0)}
+    grp = lambda k: "bottom" if k in ("egg_bottom", "deco_b") else "top" if k in ("egg_top", "deco_t") else "bunny"
+    hexc = lambda k: BE_COL["deco" if k.startswith("deco") else k]
+    # shop preview: the bunny sits in the open bottom half exactly where the print puts it, the top half stands beside it
+    show = {"bottom": (-27, 0, -EG_FLAT), "bunny": (-27, 0, EG_W), "top": (38, 14, -BE_SEAM)}
+    parts = [(k, mv(R[k][0], *show[grp(k)]), R[k][1], hexc(k)) for k in cols]
+    pp = [(n, mv(R["P_" + n][0], *bed[n]), R["P_" + n][1], c) for n, c in (("bottom", BE_COL["egg_bottom"]), ("top", BE_COL["egg_top"]), ("bunny", BE_COL["bunny"]))] if prn else []
+    return dict(parts=parts, print_parts=pp, expect_shells=3, colour_3mf=[(k, mv(R[k][0], *bed[grp(k)]), R[k][1], hexc(k)) for k in cols], meta=dict(view=(24, -8), line="figure",
+        print_hint="No supports. Bottom half base-down, top half rim-down with the dome up, bunny on its feet; 0.2 mm layers (0.12-0.16 mm for the bunny), 3 walls, 15% infill. One STL per piece for a single colour each, plus a 3MF pre-split by colour for AMS. The lip has 0.25 mm clearance per side: sand it lightly if it is tight. New design, checked by computer but not test-printed yet: print the two halves first to check the fit. Contains small parts: not for children under 3."))
+
+CATALOG2["easter-bunny-egg"] = (bunny_egg, dict(title="Easter Bunny Surprise Egg", title_vi="Trứng Phục Sinh Có Thỏ Con", price=2.49,
+    blurb="Open the dotty Easter egg and a chibi baby bunny peeks over the rim. Two press-together egg halves and one loose bunny, all printed without supports: a refillable egg for the basket or the hunt.",
+    tags=["easter", "bunny", "egg", "surprise", "easter-basket", "egg-hunt", "spring", "figure", "gift"]))

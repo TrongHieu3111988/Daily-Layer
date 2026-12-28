@@ -3,6 +3,118 @@
  "started": "2026-10-28",
  "products": [
   {
+   "slug": "easter-bunny-egg",
+   "title": "Easter Bunny Surprise Egg",
+   "title_vi": "Tr\u1ee9ng Ph\u1ee5c Sinh C\u00f3 Th\u1ecf Con",
+   "price": 2.49,
+   "blurb": "Open the dotty Easter egg and a chibi baby bunny peeks over the rim. Two press-together egg halves and one loose bunny, all printed without supports: a refillable egg for the basket or the hunt.",
+   "tags": [
+    "easter",
+    "bunny",
+    "egg",
+    "surprise",
+    "easter-basket",
+    "egg-hunt",
+    "spring",
+    "figure",
+    "gift"
+   ],
+   "line": "figure",
+   "print_hint": "No supports. Bottom half base-down, top half rim-down with the dome up, bunny on its feet; 0.2 mm layers (0.12-0.16 mm for the bunny), 3 walls, 15% infill. One STL per piece for a single colour each, plus a 3MF pre-split by colour for AMS. The lip has 0.25 mm clearance per side: sand it lightly if it is tight. New design, checked by computer but not test-printed yet: print the two halves first to check the fit. Contains small parts: not for children under 3.",
+   "parts": [
+    {
+     "name": "bottom",
+     "triangles": 274172,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 12.74,
+     "size_mm": [
+      58.0,
+      58.0,
+      27.5
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "top",
+     "triangles": 432184,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 21.09,
+     "size_mm": [
+      61.6,
+      61.4,
+      50.0
+     ],
+     "min_z": -0.0
+    },
+    {
+     "name": "bunny",
+     "triangles": 269848,
+     "watertight": true,
+     "bad_edges": 0,
+     "shells": 1,
+     "volume_cm3": 15.09,
+     "size_mm": [
+      26.8,
+      30.5,
+      53.3
+     ],
+     "min_z": -0.0
+    }
+   ],
+   "watertight": true,
+   "web": [
+    {
+     "file": "products/easter-bunny-egg/web_egg_bottom.bin",
+     "color": "#8FD3C8",
+     "name": "egg_bottom"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_deco_b.bin",
+     "color": "#FFF6E6",
+     "name": "deco_b"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_egg_top.bin",
+     "color": "#F7B7CF",
+     "name": "egg_top"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_deco_t.bin",
+     "color": "#FFF6E6",
+     "name": "deco_t"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_bunny.bin",
+     "color": "#F3E3CF",
+     "name": "bunny"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_dark.bin",
+     "color": "#2B2E3A",
+     "name": "dark"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_pink.bin",
+     "color": "#F08CA8",
+     "name": "pink"
+    },
+    {
+     "file": "products/easter-bunny-egg/web_white.bin",
+     "color": "#FFFFFF",
+     "name": "white"
+    }
+   ],
+   "download": "",
+   "cover": "products/easter-bunny-egg/cover.jpg",
+   "build_seconds": 67.1,
+   "download_bytes": 47955716,
+   "dropped": "2026-12-28"
+  },
+  {
    "slug": "wiggle-capybaras",
    "title": "Wiggle Capybara and Baby (2 pack)",
    "title_vi": "B\u1ed9 \u0110\u00f4i Capybara U\u1ed1n \u00c9o",
@@ -5387,6 +5499,6 @@
   "members": 0,
   "costs_usd": 0.0
  },
- "updated": "2026-12-27 08:55",
- "featured": "wiggle-capybaras"
+ "updated": "2026-12-28 08:53",
+ "featured": "easter-bunny-egg"
 }
