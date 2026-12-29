@@ -1,0 +1,215 @@
+<title>Toy Easter Egg Hatch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/*KITCSS*/
+/* Toy Easter Egg Hatch: the card shows a shadow and an egg; tap the matching egg three times and the toy friend inside pops out. */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(#CDEBFF 0,#EAF7FF 34%,#A5DD8C 34.2%,#7CC56B)}
+:root[data-theme="dark"] .stage{background:linear-gradient(#1C2556 0,#33407F 34%,#3F7A52 34.2%,#2C5C40)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#1C2556 0,#33407F 34%,#3F7A52 34.2%,#2C5C40)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{position:relative;z-index:8;margin:8px 14px 0;padding:6px 18px 6px 10px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:var(--ink);min-height:96px;display:flex;align-items:center;gap:10px;max-width:94%}
+.say .shade{position:relative;flex:none;width:78px;height:78px;border-radius:18px;background:#FFF1C9;border:2.5px solid #1B2547}
+.say .shade img{position:absolute;inset:5px;width:64px;height:64px;object-fit:contain;filter:brightness(0) opacity(.82)}
+.say .shade.met img{filter:none}
+.say svg{width:62px;height:78px;flex:none;overflow:visible}
+.say.new{animation:popin .35s cubic-bezier(.34,1.56,.64,1)}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.room svg,.room img{pointer-events:none;-webkit-user-drag:none;display:block}
+.egg{position:absolute;padding:0;border:0;background:none;touch-action:manipulation;border-radius:46%;transform-origin:50% 92%}
+.egg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.egg .in{visibility:hidden}
+.egg img{position:absolute;left:-4%;width:108%;aspect-ratio:1;object-fit:contain;visibility:hidden;transform-origin:50% 90%}
+.egg .cr path,.egg .rim{visibility:hidden}
+.egg.k1 .cr .a,.egg.k2 .cr .a,.egg.k2 .cr .b{visibility:visible}
+.egg.open .in,.egg.open .rim,.egg.open img{visibility:visible}
+.egg.open img{animation:rise .75s cubic-bezier(.3,1.5,.55,1) both}
+.egg.open .top{animation:lid .8s ease-in both}
+.egg.wave img{animation:wave .8s ease-in-out both}
+.egg.cheer img{animation:cheer .45s ease-in-out 3 both}
+.egg.rock{animation:rock 1s ease-in-out}
+.egg.hit{animation:hit .3s ease-out}
+.egg.giggle{animation:giggle .55s ease-in-out}
+.egg.drop{animation:drop .5s cubic-bezier(.34,1.4,.64,1) both}
+.egg.hint::before{content:"";position:absolute;inset:-7%;border-radius:50% 50% 48% 48%;background:#FFC93C;animation:halo .9s ease-in-out infinite}
+.egg:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
+.tuft{position:absolute;pointer-events:none;z-index:2}
+@keyframes rise{0%{transform:translateY(46%) scale(.55)}100%{transform:none}}
+@keyframes lid{0%{transform:none;opacity:1}35%{transform:translate(8%,-46%) rotate(14deg);opacity:1}100%{transform:translate(62%,-30%) rotate(75deg) scale(.8);opacity:0}}
+@keyframes wave{0%,100%{transform:none}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes cheer{0%,100%{transform:none}50%{transform:translateY(-14%)}}
+@keyframes rock{0%,100%{transform:none}25%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
+@keyframes hit{0%,100%{transform:none}40%{transform:scale(1.07,.92)}}
+@keyframes giggle{0%,100%{transform:none}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes drop{0%{transform:translateY(-40%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes halo{0%,100%{opacity:.35;transform:none}50%{opacity:1;transform:scale(1.05)}}
+.overlay{overflow:auto}
+@media (max-width:480px){.bar h1{white-space:normal;font-size:17px;line-height:1}}
+@media (max-width:360px){.bar h1{font-size:14px}.say{font-size:17px;gap:7px;padding-right:10px}.say .shade{width:62px;height:62px}.say .shade img{width:50px;height:50px;inset:3px}.say svg{width:48px;height:60px}}
+@media (max-height:560px){#introArt,.overlay .stars{display:none!important}.round{display:none}.say{min-height:0;margin-top:5px;padding:3px 14px 3px 6px;font-size:17px}.say .shade{width:50px;height:50px;border-radius:12px}.say .shade img{inset:3px;width:39px;height:39px}.say svg{width:38px;height:48px}}
+@media (prefers-reduced-motion:reduce){.egg,.egg img,.egg .top,.say.new,.egg.hint::before{animation:none!important}.egg.open .top{visibility:hidden}.egg.hint::before{opacity:1}}
+</style>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Easter Egg Hatch</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 0 7.500 6 7.500 11.500a7.500 7.500 0 01-15 0C4.500 8 8 2 12 2z" fill="#FF8FB8" stroke="#1B2547" stroke-width="2"/><path d="M5 13l3-2 2.500 2.500L13 11l3 2.500 3-2" fill="none" stroke="#fff" stroke-width="2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="230" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Who is in the egg?</h2>
+    <p data-t="introP">Find the egg that looks like the one on the card. Tap, tap, tap! It cracks open and a toy friend pops out.</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's hatch!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">Hello, everyone!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>/*KITJS*/</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Easter Egg Hatch", back: "Back", sound: "Sound on or off", introH: "Who is in the egg?", introP: "Find the egg that looks like the one on the card. Tap, tap, tap! It cracks open and a toy friend pops out.", start: "Let's hatch!", again: "Play again", home: "More games",
+  find: "Who is it? Find this egg!", tap: "Crack! Tap it again!", tap2: "Crack, crack! Once more!", hello: n => "Hello, " + n + "!", no: "Hee hee! Look for this egg!", all: n => n + " friends hatched!",
+  egg: (c, m) => "Egg with a " + c + " zigzag and " + m, cols: ["red", "blue", "purple", "green", "orange", "pink"], motifs: ["dots", "hearts", "stars", "flowers", "stripes", "bubbles"], overH: "Hello, everyone!", overP: n => n + " toy friends hatched. Happy Easter!" };
+K.words.vi = { title: "Trứng Phục Sinh Nở Rồi", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Ai ở trong trứng?", introP: "Tìm quả trứng giống trên thẻ. Chạm, chạm, chạm! Trứng nứt ra và một bạn đồ chơi ló đầu lên.", start: "Ấp trứng thôi!", again: "Chơi lại", home: "Trò khác",
+  find: "Ai thế? Tìm trứng này!", tap: "Rắc! Chạm nữa đi!", tap2: "Rắc, rắc! Một lần nữa!", hello: n => "Chào " + n + "!", no: "Hi hi! Tìm quả trứng này cơ!", all: n => n + " bạn đã nở rồi!",
+  egg: (c, m) => "Trứng có đường ziczac " + c + " và " + m, cols: ["đỏ", "xanh dương", "tím", "xanh lá", "cam", "hồng"], motifs: ["chấm tròn", "trái tim", "ngôi sao", "bông hoa", "kẻ sọc", "bong bóng"], overH: "Chào cả nhà!", overP: n => n + " bạn đồ chơi đã nở. Chúc mừng Phục Sinh!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547", NOTES = [523, 659, 784], SCALE = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319, 1397, 1568];
+/* ---------- the eggs, like the shop's Easter Bunny Surprise Egg: pastel shell, dots and a zigzag where it opens (120 x 150 units).
+   Every egg differs in shell colour, zigzag colour and pattern, so colour is never the only clue. ---------- */
+const DESIGNS = [["#FFF1C9", "#FF6B57"], ["#FFD3E2", "#3D8FE0"], ["#CFF3E6", "#8C6BF2"], ["#FFFFFF", "#2FA567"], ["#D5E9FF", "#FF9B3D"], ["#E6DBFF", "#F0609A"]];
+const EGG = "M60 5C92 5 114 52 114 90C114 124 90 145 60 145C30 145 6 124 6 90C6 52 28 5 60 5Z";
+const ZZ = [[-4, 88], [10, 78], [24, 94], [38, 78], [52, 94], [66, 78], [80, 94], [94, 78], [108, 94], [124, 80]], zz = (a, b) => ZZ.slice(a, b).map(p => p.join(" ")).join("L");
+const SPOTS = [[60, 28], [38, 52], [80, 50], [32, 118], [60, 124], [88, 118]];
+const MOTIF = [
+  (x, y, c) => `<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`,
+  (x, y, c) => `<path transform="translate(${x} ${y})" d="M0 10C-18 -2 -10 -13 0 -5C10 -13 18 -2 0 10Z" fill="${c}"/>`,
+  (x, y, c) => `<path transform="translate(${x} ${y})" d="M0 -11L3.200 -3.600L11 -3L5 2.200L7 10L0 5.800L-7 10L-5 2.200L-11 -3L-3.200 -3.600Z" fill="${c}"/>`,
+  (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cy="-6" r="5"/><circle cx="5.700" cy="-1.900" r="5"/><circle cx="3.500" cy="4.900" r="5"/><circle cx="-3.500" cy="4.900" r="5"/><circle cx="-5.700" cy="-1.900" r="5"/><circle r="3.600" fill="#FFC93C"/></g>`,
+  (x, y, c, i) => i === 0 ? `<path d="M10 34H110M0 56H120" stroke="${c}" stroke-width="9"/>` : i === 3 ? `<path d="M0 118H120M20 135H100" stroke="${c}" stroke-width="9"/>` : "",
+  (x, y, c) => `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="4.500"/>`
+];
+let uid = 0;
+function shell(d, part) {   // part: "top" | "bot" | "" (whole)
+  const [base, col] = DESIGNS[d], id = "e" + ++uid, half = part === "top" ? `M-20 -20H140V80L${ZZ.slice().reverse().map(p => p.join(" ")).join("L")}L-20 88Z` : `M-20 170H140V80L${ZZ.slice().reverse().map(p => p.join(" ")).join("L")}L-20 88Z`;
+  return `<svg class="${part}" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${EGG}"/></clipPath><clipPath id="${id}h"><path d="${part ? half : "M-20 -20H140V170H-20Z"}"/></clipPath></defs><g clip-path="url(#${id}h)"><path d="${EGG}" fill="${base}"/><g clip-path="url(#${id})">${SPOTS.map(([x, y], i) => MOTIF[d](x, y, col, i)).join("")}<path d="M88 20C110 60 112 110 84 146H124V10Z" fill="#1B2547" opacity=".08"/><path d="M${zz(0)}" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round"/><path d="M${zz(0)}" fill="none" stroke="${col}" stroke-width="12" stroke-linejoin="round"/><ellipse cx="36" cy="38" rx="8" ry="15" transform="rotate(28 36 38)" fill="#fff" opacity=".65"/></g><path d="${EGG}" fill="none" stroke="${INK}" stroke-width="5"/></g>${part === "bot" ? `<path class="rim" clip-path="url(#${id})" d="M${zz(0)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` : ""}</svg>`;
+}
+const INSIDE = `<svg class="in" viewBox="0 0 120 150" aria-hidden="true"><path d="M8 88C12 70 108 70 112 88L108 104H12Z" fill="#C9A98B" stroke="${INK}" stroke-width="5"/></svg>`;
+const CRACKS = `<svg class="cr" viewBox="0 0 120 150" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"><path class="a" d="M38 78L52 94L66 78L80 94M66 78L70 64L62 56M52 94L46 106"/><path class="b" d="M7 80L10 78L24 94L38 78M80 94L94 78L108 94L113 88M38 78L30 66L34 58M94 78L98 66M80 94L86 108L80 114M24 94L20 106"/></g></svg>`;
+const TUFT = `<svg viewBox="0 0 90 34" aria-hidden="true"><path d="M4 33C6 20 4 14 0 8C12 12 16 20 18 26C20 14 20 8 17 0C28 8 31 18 32 26C36 14 42 8 50 4C46 14 46 20 47 27C52 16 58 10 66 8C62 16 61 22 62 28C68 20 76 16 86 16C80 22 78 28 78 33Z" fill="#4FA858" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const FLOWER = c => `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${c}" stroke="${INK}" stroke-width="2.500"><circle cx="20" cy="10" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#FFC93C" stroke="${INK}" stroke-width="2.500"/></svg>`;
+
+let toys = [], used = new Set(), eggs = [], order = [], cur = null, misses = 0, round = 0, total = 0, running = false, busy = true, idle = null, rock = null, timers = [], deco = [], lastSay = null;
+const $ = id => document.getElementById(id), room = $("room");
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 700) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+// how much empty air a toy's picture has under its feet, so every friend sits at the same depth in its egg
+function foot(t) { if (t.foot === undefined) { t.foot = 0; try { const c = document.createElement("canvas"), n = 80; c.width = c.height = n; const x = c.getContext("2d"); x.drawImage(t.img, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let y = n - 1; while (y > 0) { let any = false; for (let i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 60) { any = true; break; } if (any) break; y--; } t.foot = (n - 1 - y) / n; } catch (e) {} } return t.foot; }
+function pick(n) {   // the newest toy first, then toys not met yet; twins (two axolotls, two pandas) never share a nest
+  const kind = t => t.look || t.slug.replace(/^sculpt-|-heart$/g, ""), out = [], add = t => { if (out.length < n && !out.includes(t) && !out.some(o => kind(o) === kind(t))) out.push(t); };
+  if (!total) add(toys[0]); shuffle(toys.filter(t => !used.has(t.slug))).forEach(add); shuffle(toys).forEach(add); return out;
+}
+// the card: the friend's shadow (its real picture once hatched), the egg to look for, and a few words
+function card(key, e, met, ...a) {
+  lastSay = [key, e, met, a]; const s = $("say"); s.textContent = "";
+  if (e) { const b = document.createElement("span"), i = document.createElement("img"); b.className = "shade" + (met ? " met" : ""); i.src = e.toy.img.src; i.alt = ""; b.append(i); s.append(b); if (!met) s.insertAdjacentHTML("beforeend", shell(e.d, "")); }
+  const t = document.createElement("span"); t.textContent = key === "hello" ? K.t("hello", K.toyName(e.toy)) : K.t(key, ...a); s.append(t);
+}
+function replay(node, cls) { node.classList.remove("rock", "hit", "giggle", "drop"); void node.offsetWidth; node.classList.add(cls); }
+// pick the number of rows that gives the biggest eggs
+function layout() {
+  const W = room.clientWidth, H = room.clientHeight, n = eggs.length; if (!W || !n) return;
+  let best = null; for (let rows = 1; rows <= n; rows++) { const cols = Math.ceil(n / rows), w = Math.min(W * 0.94 / cols / 1.2, (H - 26) / rows / 1.42, 190); if (!best || w > best.w + 1) best = { rows, cols, w }; }
+  const { rows, cols, w } = best, h = w * 1.25, gap = Math.min((H - rows * h) / (rows + 0.6), h * 0.5), top = (H - rows * h - (rows - 1) * gap) * 0.55, step = Math.min(W * 0.96 / cols, w * 1.5);
+  eggs.forEach((e, i) => {
+    const r = (i / cols) | 0, inRow = Math.min(cols, n - r * cols), c = i - r * cols, x = W / 2 + (c - (inRow - 1) / 2) * step - w / 2, y = top + r * (h + gap) + (inRow > 2 && c % 2 ? -h * 0.05 : 0);
+    Object.assign(e.el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", zIndex: 1 + r * 3 }); e.im.style.top = (116 / 150 - (1 - foot(e.toy)) * 1.08 * w / h) * 100 + "%";
+    Object.assign(e.tuft.style, { left: x - w * 0.06 + "px", top: y + h * 0.88 + "px", width: w * 0.62 + "px", zIndex: 2 + r * 3 }); Object.assign(e.flower.style, { left: x + w * 0.72 + "px", top: y + h * 0.87 + "px", width: w * 0.24 + "px", zIndex: 2 + r * 3 });
+  });
+}
+function clearHint() { clearTimeout(idle); eggs.forEach(e => e.el.classList.remove("hint")); }
+function nudge(ms = 6000) { clearTimeout(idle); idle = setTimeout(() => { if (running && !busy && cur) cur.el.classList.add("hint"); }, ms); }
+function deal() {
+  clearHint(); busy = true; room.innerHTML = ""; eggs = [];
+  $("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const n = ROUNDS[round], set = pick(n); set.forEach(t => used.add(t.slug)); const ds = shuffle(DESIGNS.map((_, i) => i)).slice(0, n);
+  eggs = shuffle(set).map((toy, i) => {
+    const d = ds[i], b = document.createElement("button"), im = document.createElement("img"); b.type = "button"; b.className = "egg drop"; b.style.animationDelay = i * 90 + "ms"; b.innerHTML = INSIDE + shell(d, "bot") + shell(d, "top") + CRACKS;
+    im.src = toy.img.src; im.alt = ""; im.draggable = false; b.querySelector(".in").after(im); room.append(b);
+    const deco = (html) => { const s = document.createElement("span"); s.className = "tuft"; s.innerHTML = html; room.append(s); return s; };
+    const e = { toy, d, el: b, im, taps: 0, open: false, tuft: deco(TUFT), flower: deco(FLOWER(["#fff", "#FF8FB8", "#FFE08A"][i % 3])) }; label(e); b.onclick = () => tap(e); return e;
+  });
+  order = set.map(t => eggs.find(e => e.toy === t)); layout(); next();
+}
+function label(e) { e.el.setAttribute("aria-label", e.open ? K.toyName(e.toy) : K.t("egg", K.t("cols")[e.d], K.t("motifs")[e.d])); }
+function next() { cur = order.find(e => !e.open); misses = 0; card("find", cur); const s = $("say"); s.classList.remove("new"); void s.offsetWidth; s.classList.add("new"); busy = false; nudge(total ? 6000 : 3500); }
+function tap(e) {
+  if (!running) return;
+  if (e.open) { if (e.ready) { K.sfx.pop(); e.el.classList.remove("wave", "cheer"); void e.el.offsetWidth; e.el.classList.add("wave"); if (!busy) nudge(); } return; }   // hatched friends wave back
+  if (busy) return; clearHint();
+  if (e !== cur) { misses++; replay(e.el, "giggle"); K.sfx.boing(); card("no", cur); nudge(misses >= 2 ? 100 : 5000); return; }
+  e.taps++; K.sfx.tick(); K.sfx.thud(); K.sfx.note(NOTES[e.taps - 1]); replay(e.el, "hit");
+  if (e.taps < 3) { e.el.classList.add("k" + e.taps); card(e.taps === 1 ? "tap" : "tap2", cur); nudge(3500); return; }
+  hatch(e);
+}
+async function hatch(e) {
+  busy = true; const me = round; e.open = true; e.el.classList.remove("k1", "k2"); e.el.classList.add("open"); label(e); K.sfx.chime(); K.sfx.note(SCALE[total % SCALE.length]);
+  total++; $("count").textContent = total; card("hello", e, true); await wait(780); if (!running || round !== me) return;
+  e.ready = true; e.el.classList.add("wave"); await wait(1150); if (!running || round !== me) return;
+  if (order.some(o => !o.open)) return next();
+  card("all", null, false, eggs.length); K.sfx.tada(); eggs.forEach(o => { o.el.classList.remove("wave"); void o.el.offsetWidth; o.el.classList.add("cheer"); }); if (round < ROUNDS.length - 1) K.confetti(undefined, undefined, 40);
+  await wait(1900); if (!running || round !== me) return;
+  if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+}
+function finish() {
+  running = false; clearHint();
+  $("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // no fail state: every nest earns all the stars
+  $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total);
+  $("over").hidden = false; K.sfx.tada(); K.confetti(); $("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img); if (toys.length < 5) return;
+  timers.forEach(clearTimeout); timers = []; used = new Set(); round = 0; total = 0; running = true; $("count").textContent = "0";
+  $("intro").hidden = true; $("over").hidden = true; deal();
+}
+// now and then a closed egg rocks a little: somebody is inside
+if (!K.CALM) rock = setInterval(() => { const c = eggs.filter(e => !e.open && !e.taps); if (running && !busy && c.length) replay(c[(Math.random() * c.length) | 0].el, "rock"); }, 2600);
+new ResizeObserver(layout).observe(room);
+K.initBar(); K.onLang = () => {
+  eggs.forEach(label); if (running && lastSay) { const [key, e, met, a] = lastSay; card(key, e, met, ...a); }
+  if (!$("over").hidden) { $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total); }
+}; K.applyWords();
+(async function introArt() {
+  const x = $("introArt").getContext("2d"), draw = (svg, X, Y, w, h) => new Promise(r => { const im = new Image(); im.onload = () => { x.drawImage(im, X, Y, w, h); r(); }; im.onerror = r; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" `)); });
+  x.fillStyle = "#CDEBFF"; x.beginPath(); x.roundRect ? x.roundRect(0, 0, 400, 230, 26) : x.rect(0, 0, 400, 230); x.fill(); x.clip(); x.fillStyle = "#A5DD8C"; x.fillRect(0, 150, 400, 90);
+  const toy = (await K.library()).find(t => t.img);
+  await draw(shell(1, ""), 26, 74, 104, 130); await draw(shell(3, ""), 270, 74, 104, 130);
+  await draw(INSIDE, 137, 54, 126, 157); if (toy) { const s = 142; x.drawImage(toy.img, 200 - s / 2, 54 + 116 * 1.05 - s * (1 - foot(toy)), s, s); } await draw(shell(5, "bot"), 137, 54, 126, 157);
+  for (const X of [18, 128, 262]) await draw(TUFT, X, 190, 80, 30);
+})();
+$("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+$("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+$("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+<!--TAIL-->

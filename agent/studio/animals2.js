@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const COL = { orange: "#F28C3A", white: "#FBFBF8", ink: "#24283A", pink: "#F7A1B5", cream: "#F4E9D4",
               green: "#7CC56B", lime: "#D9F0B5", rose: "#F7A9C4", magenta: "#E0609A", grey: "#A9AFBF", slate: "#7C8396", brown: "#7A4E33", ginger: "#C27C43", red: "#D9443F", pine: "#2F8A57", skin: "#F6CBAA", gold: "#E8B93C", caramel: "#B88554" };
 const NAMES = Object.keys(COL), L = n => NAMES.indexOf(n);
-const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream", lovelotl: "white", capybara: "caramel" };
+const BASE = { fox: "orange", frog: "green", axolotl: "rose", kitten: "grey", gingerbread: "ginger", reindeer: "ginger", snowman: "white", santa: "red", goat: "white", panda: "white", puppy: "cream", lovelotl: "white", capybara: "caramel", highland: "ginger" };
 
 function kit(s) {
   const k = {
@@ -39,6 +39,47 @@ function kit(s) {
 }
 
 const ANIMALS = {
+  highland(s, k) {
+    // chibi Highland cow (our own design): shaggy ginger coat, a long swoopy fringe with the eyes peeking out under it,
+    // cream horns sweeping out and up, fluffy ears, a wide pink muzzle, a pink flower in the hair, dark hooves
+    k.blob([0, -0.35, 0], 0.37, "ginger");                                                       // body
+    k.blob([0, 0.05, 0.03], 0.32, "ginger");                                                     // head
+    // horns: out from the sides of the head, then up; thick enough to print (about 6 mm)
+    k.mirror(sx => {
+      k.line([0.17 * sx, 0.27, -0.02], [0.37 * sx, 0.31, -0.02], 0.075, 0.066, "cream", 12);
+      k.line([0.37 * sx, 0.31, -0.02], [0.47 * sx, 0.4, -0.01], 0.066, 0.056, "cream", 8);
+      k.line([0.47 * sx, 0.4, -0.01], [0.485 * sx, 0.51, 0.0], 0.056, 0.042, "cream", 8);
+    });
+    // fluffy ears under the horns, drooping a little
+    k.mirror(sx => { k.line([0.27 * sx, 0.15, 0.02], [0.45 * sx, 0.08, 0.05], 0.08, 0.055, "ginger", 10); k.blob([0.44 * sx, 0.04, 0.05], 0.045, "ginger"); });
+    k.mirror(sx => { for (let t = 0; t <= 1; t += 0.2) { const h = k.hit((0.34 + 0.08 * t) * sx, 0.125 - 0.03 * t); if (h) k.paint(h.p, 0.034, "pink"); } });
+    // wide soft muzzle
+    k.mirror(sx => k.line([0.07 * sx, -0.07, 0.24], [0.075 * sx, -0.08, 0.33], 0.125, 0.115, "skin", 8));
+    k.blob([0, -0.085, 0.335], 0.112, "skin");                                                   // fills the crease, so the smile reads as one line
+    { const pts = []; for (let x = -0.19; x <= 0.1901; x += 0.02) for (let y = -0.2; y <= 0.05; y += 0.02) if ((x / 0.19) ** 2 + ((y + 0.075) / 0.115) ** 2 < 1) pts.push([x, y]); k.stroke("paint", pts, 0.035, 1, { color: "skin" }); }
+    k.mirror(sx => { const h = k.hit(0.075 * sx, -0.025); if (h) { k.blob([h.p[0], h.p[1], h.p[2] - 0.016], 0.034, "brown"); k.paint(h.p, 0.034, "brown"); } });   // nostrils
+    k.smile(k.arc(0, -0.085, 0.08, 0.055, Math.PI * 1.08, Math.PI * 1.92, 16), 0.028, 0.6);
+    // bead eyes with a white sparkle, peeking out under the fringe
+    k.mirror(sx => { const h = k.hit(0.16 * sx, 0.085); if (h) { k.blob([h.p[0], h.p[1], h.p[2] + 0.004], 0.05, "ink"); k.blob([h.p[0] + 0.012 * sx, h.p[1] + 0.012, h.p[2] + 0.038], 0.0135, "white"); } });
+    k.mirror(sx => { const h = k.hit(0.235 * sx, 0.0); if (h) k.paint(h.p, 0.045, "pink"); });   // rosy cheeks
+    // the fringe: a crown of hair and tapered locks that fall over the forehead, each following the head
+    k.blob([0, 0.34, 0.03], 0.13, "caramel");
+    const lock = (x0, x1, y1, r) => { const n = 12; for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t * t, y = 0.37 + (y1 - 0.37) * t, dy = (y - 0.05) / 0.32, dx = x / 0.32, z = 0.03 + 0.32 * Math.sqrt(Math.max(0.02, 1 - dx * dx - dy * dy)); k.blob([x, y, z + 0.012], r * (1 - 0.45 * t * t), "caramel"); } };
+    lock(-0.1, -0.25, 0.17, 0.062); lock(0.1, 0.25, 0.17, 0.062);
+    lock(-0.06, -0.15, 0.19, 0.06); lock(0.06, 0.15, 0.19, 0.06);
+    lock(-0.02, -0.065, 0.1, 0.062); lock(0.03, 0.05, 0.075, 0.064);
+    // chest ruff: overlapping pointed locks, longest in the middle, sunk into the chest so it reads as fur
+    for (const [x, len, r] of [[-0.17, 0.07, 0.07], [0.17, 0.07, 0.07], [-0.085, 0.13, 0.078], [0.085, 0.13, 0.078], [0, 0.18, 0.082]])
+      for (let i = 0; i <= 8; i++) { const t = i / 8, y = -0.21 - len * t, xx = x * (1 - 0.15 * t), z = Math.sqrt(Math.max(0.01, 0.37 * 0.37 - xx * xx - (y + 0.35) ** 2)); k.blob([xx, y, z - 0.012 - 0.012 * t], r * (1 - 0.55 * t * t), "caramel"); }
+    // front legs and feet with dark hooves
+    k.mirror(sx => { k.line([0.28 * sx, -0.27, 0.1], [0.2 * sx, -0.43, 0.3], 0.085, 0.072, "ginger", 8); k.blob([0.185 * sx, -0.46, 0.335], 0.062, "brown"); });
+    k.mirror(sx => { k.line([0.17 * sx, -0.62, 0.14], [0.2 * sx, -0.64, 0.28], 0.1, 0.09, "ginger", 6); k.blob([0.2 * sx, -0.64, 0.35], 0.078, "brown"); });
+    k.line([0, -0.38, -0.36], [0.02, -0.5, -0.39], 0.05, 0.05, "ginger", 6); k.blob([0.02, -0.54, -0.38], 0.07, "caramel");   // tail with a tassel
+    // a pink flower tucked in the hair by one horn
+    { const c = [0.17, 0.335, 0.2], u = [0.86, -0.18, -0.47], v = [0.0, 0.93, -0.36];
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + 0.3; k.blob([0, 1, 2].map(j => c[j] + 0.062 * (u[j] * Math.cos(a) + v[j] * Math.sin(a))), 0.043, "magenta"); }
+      k.blob([c[0] + 0.018, c[1] + 0.014, c[2] + 0.034], 0.036, "gold"); }
+  },
   capybara(s, k) {
     // chibi capybara (our own design): barrel body, big boxy snout, small round ears, calm bead eyes,
     // rosy cheeks, both paws resting on a cream tummy, and a lucky mandarin orange with a leaf on its head

@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-27 08:55",
- "featured": "wiggle-capybaras",
+ "updated": "2026-12-29 08:53",
+ "featured": "sculpt-highland-cow",
  "toys": [
+  {
+   "slug": "sculpt-highland-cow",
+   "title": "Chibi Highland Cow",
+   "title_vi": "B\u00f2 Cao Nguy\u00ean M\u0169m M\u0129m",
+   "price": 2.49,
+   "dropped": "2026-12-29",
+   "height_mm": 70.5,
+   "game": "products/sculpt-highland-cow/game.bin",
+   "cover": "products/sculpt-highland-cow/cover.jpg",
+   "icon": "products/sculpt-highland-cow/icon.png",
+   "colour": "#C27C43",
+   "look": "cow",
+   "featured": true
+  },
   {
    "slug": "sculpt-capybara",
    "title": "Chibi Lucky Capybara",

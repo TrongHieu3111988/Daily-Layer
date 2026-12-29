@@ -12,7 +12,7 @@
 <meta property="og:title" content="Toy Train – free kids&#x27; game | Daily Layer">
 <meta property="og:description" content="Put each cute toy friend on the train car that shows its picture, then toot toot, off it goes! A free matching game for small kids, from our 3D-printable toy shop.">
 <meta property="og:url" content="https://dailylayer.funny3dprint.workers.dev/games/train/">
-<meta property="og:image" content="https://dailylayer.funny3dprint.workers.dev/products/easter-bunny-egg/cover.jpg">
+<meta property="og:image" content="https://dailylayer.funny3dprint.workers.dev/products/sculpt-highland-cow/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Toy Train", "description": "Put each cute toy friend on the train car that shows its picture, then toot toot, off it goes! A free matching game for small kids, from our 3D-printable toy shop.", "url": "https://dailylayer.funny3dprint.workers.dev/games/train/", "genre": "Educational", "gamePlatform": "Web browser", "applicationCategory": "Game", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <!--/seo-->
@@ -237,7 +237,8 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     kitten: { ears: "point", inner: "#FFC4D6", stripes: "rgba(27,37,71,.32)", nose: "#FF8FB8", whiskers: true },
     bear: { ears: "round", inner: "#E8C9A0", muzzle: "#E8C9A0", nose: true },
     bunny: { ears: "long", inner: "#FFC4D6", nose: "#FF8FB8", whiskers: true },
-    puppy: { ears: "flop", inner: "#7A4E33", muzzle: "#FFFFFF", nose: true, patch: "#7A4E33" }
+    puppy: { ears: "flop", inner: "#7A4E33", muzzle: "#FFFFFF", nose: true, patch: "#7A4E33" },
+    cow: { ears: "horn", inner: "#F7A1B5", horn: "#F4E9D4", fringe: "#B88554", muzzle: "#F6CBAA", nostrils: true }
   };
   K.ANIMAL_OF = { "#ff6b57": "fox", "#ffc93c": "chick", "#3fbf7f": "frog", "#5db8ff": "whale", "#8c6bf2": "penguin", "#ff8fb8": "axolotl",
     "#ff9b3d": "kitten", "#b8834f": "bear", "#f4effa": "bunny", "#7fe0c2": "frog" };
@@ -262,6 +263,11 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
         g.beginPath(); g.moveTo(-ear * 0.3, ear * 0.15); g.lineTo(0, -ear * 0.6); g.lineTo(ear * 0.3, ear * 0.15); g.closePath(); g.fillStyle = a.inner; g.fill();
         if (a.tip) { g.save(); g.beginPath(); g.moveTo(-ear * 0.62, ear * 0.3); g.lineTo(0, -ear * 1.05); g.lineTo(ear * 0.62, ear * 0.3); g.closePath(); g.clip(); g.fillStyle = a.tip; g.fillRect(-ear, -ear * 1.2, ear * 2, ear * 0.55); g.restore(); }
       } else if (a.ears === "round") { blob(g, 0, -ear * 0.2, ear * 0.55, ear * 0.55, 0, colour, lw); blob(g, 0, -ear * 0.2, ear * 0.28, ear * 0.28, 0, a.inner); }
+      else if (a.ears === "horn") {   // a cow's ear to the side, and a horn sweeping out and up
+        g.scale(sx, 1); blob(g, ear * 0.75, ear * 0.55, ear * 0.6, ear * 0.32, 0.25, colour, lw); blob(g, ear * 0.8, ear * 0.57, ear * 0.34, ear * 0.15, 0.25, a.inner);
+        g.beginPath(); g.moveTo(-ear * 0.3, ear * 0.2); g.quadraticCurveTo(ear * 0.75, ear * 0.1, ear * 0.7, -ear * 0.95); g.quadraticCurveTo(ear * 0.1, -ear * 0.75, -ear * 0.35, -ear * 0.25); g.closePath();
+        g.fillStyle = a.horn; g.fill(); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+      }
       else if (a.ears === "flop") { /* floppy ears hang inside the outline, see animalPatches */ }
       else { blob(g, 0, -ear * 1.0, ear * 0.42, ear * 1.25, 0, colour, lw); blob(g, 0, -ear * 0.95, ear * 0.2, ear * 0.85, 0, a.inner); }
       g.restore();
@@ -283,6 +289,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     if (a.mask) { blob(g, -ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, 0, ey + s * 0.16, s * 0.24, s * 0.16, 0, a.mask); blob(g, 0, h / 2, w * 0.32, h * 0.36, 0, a.mask); }
     if (a.patch) blob(g, -ex, ey, s * 0.13, s * 0.14, 0, a.patch);
     if (a.ears === "flop") for (const sx of [-1, 1]) blob(g, sx * (w / 2 - s * 0.05), -h / 2 + s * 0.34 + fy, s * 0.13, s * 0.3, sx * 0.25, a.inner);
+    if (a.fringe) for (const k of [-1, 1, 0]) blob(g, k * s * 0.13, ey - s * 0.26, s * 0.1, s * (k ? 0.17 : 0.21), -k * 0.45, a.fringe);
     if (a.muzzle) blob(g, 0, ey + s * 0.13, s * 0.21, s * 0.13, 0, a.muzzle);
     if (a.stripes) { g.strokeStyle = a.stripes; g.lineWidth = Math.max(1.5, s * 0.05); g.lineCap = "round"; const y = ey - s * 0.2;
       for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * s * 0.1, y - s * 0.06 + Math.abs(k) * s * 0.03); g.lineTo(k * s * 0.1, y + s * 0.04); g.stroke(); }
@@ -336,6 +343,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     let my = ey + s * 0.07;
     if (a && a.beak) { my = ey + s * 0.16; g.beginPath(); g.moveTo(-s * 0.075, ey + s * 0.05); g.lineTo(s * 0.075, ey + s * 0.05); g.lineTo(0, ey + s * 0.14); g.closePath(); g.fillStyle = a.beak; g.fill(); g.lineWidth = Math.max(1.2, s * 0.03); g.stroke(); g.lineWidth = Math.max(1.5, s * 0.05); }
     if (a && a.nose) { my = ey + s * 0.1; blob(g, 0, ey + s * 0.065, s * 0.045, s * 0.032, 0, a.nose === true ? K.INK : a.nose); }
+    if (a && a.nostrils) { my = ey + s * 0.1; for (const sx of [-1, 1]) blob(g, sx * s * 0.075, ey + s * 0.085, s * 0.028, s * 0.024, 0, "#7A4E33"); }
     if (a && a.whiskers) { g.lineWidth = Math.max(1, s * 0.022); for (const sx of [-1, 1]) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(sx * s * 0.13, ey + s * 0.11); g.lineTo(sx * s * 0.3, ey + s * 0.11 + k * s * 0.04); g.stroke(); } g.lineWidth = Math.max(1.5, s * 0.05); }
     g.fillStyle = K.INK; g.beginPath();
     const mr = a && a.wide ? s * 0.15 : s * 0.09;

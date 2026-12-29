@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toy Easter Egg Hatch – free kids&#x27; game | Daily Layer</title>
+<!--seo-->
+<meta name="description" content="Match the egg on the card, tap it three times and a toy friend hatches and waves: a free Easter surprise egg game for small kids, from our 3D-printable toy shop.">
+<link rel="canonical" href="https://dailylayer.funny3dprint.workers.dev/games/hatch/">
+<meta property="og:site_name" content="Daily Layer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toy Easter Egg Hatch – free kids&#x27; game | Daily Layer">
+<meta property="og:description" content="Match the egg on the card, tap it three times and a toy friend hatches and waves: a free Easter surprise egg game for small kids, from our 3D-printable toy shop.">
+<meta property="og:url" content="https://dailylayer.funny3dprint.workers.dev/games/hatch/">
+<meta property="og:image" content="https://dailylayer.funny3dprint.workers.dev/products/sculpt-highland-cow/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Toy Easter Egg Hatch", "description": "Match the egg on the card, tap it three times and a toy friend hatches and waves: a free Easter surprise egg game for small kids, from our 3D-printable toy shop.", "url": "https://dailylayer.funny3dprint.workers.dev/games/hatch/", "genre": "Educational", "gamePlatform": "Web browser", "applicationCategory": "Game", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<!--/seo-->
+<meta name="theme-color" content="#FFC93C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<style>
+/* Daily Layer game kit: the same chunky toy-block look as the shop. One-screen apps: bar on top, stage fills the rest. */
+:root{
+  --sky:#DCF0FF; --sky2:#C9E8FF; --paper:#FFFFFF; --ink:#1B2547; --muted:#55608A; --outline:#1B2547;
+  --sun:#FFC93C; --coral:#FF6B57; --grass:#3FBF7F; --grape:#8C6BF2; --bubble:#5DB8FF; --pink:#FF8FB8; --wood:#E9B97A; --wood2:#C98E4F;
+  --good:#1C9A5E; --bad:#E04A3A; --pop:0 5px 0 var(--outline); --pop-sm:0 3px 0 var(--outline);
+  --f-display:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif;
+  --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sky:#101A3A; --sky2:#14204A; --paper:#1A2550; --ink:#EEF2FF; --muted:#AAB4DA; --outline:#070B1F;
+  --sun:#FFCF4D; --coral:#FF7A66; --grass:#4FD08F; --grape:#A487FF; --bubble:#6CC2FF; --pink:#FF9DC3; --wood:#B98A55; --wood2:#8E6234;
+  --good:#4FD08F; --bad:#FF7A66; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky:#101A3A; --sky2:#14204A; --paper:#1A2550; --ink:#EEF2FF; --muted:#AAB4DA; --outline:#070B1F;
+  --sun:#FFCF4D; --coral:#FF7A66; --grass:#4FD08F; --grape:#A487FF; --bubble:#6CC2FF; --pink:#FF9DC3; --wood:#B98A55; --wood2:#8E6234;
+  --good:#4FD08F; --bad:#FF7A66; color-scheme:dark}
+body{margin:0}[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--sky);color:var(--ink);font-family:var(--f-body);font-size:16px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+.app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar h1{font-family:var(--f-display);font-weight:800;font-size:22px;margin:0 auto 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ibtn{width:44px;height:44px;flex:none;border-radius:14px;border:2.5px solid var(--outline);background:var(--paper);display:grid;place-items:center;box-shadow:var(--pop-sm);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:14px}
+.ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--outline)}
+.ibtn svg{width:22px;height:22px}
+.score{flex:none;display:flex;align-items:center;gap:6px;background:var(--sun);color:#3A2A00;border:2.5px solid var(--outline);border-radius:14px;padding:4px 12px;font-family:var(--f-display);font-weight:800;font-size:18px;box-shadow:var(--pop-sm);font-variant-numeric:tabular-nums}
+.score svg{width:20px;height:20px}
+.stage{position:relative;flex:1;min-height:0;margin:0 max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border:3px solid var(--outline);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--outline);background:var(--paper)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2.5px solid var(--outline);border-radius:18px;padding:12px 22px;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1;background:var(--paper);color:var(--ink);box-shadow:var(--pop);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--outline)}
+.btn.coral{background:var(--coral);color:#fff}.btn.grass{background:var(--grass);color:#06301B}.btn.sun{background:var(--sun);color:#3A2A00}
+.btn svg{width:24px;height:24px}
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(9,14,34,.45);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:var(--paper);border:3px solid var(--outline);border-radius:28px;box-shadow:0 8px 0 var(--outline);padding:22px 22px 24px;max-width:420px;width:100%;display:grid;gap:14px;text-align:center;justify-items:center;animation:popin .35s cubic-bezier(.34,1.56,.64,1)}
+.card h2{font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1.05;margin:0}
+.card p{margin:0;color:var(--muted);font-weight:700;line-height:1.45}
+.card canvas.hero{width:200px;height:140px}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stars{display:flex;gap:6px}
+.stars svg{width:44px;height:44px}
+@keyframes popin{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;background:var(--paper);border:2.5px solid var(--outline);border-radius:16px;padding:6px 14px;font-family:var(--f-display);font-weight:800;font-size:18px;box-shadow:var(--pop-sm);white-space:nowrap;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast[hidden]{display:block!important;opacity:0;transform:translate(-50%,-10px)}
+canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (max-width:420px){.bar h1{font-size:18px}.ibtn{width:40px;height:40px}.score{font-size:16px;padding:3px 10px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.btn,.ibtn{transition:none}}
+
+/* Toy Easter Egg Hatch: the card shows a shadow and an egg; tap the matching egg three times and the toy friend inside pops out. */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(#CDEBFF 0,#EAF7FF 34%,#A5DD8C 34.2%,#7CC56B)}
+:root[data-theme="dark"] .stage{background:linear-gradient(#1C2556 0,#33407F 34%,#3F7A52 34.2%,#2C5C40)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#1C2556 0,#33407F 34%,#3F7A52 34.2%,#2C5C40)}}
+.round{display:flex;justify-content:center;gap:8px;padding:10px 12px 0}
+.round i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--outline);background:var(--paper)}
+.round i.on{background:var(--grass)}.round i.now{background:var(--sun)}
+.say{position:relative;z-index:8;margin:8px 14px 0;padding:6px 18px 6px 10px;background:var(--paper);border:3px solid var(--outline);border-radius:26px;box-shadow:var(--pop-sm);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:var(--ink);min-height:96px;display:flex;align-items:center;gap:10px;max-width:94%}
+.say .shade{position:relative;flex:none;width:78px;height:78px;border-radius:18px;background:#FFF1C9;border:2.5px solid #1B2547}
+.say .shade img{position:absolute;inset:5px;width:64px;height:64px;object-fit:contain;filter:brightness(0) opacity(.82)}
+.say .shade.met img{filter:none}
+.say svg{width:62px;height:78px;flex:none;overflow:visible}
+.say.new{animation:popin .35s cubic-bezier(.34,1.56,.64,1)}
+.room{position:relative;flex:1;min-height:0;width:100%}
+.room svg,.room img{pointer-events:none;-webkit-user-drag:none;display:block}
+.egg{position:absolute;padding:0;border:0;background:none;touch-action:manipulation;border-radius:46%;transform-origin:50% 92%}
+.egg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.egg .in{visibility:hidden}
+.egg img{position:absolute;left:-4%;width:108%;aspect-ratio:1;object-fit:contain;visibility:hidden;transform-origin:50% 90%}
+.egg .cr path,.egg .rim{visibility:hidden}
+.egg.k1 .cr .a,.egg.k2 .cr .a,.egg.k2 .cr .b{visibility:visible}
+.egg.open .in,.egg.open .rim,.egg.open img{visibility:visible}
+.egg.open img{animation:rise .75s cubic-bezier(.3,1.5,.55,1) both}
+.egg.open .top{animation:lid .8s ease-in both}
+.egg.wave img{animation:wave .8s ease-in-out both}
+.egg.cheer img{animation:cheer .45s ease-in-out 3 both}
+.egg.rock{animation:rock 1s ease-in-out}
+.egg.hit{animation:hit .3s ease-out}
+.egg.giggle{animation:giggle .55s ease-in-out}
+.egg.drop{animation:drop .5s cubic-bezier(.34,1.4,.64,1) both}
+.egg.hint::before{content:"";position:absolute;inset:-7%;border-radius:50% 50% 48% 48%;background:#FFC93C;animation:halo .9s ease-in-out infinite}
+.egg:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
+.tuft{position:absolute;pointer-events:none;z-index:2}
+@keyframes rise{0%{transform:translateY(46%) scale(.55)}100%{transform:none}}
+@keyframes lid{0%{transform:none;opacity:1}35%{transform:translate(8%,-46%) rotate(14deg);opacity:1}100%{transform:translate(62%,-30%) rotate(75deg) scale(.8);opacity:0}}
+@keyframes wave{0%,100%{transform:none}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes cheer{0%,100%{transform:none}50%{transform:translateY(-14%)}}
+@keyframes rock{0%,100%{transform:none}25%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
+@keyframes hit{0%,100%{transform:none}40%{transform:scale(1.07,.92)}}
+@keyframes giggle{0%,100%{transform:none}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes drop{0%{transform:translateY(-40%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes halo{0%,100%{opacity:.35;transform:none}50%{opacity:1;transform:scale(1.05)}}
+.overlay{overflow:auto}
+@media (max-width:480px){.bar h1{white-space:normal;font-size:17px;line-height:1}}
+@media (max-width:360px){.bar h1{font-size:14px}.say{font-size:17px;gap:7px;padding-right:10px}.say .shade{width:62px;height:62px}.say .shade img{width:50px;height:50px;inset:3px}.say svg{width:48px;height:60px}}
+@media (max-height:560px){#introArt,.overlay .stars{display:none!important}.round{display:none}.say{min-height:0;margin-top:5px;padding:3px 14px 3px 6px;font-size:17px}.say .shade{width:50px;height:50px;border-radius:12px}.say .shade img{inset:3px;width:39px;height:39px}.say svg{width:38px;height:48px}}
+@media (prefers-reduced-motion:reduce){.egg,.egg img,.egg .top,.say.new,.egg.hint::before{animation:none!important}.egg.open .top{visibility:hidden}.egg.hint::before{opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="ibtn" id="back" href="/" data-t-label="back" aria-label="Back"></a>
+    <h1 data-t="title">Toy Easter Egg Hatch</h1>
+    <span class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 0 7.500 6 7.500 11.500a7.500 7.500 0 01-15 0C4.500 8 8 2 12 2z" fill="#FF8FB8" stroke="#1B2547" stroke-width="2"/><path d="M5 13l3-2 2.500 2.500L13 11l3 2.500 3-2" fill="none" stroke="#fff" stroke-width="2"/></svg><span id="count">0</span></span>
+    <button class="ibtn" id="soundBtn" type="button" data-t-label="sound" aria-label="Sound"></button>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Language">VI</button>
+  </header>
+  <main class="stage" id="stage">
+    <div class="round" id="round" aria-hidden="true"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="room" id="room"></div>
+  </main>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <canvas id="introArt" width="400" height="230" style="width:100%;max-width:320px;height:auto"></canvas>
+    <h2 data-t="introH">Who is in the egg?</h2>
+    <p data-t="introP">Find the egg that looks like the one on the card. Tap, tap, tap! It cracks open and a toy friend pops out.</p>
+    <button class="btn coral" type="button" id="startBtn"><span data-t="start">Let's hatch!</span></button>
+  </div>
+</div>
+<div class="overlay" id="over" hidden>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <h2 id="overH">Hello, everyone!</h2>
+    <p id="overP"></p>
+    <div class="row"><button class="btn coral" type="button" id="againBtn"><span data-t="again">Play again</span></button><a class="btn" id="homeBtn" href="/" data-t="home">More games</a></div>
+  </div>
+</div>
+
+<script>
+/* Daily Layer game kit: words, sound, confetti and the "toy friends" every game draws. */
+(function () {
+  "use strict";
+  const K = {};
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  K.store = store;
+  K.CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- words ---------- */
+  // English first; Vietnamese on Vietnamese devices, or whatever was last picked in the shop or any game (one shared setting)
+  K.lang = (() => { let v = ""; try { v = (localStorage.getItem("dl-lang") || "").replace(/"/g, ""); } catch (e) {} return v === "vi" || v === "en" ? v : /^vi/i.test(navigator.language || "") ? "vi" : "en"; })();
+  K.words = { en: {}, vi: {} };
+  K.t = (k, ...a) => { const v = K.words[K.lang][k] ?? K.words.en[k] ?? k; return typeof v === "function" ? v(...a) : v; };
+  K.applyWords = () => {
+    document.documentElement.lang = K.lang;
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = K.t(el.dataset.t); });
+    document.querySelectorAll("[data-t-label]").forEach(el => { el.setAttribute("aria-label", K.t(el.dataset.tLabel)); });
+    const b = document.getElementById("langBtn"); if (b) b.textContent = K.lang === "vi" ? "EN" : "VI";
+    K.onLang && K.onLang();
+  };
+  K.toggleLang = () => { K.lang = K.lang === "vi" ? "en" : "vi"; store.set("dl-lang", K.lang); K.applyWords(); };
+
+  /* ---------- sound: tiny synth blips, only after the child has touched the screen ---------- */
+  let ac = null; K.muted = store.get("dl-muted", false);
+  function ctx() { if (K.muted) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; }
+  function tone(f0, f1, dur, type = "sine", vol = 0.18, delay = 0) {
+    const a = ctx(); if (!a) return;
+    const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  K.sfx = {
+    pop: () => tone(520, 880, 0.12, "triangle", 0.16),
+    thud: () => tone(180, 90, 0.14, "sine", 0.22),
+    boing: () => { tone(300, 120, 0.25, "square", 0.06); tone(150, 260, 0.2, "sine", 0.12, 0.05); },
+    chime: () => { [660, 880, 1320].forEach((f, i) => tone(f, f * 1.01, 0.22, "triangle", 0.12, i * 0.07)); },
+    tada: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.3, "triangle", 0.14, i * 0.09)); },
+    tick: () => tone(1200, 900, 0.04, "square", 0.04),
+    note: f => { tone(f, f, 0.42, "triangle", 0.16); tone(f * 2, f * 2, 0.25, "sine", 0.04); }
+  };
+  K.setMuted = m => { K.muted = m; store.set("dl-muted", m); const b = document.getElementById("soundBtn"); if (b) b.innerHTML = m ? K.ICON.mute : K.ICON.sound; };
+
+  /* ---------- confetti ---------- */
+  let cc = null, cg = null, bits = [], craf = 0;
+  const CONF = ["#FF6B57", "#FFC93C", "#3FBF7F", "#5DB8FF", "#8C6BF2", "#FF8FB8"];
+  K.confetti = (x, y, n = 60) => {
+    if (K.CALM) return;
+    if (!cc) { cc = document.createElement("canvas"); cc.id = "confetti"; document.body.appendChild(cc); cg = cc.getContext("2d"); }
+    const d = Math.min(devicePixelRatio || 1, 2); cc.width = innerWidth * d; cc.height = innerHeight * d;
+    x = x ?? innerWidth / 2; y = y ?? innerHeight / 3;
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 7;
+      bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: CONF[i % CONF.length], life: 0 }); }
+    if (!craf) craf = requestAnimationFrame(step);
+    function step() {
+      const d = cc.width / innerWidth; cg.clearRect(0, 0, cc.width, cc.height);
+      for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life++; b.vy += 0.25; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        if (b.y > innerHeight + 20 || b.life > 240) { bits.splice(i, 1); continue; }
+        cg.save(); cg.translate(b.x * d, b.y * d); cg.rotate(b.r); cg.fillStyle = b.c; cg.fillRect(-b.w * d / 2, -b.h * d / 2, b.w * d, b.h * d); cg.restore(); }
+      craf = bits.length ? requestAnimationFrame(step) : 0;
+    }
+  };
+
+  /* ---------- toy friends: our own little characters, drawn with canvas ---------- */
+  K.COLS = { coral: "#FF6B57", sun: "#FFC93C", grass: "#3FBF7F", sky: "#5DB8FF", grape: "#8C6BF2", pink: "#FF8FB8", orange: "#FF9B3D", mint: "#7FE0C2" };
+  K.INK = "#1B2547";
+  function shapePath(g, shape, w, h) {
+    g.beginPath();
+    const r = Math.min(w, h) * 0.22;
+    if (shape === "ball") { g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); }
+    else if (shape === "tri") { g.moveTo(0, -h / 2); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.closePath(); }
+    else if (shape === "dome") { g.moveTo(-w / 2, h / 2); g.lineTo(-w / 2, 0); g.ellipse(0, 0, w / 2, h / 2, 0, Math.PI, 0); g.lineTo(w / 2, h / 2); g.closePath(); }
+    else if (shape === "star") { for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.42 : 1; g.lineTo(Math.cos(a) * w / 2 * rr, Math.sin(a) * h / 2 * rr * 1.05 + h * 0.04); } g.closePath(); }
+    else if (shape === "heart") { const s = w / 2; g.moveTo(0, h * 0.42); g.bezierCurveTo(-s * 1.4, -h * 0.05, -s * 0.55, -h * 0.62, 0, -h * 0.2); g.bezierCurveTo(s * 0.55, -h * 0.62, s * 1.4, -h * 0.05, 0, h * 0.42); }
+    else { g.roundRect ? g.roundRect(-w / 2, -h / 2, w, h, r) : g.rect(-w / 2, -h / 2, w, h); }
+  }
+  K.shapePath = shapePath;
+  /* Each block colour belongs to one of the shop's animals, so a colour still means the same friend in every puzzle.
+     The block keeps its shape (the physics and the puzzles use it); the animal is painted on: ears, patches, nose, beak. */
+  K.ANIMALS = {
+    fox: { ears: "point", tip: "#1B2547", inner: "#FFE3D6", muzzle: "#FFFFFF", nose: true },
+    chick: { tuft: true, belly: "#FFE58A", beak: "#FF9B3D" },
+    frog: { bumps: true, belly: "#BFF0C9", wide: true },
+    whale: { spout: true, belly: "#D6EEFF", lines: true },
+    penguin: { mask: "#FFFFFF", beak: "#FFB13D" },
+    axolotl: { gills: "#E0457B", spots: "#FF6FA0" },
+    kitten: { ears: "point", inner: "#FFC4D6", stripes: "rgba(27,37,71,.32)", nose: "#FF8FB8", whiskers: true },
+    bear: { ears: "round", inner: "#E8C9A0", muzzle: "#E8C9A0", nose: true },
+    bunny: { ears: "long", inner: "#FFC4D6", nose: "#FF8FB8", whiskers: true },
+    puppy: { ears: "flop", inner: "#7A4E33", muzzle: "#FFFFFF", nose: true, patch: "#7A4E33" },
+    cow: { ears: "horn", inner: "#F7A1B5", horn: "#F4E9D4", fringe: "#B88554", muzzle: "#F6CBAA", nostrils: true }
+  };
+  K.ANIMAL_OF = { "#ff6b57": "fox", "#ffc93c": "chick", "#3fbf7f": "frog", "#5db8ff": "whale", "#8c6bf2": "penguin", "#ff8fb8": "axolotl",
+    "#ff9b3d": "kitten", "#b8834f": "bear", "#f4effa": "bunny", "#7fe0c2": "frog" };
+  // y of the top edge of a shape at x (for ears and bumps); null where there is no flat-ish top
+  function topAt(shape, w, h, x) {
+    const u = Math.min(1, Math.abs(x) / (w / 2));
+    if (shape === "ball" || shape === "dome") return -(h / 2) * Math.sqrt(1 - u * u);
+    if (shape === "tri") return -h / 2 + h * u;
+    if (shape === "star" || shape === "heart") return null;
+    return -h / 2;
+  }
+  function blob(g, x, y, rx, ry, rot, fill, lw) { g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); if (lw) { g.lineWidth = lw; g.strokeStyle = K.INK; g.stroke(); } }
+  // behind the body: ears, gills, bumps, tuft, spout
+  function animalBack(g, a, o, w, h, s, lw, colour) {
+    const sh = o.shape, tri = sh === "tri", ex = tri ? w * 0.15 : Math.min(w * 0.3, w / 2 - s * 0.14), ear = s * (tri ? 0.18 : 0.22);
+    const T = x => topAt(sh, w, h, x);
+    if (a.ears && T(ex) !== null) for (const sx of [-1, 1]) {
+      const x = sx * ex, y = T(x) + ear * 0.25;
+      g.save(); g.translate(x, y); g.rotate(sx * (tri ? 0.75 : a.ears === "long" ? 0.12 : 0.28));
+      if (a.ears === "point") {
+        g.beginPath(); g.moveTo(-ear * 0.62, ear * 0.3); g.lineTo(0, -ear * 1.05); g.lineTo(ear * 0.62, ear * 0.3); g.closePath(); g.fillStyle = colour; g.fill(); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+        g.beginPath(); g.moveTo(-ear * 0.3, ear * 0.15); g.lineTo(0, -ear * 0.6); g.lineTo(ear * 0.3, ear * 0.15); g.closePath(); g.fillStyle = a.inner; g.fill();
+        if (a.tip) { g.save(); g.beginPath(); g.moveTo(-ear * 0.62, ear * 0.3); g.lineTo(0, -ear * 1.05); g.lineTo(ear * 0.62, ear * 0.3); g.closePath(); g.clip(); g.fillStyle = a.tip; g.fillRect(-ear, -ear * 1.2, ear * 2, ear * 0.55); g.restore(); }
+      } else if (a.ears === "round") { blob(g, 0, -ear * 0.2, ear * 0.55, ear * 0.55, 0, colour, lw); blob(g, 0, -ear * 0.2, ear * 0.28, ear * 0.28, 0, a.inner); }
+      else if (a.ears === "horn") {   // a cow's ear to the side, and a horn sweeping out and up
+        g.scale(sx, 1); blob(g, ear * 0.75, ear * 0.55, ear * 0.6, ear * 0.32, 0.25, colour, lw); blob(g, ear * 0.8, ear * 0.57, ear * 0.34, ear * 0.15, 0.25, a.inner);
+        g.beginPath(); g.moveTo(-ear * 0.3, ear * 0.2); g.quadraticCurveTo(ear * 0.75, ear * 0.1, ear * 0.7, -ear * 0.95); g.quadraticCurveTo(ear * 0.1, -ear * 0.75, -ear * 0.35, -ear * 0.25); g.closePath();
+        g.fillStyle = a.horn; g.fill(); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+      }
+      else if (a.ears === "flop") { /* floppy ears hang inside the outline, see animalPatches */ }
+      else { blob(g, 0, -ear * 1.0, ear * 0.42, ear * 1.25, 0, colour, lw); blob(g, 0, -ear * 0.95, ear * 0.2, ear * 0.85, 0, a.inner); }
+      g.restore();
+    }
+    if (a.gills) for (const sx of [-1, 1]) {
+      const bx = sx * (sh === "tri" ? w * 0.3 : w / 2), by = sh === "tri" ? h * 0.12 : -h * 0.12;
+      for (let k = -1; k <= 1; k++) { g.save(); g.translate(bx, by + k * s * 0.13); g.rotate(sx * (Math.PI / 2 + k * 0.5) - Math.PI / 2 * sx + sx * 0.0); blob(g, sx * s * 0.11, 0, s * 0.13, s * 0.055, k * 0.45 * sx, a.gills, lw * 0.8); g.restore(); }
+    }
+    if (a.tuft && T(0) !== null) { g.lineWidth = lw; g.strokeStyle = K.INK; g.lineCap = "round"; const y = T(0);
+      for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * s * 0.05, y + 1); g.quadraticCurveTo(k * s * 0.12, y - s * 0.12, k * s * 0.09 + s * 0.04, y - s * 0.17); g.stroke(); } }
+    if (a.spout && T(0) !== null) { const y = T(0) - s * 0.05; g.lineWidth = lw * 0.9; g.strokeStyle = K.INK; g.fillStyle = "#BDE6FF";
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(sx * s * 0.05, y - s * 0.2, sx * s * 0.17, y - s * 0.17); g.stroke(); }
+      for (const sx of [-1, 0, 1]) blob(g, sx * s * 0.19, y - s * (sx ? 0.15 : 0.26), s * 0.045, s * 0.055, 0, "#BDE6FF", lw * 0.6); }
+  }
+  // inside the body (clipped): patches, belly, stripes
+  function animalPatches(g, a, o, w, h, s, fy, ey, ex) {
+    if (a.belly) blob(g, 0, h / 2, w * (a.wide ? 0.42 : 0.34), h * 0.4, 0, a.belly);
+    if (a.lines) { g.strokeStyle = "rgba(27,37,71,.18)"; g.lineWidth = Math.max(1, s * 0.025); for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * w * 0.12, h * 0.2); g.lineTo(k * w * 0.12, h / 2); g.stroke(); } }
+    if (a.mask) { blob(g, -ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, ex * 0.95, ey + s * 0.02, s * 0.2, s * 0.22, 0, a.mask); blob(g, 0, ey + s * 0.16, s * 0.24, s * 0.16, 0, a.mask); blob(g, 0, h / 2, w * 0.32, h * 0.36, 0, a.mask); }
+    if (a.patch) blob(g, -ex, ey, s * 0.13, s * 0.14, 0, a.patch);
+    if (a.ears === "flop") for (const sx of [-1, 1]) blob(g, sx * (w / 2 - s * 0.05), -h / 2 + s * 0.34 + fy, s * 0.13, s * 0.3, sx * 0.25, a.inner);
+    if (a.fringe) for (const k of [-1, 1, 0]) blob(g, k * s * 0.13, ey - s * 0.26, s * 0.1, s * (k ? 0.17 : 0.21), -k * 0.45, a.fringe);
+    if (a.muzzle) blob(g, 0, ey + s * 0.13, s * 0.21, s * 0.13, 0, a.muzzle);
+    if (a.stripes) { g.strokeStyle = a.stripes; g.lineWidth = Math.max(1.5, s * 0.05); g.lineCap = "round"; const y = ey - s * 0.2;
+      for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(k * s * 0.1, y - s * 0.06 + Math.abs(k) * s * 0.03); g.lineTo(k * s * 0.1, y + s * 0.04); g.stroke(); }
+      for (const sx of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.moveTo(sx * w / 2, ey + k * s * 0.12); g.lineTo(sx * (w / 2 - s * 0.12), ey + k * s * 0.12 + s * 0.02); g.stroke(); } }
+    if (a.spots) for (const [x, y, r] of [[-0.3, -0.25, 0.05], [0.32, -0.18, 0.04], [0.25, 0.3, 0.05], [-0.28, 0.28, 0.035]]) blob(g, x * w, y * h + fy, s * r, s * r, 0, a.spots);
+  }
+  /* ---------- the toy library: every model the shop has made (toys.json), so games grow with the shop ----------
+     Each toy brings its body colour, a front-view sticker (icon.png), its Vietnamese name and, for known animals, a 2D look.
+     After K.library() resolves, K.TOYS[slug] is set and a slug can be passed anywhere a colour goes. */
+  K.TOYS = {};
+  K.library = (timeout = 5000) => K._lib || (K._lib = new Promise(res => {
+    const base = window.ASSETS || "/", done = list => res(list), timer = setTimeout(() => done([]), timeout);
+    fetch(base + "toys.json").then(r => r.ok ? r.json() : { toys: [] }).then(async j => {
+      const list = await Promise.all((j.toys || []).map(t => new Promise(r2 => {
+        const toy = { ...t, img: null }; K.TOYS[t.slug] = toy;
+        if (!t.icon) return r2(toy);
+        const im = new Image(); im.onload = () => { toy.img = im; r2(toy); }; im.onerror = () => r2(toy); im.src = base + t.icon;
+      })));
+      clearTimeout(timer); done(list);
+    }).catch(() => { clearTimeout(timer); done([]); });
+  }));
+  K.toyName = t => (K.lang === "vi" && t.title_vi ? t.title_vi : (t.title || "").replace(/\s*\(.*\)\s*/, ""));
+  // draw a friend centred at (0,0); opts: shape, colour (or a toy slug from the library), w, h, mood ("happy" | "wow" | "sleepy" | "sad"), lw, animal (defaults from the colour)
+  K.friend = (g, o) => {
+    const toy = o.toy || K.TOYS[o.colour];
+    const { shape = "square", w = 60, h = 60, mood = "happy" } = o, colour = toy ? toy.colour : (o.colour || "#FFC93C"), lw = o.lw ?? Math.max(2, Math.min(w, h) * 0.07);
+    const name = toy ? toy.look : o.animal === undefined ? K.ANIMAL_OF[String(colour).toLowerCase()] : o.animal, a = name ? K.ANIMALS[name] : null;
+    if (toy && !a && toy.img) return stickerFriend(g, toy, shape, colour, w, h, lw);
+    const s = Math.min(w, h), fy = shape === "tri" ? h * 0.18 : shape === "dome" ? h * 0.08 : 0, ex = s * 0.17, ey = fy - s * 0.04, er = Math.max(1.6, s * 0.065);
+    g.save();
+    if (a) animalBack(g, a, o, w, h, s, lw, colour);
+    shapePath(g, shape, w, h); g.fillStyle = colour; g.fill();
+    // soft highlight, animal patches and a little shade, all inside the shape
+    g.save(); shapePath(g, shape, w, h); g.clip();
+    if (a) animalPatches(g, a, o, w, h, s, fy, ey, ex);
+    g.fillStyle = "rgba(255,255,255,.28)"; g.beginPath(); g.ellipse(-w * 0.22, -h * 0.28, w * 0.28, h * 0.16, -0.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(-w, h * 0.22, w * 2, h); g.restore();
+    shapePath(g, shape, w, h); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+    // frog eyes sit on bumps on top of the head
+    let eY = ey; const T0 = topAt(shape, w, h, ex);
+    if (a && a.bumps && T0 !== null && shape !== "tri") { eY = T0 + s * 0.02; for (const sx of [-1, 1]) blob(g, sx * ex, eY, s * 0.15, s * 0.14, 0, colour, lw);
+      g.save(); g.beginPath(); g.rect(-w, T0 + lw / 2, w * 2, h); g.clip(); for (const sx of [-1, 1]) blob(g, sx * ex, eY, s * 0.15 - lw / 2, s * 0.14 - lw / 2, 0, colour); g.restore();
+      for (const sx of [-1, 1]) blob(g, sx * ex, eY - s * 0.01, s * 0.1, s * 0.1, 0, "#FFFFFF"); }
+    // face
+    g.fillStyle = K.INK; g.strokeStyle = K.INK; g.lineCap = "round"; g.lineWidth = Math.max(1.5, s * 0.05);
+    if (mood === "sleepy") { for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * ex, eY, er, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke(); } }
+    else for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * ex, eY, er, er * (mood === "wow" ? 1.35 : 1.15), 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(sx * ex - er * 0.3, eY - er * 0.35, er * 0.38, 0, Math.PI * 2); g.fill(); g.fillStyle = K.INK; }
+    g.fillStyle = "rgba(255,120,150,.55)";
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * ex * 1.75, ey + s * 0.1, s * 0.07, s * 0.045, 0, 0, Math.PI * 2); g.fill(); }
+    let my = ey + s * 0.07;
+    if (a && a.beak) { my = ey + s * 0.16; g.beginPath(); g.moveTo(-s * 0.075, ey + s * 0.05); g.lineTo(s * 0.075, ey + s * 0.05); g.lineTo(0, ey + s * 0.14); g.closePath(); g.fillStyle = a.beak; g.fill(); g.lineWidth = Math.max(1.2, s * 0.03); g.stroke(); g.lineWidth = Math.max(1.5, s * 0.05); }
+    if (a && a.nose) { my = ey + s * 0.1; blob(g, 0, ey + s * 0.065, s * 0.045, s * 0.032, 0, a.nose === true ? K.INK : a.nose); }
+    if (a && a.nostrils) { my = ey + s * 0.1; for (const sx of [-1, 1]) blob(g, sx * s * 0.075, ey + s * 0.085, s * 0.028, s * 0.024, 0, "#7A4E33"); }
+    if (a && a.whiskers) { g.lineWidth = Math.max(1, s * 0.022); for (const sx of [-1, 1]) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(sx * s * 0.13, ey + s * 0.11); g.lineTo(sx * s * 0.3, ey + s * 0.11 + k * s * 0.04); g.stroke(); } g.lineWidth = Math.max(1.5, s * 0.05); }
+    g.fillStyle = K.INK; g.beginPath();
+    const mr = a && a.wide ? s * 0.15 : s * 0.09;
+    if (mood === "wow") { g.ellipse(0, my + s * 0.08, s * 0.05, s * 0.065, 0, 0, Math.PI * 2); g.fill(); }
+    else if (mood === "sad") { g.arc(0, my + s * 0.15, s * 0.08, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); }
+    else { g.arc(0, my - (a && a.wide ? s * 0.06 : 0), mr, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+    g.restore();
+  };
+  // a toy without a painted 2D look (a new model) wears its own picture on the block
+  function stickerFriend(g, toy, shape, colour, w, h, lw) {
+    g.save();
+    shapePath(g, shape, w, h); g.fillStyle = colour; g.fill();
+    g.save(); shapePath(g, shape, w, h); g.clip();
+    g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(0, shape === "tri" ? h * 0.18 : 0, Math.min(w, h) * 0.44, Math.min(w, h) * 0.44, 0, 0, Math.PI * 2); g.fill();
+    const s = Math.min(w, h) * (shape === "tri" ? 0.62 : 0.86), cy = shape === "tri" ? h * 0.16 : shape === "dome" ? h * 0.06 : 0;
+    g.drawImage(toy.img, -s / 2, cy - s / 2, s, s);
+    g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(-w, h * 0.3, w * 2, h); g.restore();
+    shapePath(g, shape, w, h); g.lineWidth = lw; g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke();
+    g.restore();
+  }
+  K.star = (g, x, y, r, fill = "#FFC93C") => {
+    g.save(); g.beginPath();
+    for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    g.closePath(); g.fillStyle = fill; g.fill(); g.lineWidth = Math.max(2, r * 0.18); g.strokeStyle = K.INK; g.lineJoin = "round"; g.stroke(); g.restore();
+  };
+  K.starSVG = on => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 10.3 11.3 1.5-8.3 7.8 2.1 11.2L20 28.3 9.9 33.8 12 22.6 3.7 14.8 15 13.3z" fill="${on ? "#FFC93C" : "rgba(127,140,180,.25)"}" stroke="#1B2547" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+  /* ---------- canvas helper: crisp at any pixel density ---------- */
+  K.fit = (canvas, onSize) => {
+    const ro = new ResizeObserver(() => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2.5);
+      if (!r.width) return; canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); onSize && onSize(r.width, r.height, d); });
+    ro.observe(canvas);
+  };
+
+  K.ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".2"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".2"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#fff" stroke="#1B2547" stroke-width="2" stroke-linejoin="round"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H8"/><path d="M8 1L5 4l3 3"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'
+  };
+  // shared bar wiring: back link, sound, language
+  K.initBar = () => {
+    const back = document.getElementById("back"); if (back) { back.innerHTML = K.ICON.back; back.href = window.SHOP_URL || "/"; }
+    const s = document.getElementById("soundBtn"); if (s) { s.innerHTML = K.muted ? K.ICON.mute : K.ICON.sound; s.onclick = () => { K.setMuted(!K.muted); if (!K.muted) K.sfx.pop(); }; }
+    const l = document.getElementById("langBtn"); if (l) l.onclick = K.toggleLang;
+  };
+  window.K = K;
+})();
+
+</script>
+<script>
+"use strict";
+K.words.en = { title: "Toy Easter Egg Hatch", back: "Back", sound: "Sound on or off", introH: "Who is in the egg?", introP: "Find the egg that looks like the one on the card. Tap, tap, tap! It cracks open and a toy friend pops out.", start: "Let's hatch!", again: "Play again", home: "More games",
+  find: "Who is it? Find this egg!", tap: "Crack! Tap it again!", tap2: "Crack, crack! Once more!", hello: n => "Hello, " + n + "!", no: "Hee hee! Look for this egg!", all: n => n + " friends hatched!",
+  egg: (c, m) => "Egg with a " + c + " zigzag and " + m, cols: ["red", "blue", "purple", "green", "orange", "pink"], motifs: ["dots", "hearts", "stars", "flowers", "stripes", "bubbles"], overH: "Hello, everyone!", overP: n => n + " toy friends hatched. Happy Easter!" };
+K.words.vi = { title: "Trứng Phục Sinh Nở Rồi", back: "Quay lại", sound: "Bật hoặc tắt âm thanh", introH: "Ai ở trong trứng?", introP: "Tìm quả trứng giống trên thẻ. Chạm, chạm, chạm! Trứng nứt ra và một bạn đồ chơi ló đầu lên.", start: "Ấp trứng thôi!", again: "Chơi lại", home: "Trò khác",
+  find: "Ai thế? Tìm trứng này!", tap: "Rắc! Chạm nữa đi!", tap2: "Rắc, rắc! Một lần nữa!", hello: n => "Chào " + n + "!", no: "Hi hi! Tìm quả trứng này cơ!", all: n => n + " bạn đã nở rồi!",
+  egg: (c, m) => "Trứng có đường ziczac " + c + " và " + m, cols: ["đỏ", "xanh dương", "tím", "xanh lá", "cam", "hồng"], motifs: ["chấm tròn", "trái tim", "ngôi sao", "bông hoa", "kẻ sọc", "bong bóng"], overH: "Chào cả nhà!", overP: n => n + " bạn đồ chơi đã nở. Chúc mừng Phục Sinh!" };
+
+const ROUNDS = [3, 4, 5], INK = "#1B2547", NOTES = [523, 659, 784], SCALE = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319, 1397, 1568];
+/* ---------- the eggs, like the shop's Easter Bunny Surprise Egg: pastel shell, dots and a zigzag where it opens (120 x 150 units).
+   Every egg differs in shell colour, zigzag colour and pattern, so colour is never the only clue. ---------- */
+const DESIGNS = [["#FFF1C9", "#FF6B57"], ["#FFD3E2", "#3D8FE0"], ["#CFF3E6", "#8C6BF2"], ["#FFFFFF", "#2FA567"], ["#D5E9FF", "#FF9B3D"], ["#E6DBFF", "#F0609A"]];
+const EGG = "M60 5C92 5 114 52 114 90C114 124 90 145 60 145C30 145 6 124 6 90C6 52 28 5 60 5Z";
+const ZZ = [[-4, 88], [10, 78], [24, 94], [38, 78], [52, 94], [66, 78], [80, 94], [94, 78], [108, 94], [124, 80]], zz = (a, b) => ZZ.slice(a, b).map(p => p.join(" ")).join("L");
+const SPOTS = [[60, 28], [38, 52], [80, 50], [32, 118], [60, 124], [88, 118]];
+const MOTIF = [
+  (x, y, c) => `<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`,
+  (x, y, c) => `<path transform="translate(${x} ${y})" d="M0 10C-18 -2 -10 -13 0 -5C10 -13 18 -2 0 10Z" fill="${c}"/>`,
+  (x, y, c) => `<path transform="translate(${x} ${y})" d="M0 -11L3.200 -3.600L11 -3L5 2.200L7 10L0 5.800L-7 10L-5 2.200L-11 -3L-3.200 -3.600Z" fill="${c}"/>`,
+  (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cy="-6" r="5"/><circle cx="5.700" cy="-1.900" r="5"/><circle cx="3.500" cy="4.900" r="5"/><circle cx="-3.500" cy="4.900" r="5"/><circle cx="-5.700" cy="-1.900" r="5"/><circle r="3.600" fill="#FFC93C"/></g>`,
+  (x, y, c, i) => i === 0 ? `<path d="M10 34H110M0 56H120" stroke="${c}" stroke-width="9"/>` : i === 3 ? `<path d="M0 118H120M20 135H100" stroke="${c}" stroke-width="9"/>` : "",
+  (x, y, c) => `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="4.500"/>`
+];
+let uid = 0;
+function shell(d, part) {   // part: "top" | "bot" | "" (whole)
+  const [base, col] = DESIGNS[d], id = "e" + ++uid, half = part === "top" ? `M-20 -20H140V80L${ZZ.slice().reverse().map(p => p.join(" ")).join("L")}L-20 88Z` : `M-20 170H140V80L${ZZ.slice().reverse().map(p => p.join(" ")).join("L")}L-20 88Z`;
+  return `<svg class="${part}" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${EGG}"/></clipPath><clipPath id="${id}h"><path d="${part ? half : "M-20 -20H140V170H-20Z"}"/></clipPath></defs><g clip-path="url(#${id}h)"><path d="${EGG}" fill="${base}"/><g clip-path="url(#${id})">${SPOTS.map(([x, y], i) => MOTIF[d](x, y, col, i)).join("")}<path d="M88 20C110 60 112 110 84 146H124V10Z" fill="#1B2547" opacity=".08"/><path d="M${zz(0)}" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round"/><path d="M${zz(0)}" fill="none" stroke="${col}" stroke-width="12" stroke-linejoin="round"/><ellipse cx="36" cy="38" rx="8" ry="15" transform="rotate(28 36 38)" fill="#fff" opacity=".65"/></g><path d="${EGG}" fill="none" stroke="${INK}" stroke-width="5"/></g>${part === "bot" ? `<path class="rim" clip-path="url(#${id})" d="M${zz(0)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` : ""}</svg>`;
+}
+const INSIDE = `<svg class="in" viewBox="0 0 120 150" aria-hidden="true"><path d="M8 88C12 70 108 70 112 88L108 104H12Z" fill="#C9A98B" stroke="${INK}" stroke-width="5"/></svg>`;
+const CRACKS = `<svg class="cr" viewBox="0 0 120 150" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"><path class="a" d="M38 78L52 94L66 78L80 94M66 78L70 64L62 56M52 94L46 106"/><path class="b" d="M7 80L10 78L24 94L38 78M80 94L94 78L108 94L113 88M38 78L30 66L34 58M94 78L98 66M80 94L86 108L80 114M24 94L20 106"/></g></svg>`;
+const TUFT = `<svg viewBox="0 0 90 34" aria-hidden="true"><path d="M4 33C6 20 4 14 0 8C12 12 16 20 18 26C20 14 20 8 17 0C28 8 31 18 32 26C36 14 42 8 50 4C46 14 46 20 47 27C52 16 58 10 66 8C62 16 61 22 62 28C68 20 76 16 86 16C80 22 78 28 78 33Z" fill="#4FA858" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const FLOWER = c => `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${c}" stroke="${INK}" stroke-width="2.500"><circle cx="20" cy="10" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#FFC93C" stroke="${INK}" stroke-width="2.500"/></svg>`;
+
+let toys = [], used = new Set(), eggs = [], order = [], cur = null, misses = 0, round = 0, total = 0, running = false, busy = true, idle = null, rock = null, timers = [], deco = [], lastSay = null;
+const $ = id => document.getElementById(id), room = $("room");
+const wait = ms => new Promise(r => timers.push(setTimeout(r, K.CALM ? Math.min(ms, 700) : ms)));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; }
+// how much empty air a toy's picture has under its feet, so every friend sits at the same depth in its egg
+function foot(t) { if (t.foot === undefined) { t.foot = 0; try { const c = document.createElement("canvas"), n = 80; c.width = c.height = n; const x = c.getContext("2d"); x.drawImage(t.img, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let y = n - 1; while (y > 0) { let any = false; for (let i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 60) { any = true; break; } if (any) break; y--; } t.foot = (n - 1 - y) / n; } catch (e) {} } return t.foot; }
+function pick(n) {   // the newest toy first, then toys not met yet; twins (two axolotls, two pandas) never share a nest
+  const kind = t => t.look || t.slug.replace(/^sculpt-|-heart$/g, ""), out = [], add = t => { if (out.length < n && !out.includes(t) && !out.some(o => kind(o) === kind(t))) out.push(t); };
+  if (!total) add(toys[0]); shuffle(toys.filter(t => !used.has(t.slug))).forEach(add); shuffle(toys).forEach(add); return out;
+}
+// the card: the friend's shadow (its real picture once hatched), the egg to look for, and a few words
+function card(key, e, met, ...a) {
+  lastSay = [key, e, met, a]; const s = $("say"); s.textContent = "";
+  if (e) { const b = document.createElement("span"), i = document.createElement("img"); b.className = "shade" + (met ? " met" : ""); i.src = e.toy.img.src; i.alt = ""; b.append(i); s.append(b); if (!met) s.insertAdjacentHTML("beforeend", shell(e.d, "")); }
+  const t = document.createElement("span"); t.textContent = key === "hello" ? K.t("hello", K.toyName(e.toy)) : K.t(key, ...a); s.append(t);
+}
+function replay(node, cls) { node.classList.remove("rock", "hit", "giggle", "drop"); void node.offsetWidth; node.classList.add(cls); }
+// pick the number of rows that gives the biggest eggs
+function layout() {
+  const W = room.clientWidth, H = room.clientHeight, n = eggs.length; if (!W || !n) return;
+  let best = null; for (let rows = 1; rows <= n; rows++) { const cols = Math.ceil(n / rows), w = Math.min(W * 0.94 / cols / 1.2, (H - 26) / rows / 1.42, 190); if (!best || w > best.w + 1) best = { rows, cols, w }; }
+  const { rows, cols, w } = best, h = w * 1.25, gap = Math.min((H - rows * h) / (rows + 0.6), h * 0.5), top = (H - rows * h - (rows - 1) * gap) * 0.55, step = Math.min(W * 0.96 / cols, w * 1.5);
+  eggs.forEach((e, i) => {
+    const r = (i / cols) | 0, inRow = Math.min(cols, n - r * cols), c = i - r * cols, x = W / 2 + (c - (inRow - 1) / 2) * step - w / 2, y = top + r * (h + gap) + (inRow > 2 && c % 2 ? -h * 0.05 : 0);
+    Object.assign(e.el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", zIndex: 1 + r * 3 }); e.im.style.top = (116 / 150 - (1 - foot(e.toy)) * 1.08 * w / h) * 100 + "%";
+    Object.assign(e.tuft.style, { left: x - w * 0.06 + "px", top: y + h * 0.88 + "px", width: w * 0.62 + "px", zIndex: 2 + r * 3 }); Object.assign(e.flower.style, { left: x + w * 0.72 + "px", top: y + h * 0.87 + "px", width: w * 0.24 + "px", zIndex: 2 + r * 3 });
+  });
+}
+function clearHint() { clearTimeout(idle); eggs.forEach(e => e.el.classList.remove("hint")); }
+function nudge(ms = 6000) { clearTimeout(idle); idle = setTimeout(() => { if (running && !busy && cur) cur.el.classList.add("hint"); }, ms); }
+function deal() {
+  clearHint(); busy = true; room.innerHTML = ""; eggs = [];
+  $("round").innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? "on" : i === round ? "now" : ""}"></i>`).join("");
+  const n = ROUNDS[round], set = pick(n); set.forEach(t => used.add(t.slug)); const ds = shuffle(DESIGNS.map((_, i) => i)).slice(0, n);
+  eggs = shuffle(set).map((toy, i) => {
+    const d = ds[i], b = document.createElement("button"), im = document.createElement("img"); b.type = "button"; b.className = "egg drop"; b.style.animationDelay = i * 90 + "ms"; b.innerHTML = INSIDE + shell(d, "bot") + shell(d, "top") + CRACKS;
+    im.src = toy.img.src; im.alt = ""; im.draggable = false; b.querySelector(".in").after(im); room.append(b);
+    const deco = (html) => { const s = document.createElement("span"); s.className = "tuft"; s.innerHTML = html; room.append(s); return s; };
+    const e = { toy, d, el: b, im, taps: 0, open: false, tuft: deco(TUFT), flower: deco(FLOWER(["#fff", "#FF8FB8", "#FFE08A"][i % 3])) }; label(e); b.onclick = () => tap(e); return e;
+  });
+  order = set.map(t => eggs.find(e => e.toy === t)); layout(); next();
+}
+function label(e) { e.el.setAttribute("aria-label", e.open ? K.toyName(e.toy) : K.t("egg", K.t("cols")[e.d], K.t("motifs")[e.d])); }
+function next() { cur = order.find(e => !e.open); misses = 0; card("find", cur); const s = $("say"); s.classList.remove("new"); void s.offsetWidth; s.classList.add("new"); busy = false; nudge(total ? 6000 : 3500); }
+function tap(e) {
+  if (!running) return;
+  if (e.open) { if (e.ready) { K.sfx.pop(); e.el.classList.remove("wave", "cheer"); void e.el.offsetWidth; e.el.classList.add("wave"); if (!busy) nudge(); } return; }   // hatched friends wave back
+  if (busy) return; clearHint();
+  if (e !== cur) { misses++; replay(e.el, "giggle"); K.sfx.boing(); card("no", cur); nudge(misses >= 2 ? 100 : 5000); return; }
+  e.taps++; K.sfx.tick(); K.sfx.thud(); K.sfx.note(NOTES[e.taps - 1]); replay(e.el, "hit");
+  if (e.taps < 3) { e.el.classList.add("k" + e.taps); card(e.taps === 1 ? "tap" : "tap2", cur); nudge(3500); return; }
+  hatch(e);
+}
+async function hatch(e) {
+  busy = true; const me = round; e.open = true; e.el.classList.remove("k1", "k2"); e.el.classList.add("open"); label(e); K.sfx.chime(); K.sfx.note(SCALE[total % SCALE.length]);
+  total++; $("count").textContent = total; card("hello", e, true); await wait(780); if (!running || round !== me) return;
+  e.ready = true; e.el.classList.add("wave"); await wait(1150); if (!running || round !== me) return;
+  if (order.some(o => !o.open)) return next();
+  card("all", null, false, eggs.length); K.sfx.tada(); eggs.forEach(o => { o.el.classList.remove("wave"); void o.el.offsetWidth; o.el.classList.add("cheer"); }); if (round < ROUNDS.length - 1) K.confetti(undefined, undefined, 40);
+  await wait(1900); if (!running || round !== me) return;
+  if (round < ROUNDS.length - 1) { round++; deal(); } else finish();
+}
+function finish() {
+  running = false; clearHint();
+  $("stars").innerHTML = [0, 1, 2].map(() => K.starSVG(true)).join("");   // no fail state: every nest earns all the stars
+  $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total);
+  $("over").hidden = false; K.sfx.tada(); K.confetti(); $("againBtn").focus();
+}
+function start(list) {
+  toys = list.filter(t => t.img); if (toys.length < 5) return;
+  timers.forEach(clearTimeout); timers = []; used = new Set(); round = 0; total = 0; running = true; $("count").textContent = "0";
+  $("intro").hidden = true; $("over").hidden = true; deal();
+}
+// now and then a closed egg rocks a little: somebody is inside
+if (!K.CALM) rock = setInterval(() => { const c = eggs.filter(e => !e.open && !e.taps); if (running && !busy && c.length) replay(c[(Math.random() * c.length) | 0].el, "rock"); }, 2600);
+new ResizeObserver(layout).observe(room);
+K.initBar(); K.onLang = () => {
+  eggs.forEach(label); if (running && lastSay) { const [key, e, met, a] = lastSay; card(key, e, met, ...a); }
+  if (!$("over").hidden) { $("overH").textContent = K.t("overH"); $("overP").textContent = K.t("overP", total); }
+}; K.applyWords();
+(async function introArt() {
+  const x = $("introArt").getContext("2d"), draw = (svg, X, Y, w, h) => new Promise(r => { const im = new Image(); im.onload = () => { x.drawImage(im, X, Y, w, h); r(); }; im.onerror = r; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" `)); });
+  x.fillStyle = "#CDEBFF"; x.beginPath(); x.roundRect ? x.roundRect(0, 0, 400, 230, 26) : x.rect(0, 0, 400, 230); x.fill(); x.clip(); x.fillStyle = "#A5DD8C"; x.fillRect(0, 150, 400, 90);
+  const toy = (await K.library()).find(t => t.img);
+  await draw(shell(1, ""), 26, 74, 104, 130); await draw(shell(3, ""), 270, 74, 104, 130);
+  await draw(INSIDE, 137, 54, 126, 157); if (toy) { const s = 142; x.drawImage(toy.img, 200 - s / 2, 54 + 116 * 1.05 - s * (1 - foot(toy)), s, s); } await draw(shell(5, "bot"), 137, 54, 126, 157);
+  for (const X of [18, 128, 262]) await draw(TUFT, X, 190, 80, 30);
+})();
+$("homeBtn").href = window.SHOP_URL ? window.SHOP_URL + (window.SHOP_URL.includes("#") ? "" : "#play") : "/#play";
+$("startBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+$("againBtn").onclick = () => { K.sfx.pop(); K.library().then(start); };
+</script>
+</body>
+</html>

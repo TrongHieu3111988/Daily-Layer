@@ -7,6 +7,26 @@ const PUBLIC = process.env.PUBLIC || "/home/claude/repo/public", FONTS = path.jo
 const FONT_CSS = `@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(/__fonts/Baloo2.ttf)}@font-face{font-family:"Nunito";font-weight:200 1000;src:url(/__fonts/Nunito.ttf)}`;
 
 const DIRECTORS = {
+  // Toy Easter Egg Hatch: one wrong egg giggles, then every egg of rounds 1 and 2 is found, cracked in three taps and hatched
+  async hatch(s) {
+    const fr = async () => { await s.page.evaluate(dt => { for (const a of document.getAnimations()) { if (a.playState === "finished") continue; a.pause(); const end = a.effect.getComputedTiming().endTime; a.currentTime = Math.min((a.currentTime || 0) + dt, end); if (a.currentTime >= end) a.finish(); } }, DT); await s.frame(); };
+    const hold = async k => { for (let i = 0; i < k; i++) await fr(); };
+    const until = async (fn, max = 400) => { for (let i = 0; i < max; i++) { if (await s.page.evaluate(fn)) return; await fr(); } };
+    const tapEgg = async wrong => { const [x, y] = await s.page.evaluate(w => { const e = w ? eggs.find(o => o !== cur && !o.open) : cur, r = e.el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * 0.6]; }, wrong); await s.page.mouse.click(x, y); };
+    await s.page.addStyleTag({ content: ".room{margin-bottom:245px}" });   // leaves a free band for captions (cap_y 1300) above the URL tag
+    await s.page.clock.pauseAt(await s.page.evaluate(() => Date.now() + 200));
+    await hold(20); await s.tap("#startBtn"); await hold(4);
+    for (let r = 0; r < 2; r++) {
+      const n = [3, 4][r];
+      for (let i = 0; i < n; i++) {
+        await until(() => running && !busy, 160); await hold(i === 0 ? 24 : 12);
+        if (r === 0 && i === 1) { await tapEgg(true); s.mark("wrong"); await hold(32); }
+        for (let t = 0; t < 3; t++) { await tapEgg(false); if (t < 2) { if (r === 0 && i === 0) s.mark("crack"); await hold(r === 0 && i === 0 ? 18 : 11); } }
+        s.mark("hello"); await hold(10);
+      }
+      await until(() => document.querySelector(".egg.cheer"), 160); s.mark("all"); await hold(r === 1 ? 55 : 30);
+    }
+  },
   // Hide and Seek: turn towards each hidden toy, tap it, then show the collection
   async hide(s) {
     await s.waitFor(() => window.__game && window.__game.hidden().length > 0);

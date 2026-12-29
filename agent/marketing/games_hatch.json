@@ -1,0 +1,33 @@
+{
+ "id": "hatch",
+ "title": "Toy Easter Egg Hatch",
+ "hook": "WHO is hiding\nin this egg?",
+ "captions": {
+  "crack": [
+   "Crack!",
+   "Crack, crack!"
+  ],
+  "wrong": [
+   "Not this one!"
+  ],
+  "hello": [
+   "A Highland cow!",
+   "Pop! Hello!",
+   "Everybody out!",
+   "Who's next?",
+   "Surprise!",
+   "Hi there!",
+   "Pop!"
+  ],
+  "all": [
+   "3 friends hatched!",
+   "4 friends hatched!"
+  ]
+ },
+ "yt_title": "Who is hiding in the egg? Surprise egg game for kids #Shorts",
+ "yt_desc": "Look at the shadow, find the matching Easter egg and tap, tap, tap! It cracks open and a toy friend pops out and waves. A wrong egg just giggles, so nobody loses. One finger, easy enough for a 4-year-old, no ads and no signing up, and the toy friends are real models you can 3D print at home.\n\nPlay free in your browser: {url}\nMore free kids' games and a new 3D-printable toy every day: {site}\n\n#Shorts #Easter #SurpriseEggs #KidsGames #EasterEggs #Toddler #Preschool #HighlandCow #3DPrinting #FreeGames",
+ "icons": "/home/claude/repo/public/products",
+ "toys": "/home/claude/repo/public/toys.json",
+ "end_title": "Toy Easter Egg Hatch",
+ "cap_y": 1300
+}

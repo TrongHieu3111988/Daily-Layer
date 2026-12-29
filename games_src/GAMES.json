@@ -205,6 +205,11 @@
    "id": "ride",
    "artifact": "https://claude.ai/artifact/UPpZCvhQnwyb9LaiY7iUPe",
    "library": "2d"
+  },
+  {
+   "id": "hatch",
+   "artifact": "https://claude.ai/artifact/MzPMRm7moX97DWevYxvYxa",
+   "library": "2d"
   }
  ]
 }
